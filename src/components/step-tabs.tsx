@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import { animate, motion, useReducedMotion } from "motion/react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { useDemo } from "@/lib/store";
 import { aiPrequalified, inD365 } from "@/lib/scoring";
 import { daysSince } from "@/lib/format";
@@ -36,7 +37,12 @@ function FlowLine({ filled }: { filled: boolean }) {
           )}
           initial={{ left: "-10%" }}
           animate={{ left: "106%" }}
-          transition={{ duration: 1.8, delay, repeat: Infinity, ease: "linear" }}
+          transition={{
+            duration: 1.8,
+            delay,
+            repeat: Infinity,
+            ease: "linear",
+          }}
         />
       ))}
     </div>
@@ -77,6 +83,7 @@ export function CountUp({ value }: { value: number }) {
 export function StepTabs() {
   const pathname = usePathname();
   const demo = useDemo();
+  const [open, setOpen] = useOpenPreference();
   if (!demo) return null;
 
   const { tenders } = demo;
@@ -133,66 +140,169 @@ export function StepTabs() {
   ];
   const current = steps.findIndex((x) => pathname.startsWith(x.href));
 
+  const slide = { duration: 0.22, ease: [0.16, 1, 0.3, 1] as const };
+
   return (
-    // One root, so first-time setup can hide it. Each step is one compact row: number circle, then title and detail.
+    // One root, so first-time setup can hide it. Folded, the steps read as one slim line; open, as the full circles.
     <div className="dot-grid relative shrink-0 overflow-hidden border-b bg-zinc-50/60 bg-[radial-gradient(70%_140%_at_50%_0%,color-mix(in_oklch,var(--primary)_7%,transparent),transparent_70%)]">
-      <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1.5 px-4 py-4 lg:gap-2 lg:py-6">
-        {steps.map((s, i) => {
-          const on = pathname.startsWith(s.href);
-          return (
-            <li key={s.href} className="contents">
-              <Link
-                href={s.href}
-                aria-current={on ? "page" : undefined}
-                title={s.gauge}
-                className={cn(
-                  "group relative flex min-w-0 shrink-0 items-center gap-2.5 rounded-full py-1 pr-4 pl-1 lg:gap-3 lg:py-1.5 lg:pr-5 lg:pl-1.5 transition-colors",
-                  !on && "hover:bg-card/70",
-                )}
-              >
-                {on && (
-                  <>
-                    {/* The white pill glides to the selected step. */}
-                    <motion.span
-                      layoutId="step-pill"
-                      aria-hidden
-                      className="absolute inset-0 -z-[1] rounded-full bg-white/55 ring-1 ring-primary/10 backdrop-blur-sm dark:bg-white/5"
-                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                    />
-                  </>
-                )}
-                <span
-                  className={cn(
-                    "relative grid size-12 lg:size-16 shrink-0 place-items-center rounded-full transition-all duration-300",
-                    on ? "bg-primary text-primary-foreground" : "bg-card text-primary shadow-soft",
-                  )}
-                >
-                  {on && <Breathe />}
-                  <ProgressRing progress={s.progress} selected={on} />
-                  <span className="tabular text-lg font-extrabold lg:text-2xl tracking-tight">
-                    <CountUp value={s.value} />
-                  </span>
-                </span>
-                <span className="min-w-0 leading-tight">
-                  <span
-                    className={cn(
-                      "flex items-center gap-1.5 text-sm font-bold whitespace-nowrap lg:text-lg",
-                      on ? "text-primary" : "text-foreground",
-                    )}
-                  >
-                    {s.title}
-                    {s.badge && <StepBadge {...s.badge} />}
-                  </span>
-                  <span className="mt-0.5 hidden text-[13px] whitespace-nowrap text-muted-foreground lg:block">{s.short}</span>
-                </span>
-              </Link>
-              {i < steps.length - 1 && <FlowLine filled={i < current} />}
-            </li>
-          );
-        })}
-      </ol>
+      <AnimatePresence initial={false} mode="wait">
+        {open ? (
+          <motion.div
+            key="full"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={slide}
+            className="overflow-hidden px-12"
+          >
+            <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1.5 py-4 lg:gap-2 lg:py-6">
+              {steps.map((s, i) => {
+                const on = pathname.startsWith(s.href);
+                return (
+                  <li key={s.href} className="contents">
+                    <Link
+                      href={s.href}
+                      data-step-target={s.href}
+                      aria-current={on ? "page" : undefined}
+                      title={s.gauge}
+                      className={cn(
+                        "group relative flex min-w-0 shrink-0 items-center gap-2.5 rounded-full py-1 pr-4 pl-1 lg:gap-3 lg:py-1.5 lg:pr-5 lg:pl-1.5 transition-colors",
+                        !on && "hover:bg-card/70",
+                      )}
+                    >
+                      {on && (
+                        // The white pill glides to the selected step.
+                        <motion.span
+                          layoutId="step-pill"
+                          aria-hidden
+                          className="absolute inset-0 -z-[1] rounded-full bg-white/55 ring-1 ring-primary/10 backdrop-blur-sm dark:bg-white/5"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 34,
+                          }}
+                        />
+                      )}
+                      <span
+                        className={cn(
+                          "relative grid size-12 lg:size-16 shrink-0 place-items-center rounded-full transition-all duration-300",
+                          on ? "bg-primary text-primary-foreground" : "bg-card text-primary shadow-soft",
+                        )}
+                      >
+                        {on && <Breathe />}
+                        <ProgressRing progress={s.progress} selected={on} />
+                        <span className="tabular text-lg font-extrabold lg:text-2xl tracking-tight">
+                          <CountUp value={s.value} />
+                        </span>
+                      </span>
+                      <span className="min-w-0 leading-tight">
+                        <span
+                          className={cn(
+                            "flex items-center gap-1.5 text-sm font-bold whitespace-nowrap lg:text-lg",
+                            on ? "text-primary" : "text-foreground",
+                          )}
+                        >
+                          {s.title}
+                          {s.badge && <StepBadge {...s.badge} />}
+                        </span>
+                        <span className="mt-0.5 hidden text-[13px] whitespace-nowrap text-muted-foreground lg:block">
+                          {s.short}
+                        </span>
+                      </span>
+                    </Link>
+                    {i < steps.length - 1 && <FlowLine filled={i < current} />}
+                  </li>
+                );
+              })}
+            </ol>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="slim"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={slide}
+            className="overflow-hidden px-12"
+          >
+            <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1 py-2">
+              {steps.map((s, i) => {
+                const on = pathname.startsWith(s.href);
+                return (
+                  <li key={s.href} className="contents">
+                    <Link
+                      href={s.href}
+                      data-step-target={s.href}
+                      aria-current={on ? "page" : undefined}
+                      title={s.gauge}
+                      className={cn(
+                        "relative flex shrink-0 items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm whitespace-nowrap transition-colors",
+                        on ? "font-semibold text-primary" : "text-foreground/80 hover:bg-card/70",
+                      )}
+                    >
+                      {on && (
+                        <motion.span
+                          layoutId="step-pill-slim"
+                          aria-hidden
+                          className="absolute inset-0 -z-[1] rounded-full bg-white/70 ring-1 ring-primary/10 dark:bg-white/5"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 34,
+                          }}
+                        />
+                      )}
+                      <span
+                        className={cn(
+                          "tabular grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold",
+                          on ? "bg-primary text-primary-foreground" : "bg-card text-primary ring-1 ring-border",
+                        )}
+                      >
+                        <CountUp value={s.value} />
+                      </span>
+                      {s.title}
+                      {s.badge && <StepBadge {...s.badge} />}
+                    </Link>
+                    {i < steps.length - 1 && <FlowLine filled={i < current} />}
+                  </li>
+                );
+              })}
+            </ol>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-label={open ? "Hide overview" : "Show overview"}
+        title={open ? "Hide overview" : "Show overview"}
+        className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-card hover:text-foreground sm:right-4"
+      >
+        {open ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+      </button>
     </div>
   );
+}
+
+const OPEN_KEY = "tender.steps.open";
+
+/** Whether the full step circles show; folded by default and remembered on this device. */
+const openListeners = new Set<() => void>();
+function useOpenPreference() {
+  const open = useSyncExternalStore(
+    (cb) => {
+      openListeners.add(cb);
+      return () => openListeners.delete(cb);
+    },
+    () => localStorage.getItem(OPEN_KEY) === "1",
+    () => false,
+  );
+  const update = (v: boolean) => {
+    localStorage.setItem(OPEN_KEY, v ? "1" : "0");
+    openListeners.forEach((cb) => cb());
+  };
+  return [open, update] as const;
 }
 
 /**
@@ -220,7 +330,10 @@ function ProgressRing({ progress, selected }: { progress: number; selected: bool
         strokeLinecap="round"
         pathLength={120}
         strokeDasharray="1.4 2.6"
-        className={cn("transition-colors duration-300", selected ? "stroke-white/25" : "stroke-zinc-300 group-hover:stroke-primary/40")}
+        className={cn(
+          "transition-colors duration-300",
+          selected ? "stroke-white/25" : "stroke-zinc-300 group-hover:stroke-primary/40",
+        )}
       />
       <motion.circle
         cx="50"
@@ -266,10 +379,7 @@ function StepBadge({ text, tone }: { text: string; tone: keyof typeof BADGE_TONE
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: "spring", stiffness: 500, damping: 22, delay: 0.5 }}
-      className={cn(
-        "hidden rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap lg:inline-block",
-        BADGE_TONE[tone],
-      )}
+      className={cn("hidden rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap lg:inline-block", BADGE_TONE[tone])}
     >
       {tone === "coral" && (
         <motion.span

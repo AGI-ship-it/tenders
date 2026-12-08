@@ -124,11 +124,11 @@ function LeadCard({ tender }: { tender: Tender }) {
       <div className="text-xs leading-relaxed">
         {unconfirmed ? (
           <>
-            Prepared by the AI from the mailbox · {formatDateTime(tender.discoveredAt)} · {tender.actions.length} actions found · to review
+            Prepared by the AI from the mailbox · {formatDateTime(tender.discoveredAt)} · {tender.actions.length} deadlines &amp; obligations found · to review
           </>
         ) : (
           <>
-            Created by {lead.createdBy} from the AI draft · {formatDateTime(lead.createdAt)} · {tender.actions.length} actions logged
+            Created by {lead.createdBy} from the AI draft · {formatDateTime(lead.createdAt)} · {tender.actions.length} deadlines &amp; obligations logged
           </>
         )}
       </div>

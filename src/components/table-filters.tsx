@@ -83,13 +83,20 @@ export function TableHeader({
       {tabs ?? (
         <>
           <h2 className="text-sm font-bold text-primary">{title}</h2>
-          <span className="tabular rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">{count}</span>
+          <span className="tabular rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            {count}
+          </span>
         </>
       )}
       <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">
         <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input className="h-10 bg-card pr-8 pl-8" placeholder={searchPlaceholder} value={search} onChange={(e) => onSearch(e.target.value)} />
+          <Input
+            className="h-10 bg-card pr-8 pl-8"
+            placeholder={searchPlaceholder}
+            value={search}
+            onChange={(e) => onSearch(e.target.value)}
+          />
           {search && (
             <button
               aria-label="Clear search"
@@ -113,25 +120,50 @@ export function TableHeader({
 export function FilterMenu({
   facets,
   filters,
+  iconOnly,
 }: {
   facets: Facet[];
   filters: ReturnType<typeof useTableFilters>;
+  /** A round icon button with a count badge, for compact toolbars such as the inbox. */
+  iconOnly?: boolean;
 }) {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const facet = facets.find((f) => f.key === openKey);
   const selected = facet ? (filters.values[facet.key] ?? []) : [];
   return (
     <DropdownMenu onOpenChange={(open) => !open && setOpenKey(null)}>
-      <DropdownMenuTrigger render={<Button variant="secondary" size="lg" />}>
-        Filter
-        {filters.count > 0 && (
-          <span className="tabular grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
-            {filters.count}
-          </span>
-        )}
-        <ListFilter />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64 rounded-xl p-1.5">
+      {iconOnly ? (
+        <DropdownMenuTrigger
+          render={
+            <button
+              aria-label="Filter"
+              title="Filter"
+              className={cn(
+                "relative grid size-9 place-items-center rounded-full transition-colors",
+                filters.count ? "bg-primary/[0.08] text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            />
+          }
+        >
+          <ListFilter className="size-[18px]" />
+          {filters.count > 0 && (
+            <span className="tabular absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+              {filters.count}
+            </span>
+          )}
+        </DropdownMenuTrigger>
+      ) : (
+        <DropdownMenuTrigger render={<Button variant="secondary" size="lg" />}>
+          Filter
+          {filters.count > 0 && (
+            <span className="tabular grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+              {filters.count}
+            </span>
+          )}
+          <ListFilter />
+        </DropdownMenuTrigger>
+      )}
+      <DropdownMenuContent align={iconOnly ? "start" : "end"} className="w-64 rounded-xl p-1.5">
         {facet ? (
           <>
             <DropdownMenuItem closeOnClick={false} onClick={() => setOpenKey(null)} className={cn(ITEM, "text-muted-foreground")}>
@@ -204,7 +236,10 @@ function CheckboxOption({ checked, onToggle, children }: { checked: boolean; onT
       checked={checked}
       onCheckedChange={onToggle}
       closeOnClick={false}
-      className={cn(ITEM, "flex cursor-default items-center outline-hidden select-none focus:bg-accent focus:text-accent-foreground")}
+      className={cn(
+        ITEM,
+        "flex cursor-default items-center outline-hidden select-none focus:bg-accent focus:text-accent-foreground",
+      )}
     >
       <span
         className={cn(
@@ -250,12 +285,18 @@ function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnT
       <span className="flex items-center pr-2.5 pl-3.5 font-semibold text-foreground">{f.label}</span>
 
       <DropdownMenu>
-        <DropdownMenuTrigger render={<button className={cn(SEGMENT, "text-muted-foreground")} aria-label={`${f.label} condition`} />}>
+        <DropdownMenuTrigger
+          render={<button className={cn(SEGMENT, "text-muted-foreground")} aria-label={`${f.label} condition`} />}
+        >
           {opLabel(op)}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-40 rounded-xl p-1.5">
           {(["is", "not"] as const).map((o) => (
-            <DropdownMenuItem key={o} className={cn(ITEM, o === op && "font-semibold text-primary")} onClick={() => filters.setOp(f.key, o)}>
+            <DropdownMenuItem
+              key={o}
+              className={cn(ITEM, o === op && "font-semibold text-primary")}
+              onClick={() => filters.setOp(f.key, o)}
+            >
               {opLabel(o)}
               {o === op && <Check className="ml-auto" />}
             </DropdownMenuItem>
@@ -264,7 +305,9 @@ function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnT
       </DropdownMenu>
 
       <DropdownMenu>
-        <DropdownMenuTrigger render={<button className={cn(SEGMENT, "gap-1 font-semibold text-primary")} aria-label={`${f.label} values`} />}>
+        <DropdownMenuTrigger
+          render={<button className={cn(SEGMENT, "gap-1 font-semibold text-primary")} aria-label={`${f.label} values`} />}
+        >
           <span className="max-w-48 truncate">{selected[0]}</span>
           {many && <span className="tabular font-medium text-muted-foreground">+{selected.length - 1}</span>}
         </DropdownMenuTrigger>

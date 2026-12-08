@@ -108,7 +108,7 @@ export function attachmentsOf(t: Tender): Attachment[] {
 
 export function subjectOf(t: Tender): string {
   if (t.id in POSSIBLE) return `Pricing request: ${t.title.toLowerCase()}`;
-  return channelOf(t) === "Client email" ? `Request for proposal: ${t.title}` : `New tender: ${t.title}`;
+  return channelOf(t) === "Client email" ? `Request for proposal: ${t.title}` : t.title;
 }
 
 /** The details the agent pulled out of the email, each with where it found it. */

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, Ban, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Mail, Upload } from "lucide-react";
+import { AlertTriangle, Ban, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Mail, Upload } from "lucide-react";
 import { toast } from "sonner";
-import { createLead, dismissDraft, useDemo, type LeadEdits } from "@/lib/store";
+import { createLead, dismissDraft, saveDraftScope, useDemo, type LeadEdits } from "@/lib/store";
 import { aiPrequalified } from "@/lib/scoring";
 import { formatAED, formatDate, formatDateTime } from "@/lib/format";
 import type { Category, Emirate, Tender, TenderAction } from "@/lib/types";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { channelOf, mailboxOfTender, senderOf } from "@/lib/mailbox";
 import { Button } from "@/components/ui/button";
 import { boldD365 } from "@/components/shared";
+import { celebrateLeadCreated } from "@/lib/celebrate";
 import { AiStar, FitPill } from "@/components/fit-pill";
 
 const CATEGORIES: Category[] = [
@@ -55,6 +56,7 @@ export function LeadForm({
     demo.sources.find((s) => s.id === t.sourceId),
   );
   const draft = t.status === "Draft";
+  const heading = useRef<HTMLHeadingElement>(null);
   const dismissed = t.status === "Not a tender";
   const [dismissing, setDismissing] = useState(false);
   const [f, setF] = useState({
@@ -72,7 +74,16 @@ export function LeadForm({
   const lowConfidence = t.actions.filter((a) => a.confidence === "Low").length;
   const valid = f.title.trim() && f.buyer.trim() && f.deadline;
 
+  const scopeDirty = draft && f.summary !== t.summary;
+  function saveScope() {
+    saveDraftScope(t.id, f.summary.trim());
+    set("summary", f.summary.trim());
+    toast.success("Scope saved", { description: "Kept on the draft; it goes to D365 when you create the lead." });
+  }
+
   function create() {
+    // The confetti lifts off the lead's heading and streams to the Lead pipeline step.
+    if (heading.current) celebrateLeadCreated(heading.current);
     const edits: LeadEdits = {};
     (Object.keys(f) as (keyof typeof f)[]).forEach((k) => {
       if (edited(k)) (edits as Record<string, string>)[k] = f[k];
@@ -130,13 +141,17 @@ export function LeadForm({
       <div className="min-h-0 flex-1 overflow-y-auto">
         {/* Record header */}
         <div className="px-4 pt-6 pb-2 @2xl:px-6">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted-foreground">
-            <FitPill t={t} />
-            {draft ? "Lead draft · not in D365 yet" : dismissed ? "Draft dismissed · not a tender" : `Lead · ${t.lead.state}`}
+          {!draft && (
+            <div className="mb-3 text-xs text-muted-foreground">
+              {dismissed ? "Draft dismissed · not a tender" : `Lead · ${t.lead.state}`}
+            </div>
+          )}
+          <div className="flex items-start justify-between gap-4">
+            <h1 ref={heading} className="min-w-0 text-xl leading-tight font-bold tracking-tight text-primary">
+              {f.title || "Untitled lead"}
+            </h1>
+            <FitPill t={t} className="mt-0.5 shrink-0" />
           </div>
-          <h1 className="mt-3 text-xl leading-tight font-bold tracking-tight text-primary">
-            {f.title || "Untitled lead"}
-          </h1>
           <div className="mt-1 text-[15px] text-muted-foreground">{f.buyer}</div>
           <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm @2xl:grid-cols-4">
             <HeaderField
@@ -217,39 +232,58 @@ export function LeadForm({
               </Field>
             </Section>
 
-            <div className="space-y-8">
-              <Section title="Dates">
-                <Field label="Bid received">
-                  <ReadOnly>{formatDate(t.discoveredAt)}</ReadOnly>
-                </Field>
-                <Field label="Opening" ai edited={edited("publishedAt")}>
-                  <TextInput type="date" value={f.publishedAt} onChange={(v) => set("publishedAt", v)} disabled={!draft} />
-                </Field>
-                <Field label="Closing" ai edited={edited("deadline")}>
-                  <TextInput type="date" value={f.deadline} onChange={(v) => set("deadline", v)} disabled={!draft} />
-                </Field>
-              </Section>
-
-              <Section title="Scope" ai hint="summarised by AI">
-                <div className="py-1">
-                  <textarea
-                    value={f.summary}
-                    disabled={!draft}
-                    onChange={(e) => set("summary", e.target.value)}
-                    rows={4}
-                    className="w-full resize-y rounded-md bg-transparent px-0 py-1 text-[13px] leading-relaxed outline-none focus:ring-1 focus:ring-ring"
-                  />
-                  <ul className="mt-2 list-disc space-y-1 pr-1 pl-6 text-[13px] text-muted-foreground">
-                    {t.scope.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-              </Section>
-            </div>
+            <Section title="Dates">
+              <Field label="Bid received">
+                <ReadOnly>{formatDate(t.discoveredAt)}</ReadOnly>
+              </Field>
+              <Field label="Opening" ai edited={edited("publishedAt")}>
+                <TextInput type="date" value={f.publishedAt} onChange={(v) => set("publishedAt", v)} disabled={!draft} />
+              </Field>
+              <Field label="Closing" ai edited={edited("deadline")}>
+                <TextInput type="date" value={f.deadline} onChange={(v) => set("deadline", v)} disabled={!draft} />
+              </Field>
+            </Section>
           </div>
 
-          <Section title="Actions found by the AI" hint={lowConfidence ? `${lowConfidence} to check` : `${t.actions.length} items`}>
+          <Section title="Scope" ai hint={scopeDirty ? "unsaved changes" : "summarised by AI"}>
+            <div className="space-y-3 py-1">
+              <textarea
+                value={f.summary}
+                disabled={!draft}
+                onChange={(e) => set("summary", e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape" && scopeDirty) set("summary", t.summary);
+                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && scopeDirty) saveScope();
+                }}
+                rows={3}
+                aria-label="Scope summary"
+                className={cn(
+                  "w-full resize-y rounded-xl px-4 py-3 text-[13px] leading-relaxed ring-1 outline-none transition-colors",
+                  draft
+                    ? "bg-muted/40 ring-black/[0.06] hover:ring-black/[0.12] focus:bg-card focus:ring-2 focus:ring-primary/30 dark:ring-white/10"
+                    : "bg-transparent ring-transparent",
+                )}
+              />
+              {scopeDirty && (
+                <div className="flex items-center justify-end gap-2">
+                  <span className="mr-auto text-xs text-muted-foreground">⌘ Enter to save · Esc to cancel</span>
+                  <Button variant="ghost" size="sm" onClick={() => set("summary", t.summary)}>
+                    Cancel
+                  </Button>
+                  <Button size="sm" onClick={saveScope} disabled={!f.summary.trim()}>
+                    <Check /> Save
+                  </Button>
+                </div>
+              )}
+              <ul className="list-disc space-y-1 px-4 pl-8 text-[13px] text-muted-foreground">
+                {t.scope.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </Section>
+
+          <Section title="Deadlines &amp; obligations" hint={lowConfidence ? `${lowConfidence} to check` : `${t.actions.length} items`}>
             <ul className="space-y-1">
               {t.actions.map((a) => (
                 <ActionRow key={a.id} a={a} />

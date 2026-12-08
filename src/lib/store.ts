@@ -235,6 +235,19 @@ export function createLead(id: string, edits: LeadEdits) {
   });
 }
 
+/** The Bid Analyst saves a corrected scope summary on a draft, before the lead is created. */
+export function saveDraftScope(id: string, summary: string) {
+  setState((s) => {
+    const t = s.tenders.find((x) => x.id === id);
+    if (!t || t.status !== "Draft" || t.summary === summary) return s;
+    return {
+      ...s,
+      tenders: s.tenders.map((x) => (x.id === id ? { ...x, summary } : x)),
+      audit: [event({ actor: currentUser(s).name, role: s.role, action: "Edited the scope on the AI draft", tenderId: id }), ...s.audit],
+    };
+  });
+}
+
 /** The Bid Analyst dismisses a draft: it is not a tender, so no lead is created. The reason teaches the AI. */
 export function dismissDraft(id: string, reason: string) {
   setState((s) => {

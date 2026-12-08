@@ -7,7 +7,10 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
   ArrowRight,
+  Settings2,
   BadgeCheck,
+  Building2,
+  Ban,
   Check,
   Copy,
   FileText,
@@ -17,13 +20,14 @@ import {
   RotateCw,
   Search,
   Sparkles,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { clearPendingScan, peekPendingScan, useDemo } from "@/lib/store";
 import { buildMailbox, mailboxFor, shortMailbox, type MailItem } from "@/lib/mailbox";
 import { aiPrequalified, fitScore } from "@/lib/scoring";
-import { daysUntil, formatDate, formatTime, isToday } from "@/lib/format";
+import { daysSince, daysUntil, formatDate, formatDateTime, formatTime, isToday } from "@/lib/format";
 import type { MailboxConnection, Tender, TenderAction } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { boldD365 } from "@/components/shared";
@@ -33,6 +37,8 @@ import { EmailView } from "@/components/email-view";
 import { MailboxOnboarding } from "@/components/mailbox-connect";
 import { CountUp } from "@/components/step-tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
 import { LeadForm } from "@/components/lead-form";
 import outlookIcon from "@/assets/outlook.svg";
 
@@ -153,7 +159,9 @@ export function InboxView() {
         ? `Reading ${withFiles.flatMap((m) => m.attachments.map((a) => a.name)).join(", ")}`
         : "No attachments to read",
       extract: "Pulling out client, tender no., scope, dates, fees, NDAs and site visits",
-      match: dupMail.length ? `Matched ${dupMail.length} email to an existing lead by tender no. · no second lead` : "No duplicates",
+      match: dupMail.length
+        ? `Matched ${dupMail.length} email to an existing lead by tender no. · no second lead`
+        : "No duplicates",
       lead: `Preparing ${tenderMail.length} lead drafts · nothing goes to D365 until you create it`,
       prequal: "Scoring each lead against the AGFS criteria",
     };
@@ -213,7 +221,9 @@ export function InboxView() {
   const totalMs = STEPS.reduce((n, s) => n + (s.key === "sort" ? SORT_MS * (mail.length + 1) : s.ms), 0);
   const elapsedMs = STEPS.slice(0, step).reduce((n, s) => n + (s.key === "sort" ? SORT_MS * (mail.length + 1) : s.ms), 0);
   const progress =
-    phase === "done" ? 100 : Math.min(99, Math.round(((elapsedMs + (step === at("sort") ? sorted * SORT_MS : 0)) / totalMs) * 100));
+    phase === "done"
+      ? 100
+      : Math.min(99, Math.round(((elapsedMs + (step === at("sort") ? sorted * SORT_MS : 0)) / totalMs) * 100));
   const open = mail.find((m) => m.id === openId);
   // Nothing to read until a mailbox is connected.
   if (setup || !connected) {
@@ -234,29 +244,6 @@ export function InboxView() {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
-      <header className="shrink-0 border-b px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-              <h2 className="text-lg leading-snug font-bold tracking-tight text-primary">Tenders found in your emails</h2>
-              <span className="flex items-center gap-1.5 text-xs text-foreground/70">
-                <AiStar className="size-3 text-primary" />
-                Scanned at sign-in{demo.lastScanAt ? ` · ${formatTime(demo.lastScanAt)}` : ""}
-              </span>
-            </div>
-            <RunSummary mail={mail} tenderOf={tenderOf} />
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="secondary" size="lg" nativeButton={false} render={<Link href="/settings" />}>
-              <Mail /> {addresses.length} inbox{addresses.length === 1 ? "" : "es"} connected
-            </Button>
-            <Button size="lg" onClick={() => start()}>
-              <RotateCw /> Scan again
-            </Button>
-          </div>
-        </div>
-      </header>
-
       <Results mail={mail} addresses={addresses} tenderOf={tenderOf} onOpen={setOpenId} onRun={() => start()} />
 
       {/* The run fills the screen over a frosted view of the inbox; Skip goes straight to the drafts. */}
@@ -298,7 +285,11 @@ export function InboxView() {
 const STAGES = [
   { label: "Scan emails", icon: Mail, steps: ["read"] },
   { label: "Find tenders", icon: Search, steps: ["sort"] },
-  { label: "Create drafts", icon: FileText, steps: ["files", "extract", "match", "lead"] },
+  {
+    label: "Create drafts",
+    icon: FileText,
+    steps: ["files", "extract", "match", "lead"],
+  },
   { label: "Pre-qualify", icon: BadgeCheck, steps: ["prequal"] },
 ] as const;
 
@@ -328,9 +319,17 @@ function ScanScreen({
   const seen = step > at("sort") ? mail : mail.slice(0, sorted);
   const drafts = seen.filter(isTenderMail).length;
   const counts = [
-    { n: step >= at("sort") ? seen.length : 0, label: "Emails read", icon: Mail },
+    {
+      n: step >= at("sort") ? seen.length : 0,
+      label: "Emails read",
+      icon: Mail,
+    },
     { n: drafts, label: "Drafts prepared", icon: FileText },
-    { n: seen.filter((m) => m.kind === "duplicate").length, label: "Already a lead", icon: Layers },
+    {
+      n: seen.filter((m) => m.kind === "duplicate").length,
+      label: "Already a lead",
+      icon: Layers,
+    },
   ];
   return (
     <motion.div
@@ -401,7 +400,11 @@ function ScanScreen({
                       aria-hidden
                       className="absolute inset-0 rounded-full bg-primary/40"
                       animate={{ scale: [1, 2.6], opacity: [0.6, 0] }}
-                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+                      transition={{
+                        duration: 1.4,
+                        repeat: Infinity,
+                        ease: "easeOut",
+                      }}
                     />
                   )}
                   <span
@@ -512,7 +515,17 @@ function EnergyOrb() {
 function ScanHero() {
   const reduce = useReducedMotion();
   const float = (d: number) =>
-    reduce ? {} : { animate: { y: [0, -4, 0] }, transition: { duration: 3.2, delay: d, repeat: Infinity, ease: "easeInOut" as const } };
+    reduce
+      ? {}
+      : {
+          animate: { y: [0, -4, 0] },
+          transition: {
+            duration: 3.2,
+            delay: d,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          },
+        };
   return (
     <div className="relative mx-auto h-32 w-72">
       {/* Soft glow under the stack */}
@@ -543,7 +556,9 @@ function ScanHero() {
           className={cn(
             "absolute z-40",
             x.c,
-            x.star ? "text-white drop-shadow-[0_0_6px_rgb(40_168_234)]" : "rounded-full bg-white shadow-[0_0_6px_2px_rgb(125_200_245/0.8)]",
+            x.star
+              ? "text-white drop-shadow-[0_0_6px_rgb(40_168_234)]"
+              : "rounded-full bg-white shadow-[0_0_6px_2px_rgb(125_200_245/0.8)]",
           )}
           animate={reduce ? undefined : { scale: [0.6, 1.2, 0.6], opacity: [0.3, 1, 0.3] }}
           transition={{ duration: 2, delay: x.d, repeat: Infinity }}
@@ -653,29 +668,56 @@ function Results({
   const demo = useDemo()!;
   const router = useRouter();
   const params = useSearchParams();
-  // With several mailboxes connected, show them all or one at a time.
-  const [box, setBox] = useState<string | null>(null);
-  const shown = box && addresses.includes(box) ? box : null;
-  const mail = shown ? allMail.filter((m) => m.mailbox === shown) : allMail;
+  // Filters (like the lead pipeline): drafted date, AI pre-qualified, service, emirate and connected mailbox.
+  const filters = useTableFilters();
+  const [sort, setSort] = useState<InboxSort>("fit");
+  const mail = allMail.filter((m) => filters.matches("mailbox", m.mailbox));
   const dupMail = mail.filter((m) => m.kind === "duplicate");
   const when = (iso: string) => (isToday(iso) ? formatTime(iso) : formatDate(iso));
-  // Best fit first. Order is taken from the run, so a draft keeps its place once created.
+  // Best fit first by default. Every order is stable, so a draft keeps its place once created.
   const leads = mail
     .filter(isTenderMail)
     .map((m) => ({ m, t: tenderOf(m)! }))
-    .sort((a, b) => fitScore(b.t) - fitScore(a.t));
+    .sort(SORTS[sort].compare);
 
   // The selected draft is in the URL (?id=), so other screens can link straight to one. Default: the first still to review.
   const wanted = params.get("id");
   const selected =
-    (wanted ? demo.tenders.find((t) => t.id === wanted) : undefined) ?? leads.find((x) => x.t.status === "Draft")?.t ?? leads[0]?.t;
+    (wanted ? demo.tenders.find((t) => t.id === wanted) : undefined) ??
+    leads.find((x) => x.t.status === "Draft")?.t ??
+    leads[0]?.t;
   const select = (id: string) => router.replace(`/inbox?id=${encodeURIComponent(id)}`, { scroll: false });
-  const toReview = leads.filter((x) => x.t.status === "Draft").length;
   const waiting = demo.tenders.filter((t) => t.status === "Draft" && t.id !== selected?.id).length;
   // Every draft from the run is now in D365 (or dismissed): both sides show the all-done state.
   const allDone = !demo.tenders.some((t) => t.status === "Draft");
   const createdCount = leads.filter((x) => x.t.status !== "Draft" && x.t.status !== "Not a tender").length;
   const dismissedCount = leads.filter((x) => x.t.status === "Not a tender").length;
+  // Light status chips over the list: to review (default), created in D365, dismissed as not a tender.
+  const [filter, setFilter] = useState<DraftFilter>("review");
+  // Search and the filter menu narrow the list first; the status chips count what is left.
+  const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const q = query.trim().toLowerCase();
+  const matched = leads.filter(
+    ({ m, t }) =>
+      (!q || [t.title, t.buyer, t.sourceRef, t.location, m.subject].some((v) => v?.toLowerCase().includes(q))) &&
+      filters.matches("drafted", draftedBucket(t.discoveredAt)) &&
+      filters.matches("fit", aiPrequalified(t) ? "Yes" : "No") &&
+      filters.matches("service", t.category) &&
+      filters.matches("emirate", t.emirate),
+  );
+  const visible = matched.filter((x) => draftFilterOf(x.t) === filter);
+  const counts: Record<DraftFilter, number> = { review: 0, created: 0, dismissed: 0 };
+  matched.forEach((x) => counts[draftFilterOf(x.t)]++);
+  const narrowed = q !== "" || filters.count > 0;
+  const allLeads = allMail.filter(isTenderMail).map((m) => tenderOf(m)!);
+  const facets: Facet[] = [
+    { key: "drafted", label: "Drafted", options: DRAFTED_BUCKETS },
+    { key: "fit", label: "AI pre-qualified", options: ["Yes", "No"] },
+    { key: "service", label: "Service", options: [...new Set(allLeads.map((t) => t.category))].sort() },
+    { key: "emirate", label: "Emirate", options: [...new Set(allLeads.map((t) => t.emirate))].sort() },
+    ...(addresses.length > 1 ? [{ key: "mailbox", label: "Mailbox", options: addresses }] : []),
+  ];
 
   if (allDone)
     return (
@@ -696,109 +738,214 @@ function Results({
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#fafafa] lg:flex-row dark:bg-transparent">
-      {/* Left: the drafts the AI prepared, one selected. */}
-      <aside className="flex shrink-0 flex-col lg:min-h-0 lg:w-[380px] xl:w-[420px]">
-        <div className="shrink-0 space-y-3 px-4 pt-4 pb-2">
-          <div className="flex items-baseline justify-between">
-            <h3 className="text-xs font-medium text-primary">Lead drafts</h3>
-            <span className="text-xs text-muted-foreground">{toReview ? `${toReview} to review` : "All reviewed"}</span>
-          </div>
-          {addresses.length > 1 && (
-            <div
-              role="tablist"
-              aria-label="Mailbox"
-              className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-card p-1 ring-1 ring-black/[0.05] shadow-[0_1px_2px_rgb(16_24_40/0.04),0_4px_12px_-4px_rgb(16_24_40/0.06)] dark:ring-white/10"
+    <div className="flex min-h-0 flex-1 flex-col bg-card">
+      {/* Top bar: title, filter and search on the left; review progress on the right. */}
+      <div className="flex h-16 shrink-0 items-center gap-1 border-b border-black/[0.05] bg-card px-4 sm:px-6 dark:border-white/[0.06]">
+        <h2 className="mr-3 text-lg font-bold tracking-tight">Inbox</h2>
+        <FilterMenu facets={facets} filters={filters} iconOnly />
+        <SortMenu sort={sort} onSort={setSort} />
+        <AnimatePresence initial={false}>
+          {searchOpen || query ? (
+            <motion.label
+              key="search"
+              initial={{ width: 36, opacity: 0 }}
+              animate={{ width: 260, opacity: 1 }}
+              exit={{ width: 36, opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-9 min-w-0 items-center gap-2 overflow-hidden rounded-full bg-muted/70 px-3 focus-within:ring-2 focus-within:ring-primary/25"
             >
-              {[null, ...addresses].map((a) => {
-                const n = a ? allMail.filter((m) => m.mailbox === a).length : allMail.length;
-                const active = shown === a;
-                return (
-                  <button
-                    key={a ?? "all"}
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setBox(a)}
-                    className={cn(
-                      "flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors",
-                      active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-primary/[0.07] hover:text-primary",
-                    )}
-                  >
-                    {a ? (
-                      <span className="tabular-nums" title={a}>
-                        {shortMailbox(a)}
-                      </span>
-                    ) : (
-                      "All"
-                    )}
-                    <span className={cn("tabular text-[11px]", active ? "text-white/70" : "text-muted-foreground/70")}>{n}</span>
-                  </button>
-                );
-              })}
-            </div>
+              <Search className="size-4 shrink-0 text-muted-foreground" />
+              <input
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onBlur={() => !query && setSearchOpen(false)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setQuery("");
+                    setSearchOpen(false);
+                  }
+                }}
+                placeholder="Search drafts"
+                aria-label="Search drafts"
+                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/70"
+              />
+              {query && (
+                <button
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    setQuery("");
+                    setSearchOpen(false);
+                  }}
+                  aria-label="Clear search"
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <X className="size-3.5" />
+                </button>
+              )}
+            </motion.label>
+          ) : (
+            <button
+              key="search-icon"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search drafts"
+              title="Search"
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <Search className="size-[18px]" />
+            </button>
           )}
-        </div>
-        <div className="max-h-[50vh] min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 pt-1 pb-5 lg:max-h-none">
-          {leads.length === 0 && <EmptyLane text="No new tenders in the mailbox." />}
-          {leads.map(({ m, t }, i) => (
-            <motion.div key={m.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-              <DraftItem m={m} t={t} on={t.id === selected?.id} onSelect={() => select(t.id)} />
-            </motion.div>
-          ))}
-          {dupMail.length > 0 && (
-            <div className="space-y-2.5 pt-5">
-              <h3 className="px-1 text-xs font-bold tracking-wide text-primary uppercase">Already a lead</h3>
-              {dupMail.map((m) => (
-                <MailRow
-                  key={m.id}
-                  m={m}
-                  icon={<Copy className="size-3.5" />}
-                  note={`Linked to ${tenderOf(m)?.lead.leadId}`}
-                  time={when(m.at)}
-                  onOpen={onOpen}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </aside>
+        </AnimatePresence>
+        <Tooltip>
+          <TooltipTrigger
+            render={<span />}
+            className="ml-3 hidden items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground xl:flex"
+          >
+            <AiStar className="size-3 text-primary" />
+            Scanned{demo.lastScanAt ? ` ${formatTime(demo.lastScanAt)}` : " at sign-in"} · {allMail.length} emails read
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            <RunSummary mail={allMail} tenderOf={tenderOf} />
+          </TooltipContent>
+        </Tooltip>
+        <ReviewProgress done={createdCount + dismissedCount} total={leads.length} />
+        <Button variant="secondary" size="lg" className="ml-2" nativeButton={false} render={<Link href="/settings" />}>
+          <Mail />
+          <span className="hidden sm:inline">
+            {addresses.length} inbox{addresses.length === 1 ? "" : "es"} connected
+          </span>
+        </Button>
+        <Button size="lg" className="ml-1" onClick={onRun}>
+          <RotateCw /> <span className="hidden sm:inline">Scan again</span>
+        </Button>
+      </div>
 
-      {/* Right: the selected draft, to check and create in D365. */}
-      <div className="m-4 flex min-h-[640px] min-w-0 flex-1 flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-black/[0.035] shadow-[0_1px_2px_rgb(16_24_40/0.03),0_8px_24px_-8px_rgb(16_24_40/0.06)] lg:min-h-0 lg:ml-0 dark:ring-white/10">
-        {selected ? (
-          <LeadForm
-            key={selected.id}
-            tender={selected}
-            waiting={waiting}
-            onDone={next}
-            onOpenEmail={mailOf(selected.id) ? () => onOpen(mailOf(selected.id)!.id) : undefined}
-            emailSubject={mailOf(selected.id)?.subject}
-            position={{
-              index: Math.max(
-                0,
-                leads.findIndex((x) => x.t.id === selected.id),
-              ),
-              total: leads.length,
-              go: (d: number) => {
-                const i = leads.findIndex((x) => x.t.id === selected.id);
-                const to = leads[(i + d + leads.length) % leads.length];
-                if (to) select(to.t.id);
-              },
-            }}
-          />
-        ) : (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 p-10 text-center text-sm text-muted-foreground">
-            <Inbox className="size-7" />
-            No drafts yet. Run the AI over your emails to prepare them.
+      {/* Status chips */}
+      <div
+        role="tablist"
+        aria-label="Draft status"
+        className="flex shrink-0 flex-wrap gap-2 border-b border-black/[0.05] bg-card px-4 py-3 sm:px-6 dark:border-white/[0.06]"
+      >
+        {DRAFT_FILTERS.map((f) => {
+          const active = filter === f.key;
+          const Icon = f.icon;
+          return (
+            <button
+              key={f.key}
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(f.key)}
+              className={cn(
+                "flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm transition-all",
+                active
+                  ? "border-transparent bg-card font-semibold text-foreground shadow-[0_1px_2px_rgb(16_24_40/0.06),0_2px_8px_-2px_rgb(16_24_40/0.08)] ring-1 ring-black/[0.08] dark:ring-white/15"
+                  : "border-dashed border-black/[0.12] text-muted-foreground hover:border-black/20 hover:text-foreground dark:border-white/15",
+              )}
+            >
+              <Icon className={cn("size-4", active ? "text-primary" : "")} />
+              {f.label}
+              <span
+                className={cn("tabular text-[13px] font-normal", active ? "text-muted-foreground" : "text-muted-foreground/70")}
+              >
+                {counts[f.key]}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <FilterChips facets={facets} filters={filters} />
+
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        {/* Left: the drafts the AI prepared, one selected. */}
+        <aside className="flex shrink-0 flex-col border-b border-black/[0.06] lg:min-h-0 lg:w-[380px] lg:border-r lg:border-b-0 xl:w-[420px] dark:border-white/[0.06]">
+          <div className="max-h-[50vh] min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-5 lg:max-h-none">
+            {visible.length === 0 && (
+              <EmptyLane
+                text={
+                  leads.length === 0
+                    ? "No new tenders in the mailbox."
+                    : narrowed
+                      ? "No drafts match your search or filters."
+                      : DRAFT_FILTERS.find((f) => f.key === filter)!.empty
+                }
+              />
+            )}
+            {visible.map(({ m, t }, i) => (
+              <motion.div
+                key={m.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+              >
+                <DraftItem m={m} t={t} on={t.id === selected?.id} onSelect={() => select(t.id)} />
+              </motion.div>
+            ))}
+            {filter === "created" && dupMail.length > 0 && (
+              <div className="space-y-2.5 pt-5">
+                <h3 className="px-1 text-xs font-bold tracking-wide text-primary uppercase">Already a lead</h3>
+                {dupMail.map((m) => (
+                  <MailRow
+                    key={m.id}
+                    m={m}
+                    icon={<Copy className="size-3.5" />}
+                    note={`Linked to ${tenderOf(m)?.lead.leadId}`}
+                    time={when(m.at)}
+                    onOpen={onOpen}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </aside>
+
+        {/* Right: the selected draft, to check and create in D365. */}
+        <div className="flex min-h-[640px] min-w-0 flex-1 flex-col overflow-hidden bg-card lg:min-h-0">
+          {selected ? (
+            <LeadForm
+              key={selected.id}
+              tender={selected}
+              waiting={waiting}
+              onDone={next}
+              onOpenEmail={mailOf(selected.id) ? () => onOpen(mailOf(selected.id)!.id) : undefined}
+              emailSubject={mailOf(selected.id)?.subject}
+              position={{
+                index: Math.max(
+                  0,
+                  leads.findIndex((x) => x.t.id === selected.id),
+                ),
+                total: leads.length,
+                go: (d: number) => {
+                  const i = leads.findIndex((x) => x.t.id === selected.id);
+                  const to = leads[(i + d + leads.length) % leads.length];
+                  if (to) select(to.t.id);
+                },
+              }}
+            />
+          ) : (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 p-10 text-center text-sm text-muted-foreground">
+              <Inbox className="size-7" />
+              No drafts yet. Run the AI over your emails to prepare them.
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
 /** Shown on both sides once every draft is in D365: the list says it is clear, the detail side says what happened and what is next. */
-function AllDone({ created, dismissed, linked, onRun }: { created: number; dismissed: number; linked: number; onRun: () => void }) {
+function AllDone({
+  created,
+  dismissed,
+  linked,
+  onRun,
+}: {
+  created: number;
+  dismissed: number;
+  linked: number;
+  onRun: () => void;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -807,18 +954,15 @@ function AllDone({ created, dismissed, linked, onRun }: { created: number; dismi
       className="flex min-h-0 flex-1 flex-col lg:flex-row"
     >
       <aside className="flex shrink-0 flex-col border-b lg:min-h-0 lg:w-[380px] lg:border-r lg:border-b-0 xl:w-[420px]">
-        <div className="shrink-0 px-4 pt-4 pb-2">
-          <h3 className="text-xs font-bold tracking-wide text-primary uppercase">
-            Lead drafts <span className="text-[11px] font-semibold tracking-normal text-muted-foreground normal-case">(0 to review)</span>
-          </h3>
-        </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
           <span className="grid size-12 place-items-center rounded-2xl bg-muted text-muted-foreground">
             <Inbox className="size-6" />
           </span>
           <div>
             <p className="text-sm font-semibold text-foreground">Inbox clear</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">No drafts waiting. New ones appear here when the AI finds tenders.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              No drafts waiting. New ones appear here when the AI finds tenders.
+            </p>
           </div>
         </div>
       </aside>
@@ -831,7 +975,12 @@ function AllDone({ created, dismissed, linked, onRun }: { created: number; dismi
         <motion.span
           initial={{ scale: 0.6, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
+          transition={{
+            type: "spring",
+            stiffness: 300,
+            damping: 18,
+            delay: 0.1,
+          }}
           className="relative grid size-20 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60 dark:bg-emerald-950/50 dark:text-emerald-400 dark:ring-emerald-950/30"
         >
           <Check className="size-9" strokeWidth={2.5} />
@@ -848,8 +997,8 @@ function AllDone({ created, dismissed, linked, onRun }: { created: number; dismi
             </>
           ) : (
             <>
-              No new tenders in your emails{linked > 0 && <> · {linked} already a lead</>}. The AI prepares a draft here as soon as one
-              arrives.
+              No new tenders in your emails
+              {linked > 0 && <> · {linked} already a lead</>}. The AI prepares a draft here as soon as one arrives.
             </>
           )}
         </p>
@@ -867,63 +1016,207 @@ function AllDone({ created, dismissed, linked, onRun }: { created: number; dismi
 }
 
 /** One draft in the list, kept light: the tender and its pre-qual, then the client and the next date (or the lead number once created). */
+type DraftFilter = "review" | "created" | "dismissed";
+
+type InboxSort = "fit" | "newest" | "oldest" | "closing";
+type Row = { m: MailItem; t: Tender };
+
+const SORTS: Record<InboxSort, { label: string; compare: (a: Row, b: Row) => number }> = {
+  fit: { label: "Best fit", compare: (a, b) => fitScore(b.t) - fitScore(a.t) },
+  newest: { label: "Newest drafted", compare: (a, b) => b.t.discoveredAt.localeCompare(a.t.discoveredAt) },
+  oldest: { label: "Oldest drafted", compare: (a, b) => a.t.discoveredAt.localeCompare(b.t.discoveredAt) },
+  closing: { label: "Closing soonest", compare: (a, b) => a.t.deadline.localeCompare(b.t.deadline) },
+};
+
+const DRAFTED_BUCKETS = ["Today", "Yesterday", "Last 7 days", "Older"];
+
+/** Which "Drafted" filter option a draft falls in. */
+function draftedBucket(iso: string) {
+  if (isToday(iso)) return "Today";
+  const d = daysSince(iso);
+  if (d <= 1) return "Yesterday";
+  return d <= 7 ? "Last 7 days" : "Older";
+}
+
+/** Sort icon in the top bar; the menu lists the orders with a check on the current one. */
+function SortMenu({ sort, onSort }: { sort: InboxSort; onSort: (s: InboxSort) => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <button
+            aria-label={`Sort: ${SORTS[sort].label}`}
+            title={`Sort: ${SORTS[sort].label}`}
+            className={cn(
+              "grid size-9 place-items-center rounded-full transition-colors",
+              sort !== "fit" ? "bg-primary/[0.08] text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          />
+        }
+      >
+        <Settings2 className="size-[18px] -scale-x-100" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-52 rounded-xl p-1.5">
+        <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Sort by</div>
+        {(Object.keys(SORTS) as InboxSort[]).map((k) => (
+          <DropdownMenuItem
+            key={k}
+            onClick={() => onSort(k)}
+            className={cn("gap-2.5 rounded-lg px-2.5 py-2 text-sm", k === sort && "font-semibold text-primary")}
+          >
+            {SORTS[k].label}
+            {k === sort && <Check className="ml-auto" />}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+const DRAFT_FILTERS: {
+  key: DraftFilter;
+  label: string;
+  empty: string;
+  icon: typeof AlertTriangle;
+}[] = [
+  {
+    key: "review",
+    label: "To review",
+    empty: "Nothing left to review.",
+    icon: AlertTriangle,
+  },
+  {
+    key: "created",
+    label: "Created in D365",
+    empty: "No leads created yet.",
+    icon: BadgeCheck,
+  },
+  {
+    key: "dismissed",
+    label: "Dismissed",
+    empty: "Nothing dismissed.",
+    icon: Ban,
+  },
+];
+
+/** "6 of 12 reviewed" with a small ring and the percentage, on the right of the top bar. */
+function ReviewProgress({ done, total }: { done: number; total: number }) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <div className="ml-auto flex items-center gap-2.5 rounded-full bg-muted/60 py-1.5 pr-1.5 pl-2">
+      <svg viewBox="0 0 24 24" className="size-6 -rotate-90" aria-hidden>
+        <circle cx="12" cy="12" r="9.5" fill="none" strokeWidth="3" className="stroke-black/[0.08] dark:stroke-white/15" />
+        <motion.circle
+          cx="12"
+          cy="12"
+          r="9.5"
+          fill="none"
+          strokeWidth="3"
+          strokeLinecap="round"
+          className="stroke-primary"
+          initial={false}
+          animate={{ pathLength: Math.max(done / (total || 1), 0.001) }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </svg>
+      <span className="text-sm whitespace-nowrap">
+        <b className="tabular font-bold">
+          {done} of {total}
+        </b>{" "}
+        <span className="text-muted-foreground">reviewed</span>
+      </span>
+      <span className="tabular rounded-full bg-card px-2 py-0.5 text-xs font-semibold ring-1 ring-black/[0.05] dark:ring-white/10">
+        {pct}%
+      </span>
+    </div>
+  );
+}
+
+function draftFilterOf(t: Tender): DraftFilter {
+  if (t.status === "Draft") return "review";
+  return t.status === "Not a tender" ? "dismissed" : "created";
+}
+
 function DraftItem({ m, t, on, onSelect }: { m: MailItem; t: Tender; on: boolean; onSelect: () => void }) {
   const created = t.status !== "Draft" && t.status !== "Not a tender";
   const dismissed = t.status === "Not a tender";
+  const possible = m.kind === "possible" && !created && !dismissed;
   const next = t.actions.filter((a) => a.due && daysUntil(a.due) >= 0).sort((a, b) => a.due!.localeCompare(b.due!))[0];
   const soon = next && daysUntil(next.due!) <= 7;
+  const drafted = isToday(t.discoveredAt) ? `today, ${formatTime(t.discoveredAt)}` : formatDateTime(t.discoveredAt);
+  const score = fitScore(t);
   return (
     <Tooltip>
       <TooltipTrigger
         render={<button onClick={onSelect} aria-current={on || undefined} />}
         className={cn(
-          "relative w-full rounded-2xl px-4 py-3 text-left ring-1 transition-all",
-          on ? "bg-card ring-2 ring-primary/70 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_4px_12px_-4px_rgb(16_24_40/0.06)]" : "bg-card ring-black/[0.05] shadow-[0_1px_2px_rgb(16_24_40/0.04),0_4px_12px_-4px_rgb(16_24_40/0.06)] hover:ring-primary/25 dark:ring-white/10",
-          (created || dismissed) && !on && "opacity-60",
+          "flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors",
+          on ? "bg-zinc-100 dark:bg-white/[0.06]" : "hover:bg-zinc-50 dark:hover:bg-white/[0.03]",
         )}
       >
-        <span className="flex items-center gap-2">
-          {m.kind === "possible" && !created && !dismissed && <AlertTriangle className="size-3.5 shrink-0 text-amber-600" />}
-          <span
-            className={cn(
-              "min-w-0 flex-1 truncate text-sm leading-snug font-medium",
-              on ? "text-primary" : "text-foreground",
-            )}
-          >
-            {t.title}
-          </span>
-        </span>
-        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground/80">{t.buyer}</span>
-        <span className="mt-2.5 flex items-center justify-between gap-3 text-xs font-normal">
-          <FitPill t={t} />
-          {created ? (
-            <span className="flex shrink-0 items-center gap-0.5 font-medium text-emerald-700">
-              <Check className="size-3" /> {t.lead.leadId}
-            </span>
-          ) : dismissed ? (
-            <span className="shrink-0 text-muted-foreground">Not a tender</span>
-          ) : next ? (
-            <span className={cn("shrink-0", soon ? "text-red-700 dark:text-red-400" : "text-foreground/70")}>
-              {DEADLINE_VERB[next.kind]} {new Date(next.due!).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-            </span>
-          ) : (
-            <span className="shrink-0 text-muted-foreground">No dates</span>
+        <span
+          className={cn(
+            "grid size-10 shrink-0 place-items-center rounded-full border border-dashed",
+            possible ? "border-amber-300 text-amber-600" : "border-zinc-300 text-muted-foreground dark:border-white/20",
           )}
+        >
+          {possible ? <AlertTriangle className="size-4" /> : <Building2 className="size-4" />}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-2">
+            <span
+              className={cn(
+                "min-w-0 flex-1 truncate text-sm leading-snug font-semibold",
+                created || dismissed ? "text-foreground/60" : "text-foreground",
+              )}
+            >
+              {t.title}
+            </span>
+            <FitPill t={t} />
+          </span>
+          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t.buyer}</span>
+          <span className="mt-1.5 flex items-center justify-between gap-3 text-xs">
+            <span className="min-w-0 truncate text-muted-foreground">Drafted {drafted}</span>
+            {created ? (
+              <span className="flex shrink-0 items-center gap-0.5 font-medium text-emerald-700 dark:text-emerald-400">
+                <Check className="size-3" /> {t.lead.leadId}
+              </span>
+            ) : dismissed ? (
+              <span className="shrink-0 text-muted-foreground">Not a tender</span>
+            ) : next ? (
+              <span className={cn("shrink-0", soon ? "text-red-700 dark:text-red-400" : "text-foreground/70")}>
+                {DEADLINE_VERB[next.kind]} {new Date(next.due!).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+              </span>
+            ) : (
+              <span className="shrink-0 text-muted-foreground">No dates</span>
+            )}
+          </span>
         </span>
       </TooltipTrigger>
       <TooltipContent side="right" align="start" className="max-w-72 flex-col items-start gap-0.5 text-left">
         <span className="block font-semibold">{t.title}</span>
         <span className="block opacity-80">{t.buyer}</span>
+        <span className="block opacity-80">
+          Fit score {score} · {t.actions.length} deadlines &amp; obligations
+        </span>
         {next && !created && !dismissed && (
           <span className="block opacity-80">
-            {next.label} · {formatDate(next.due!)}
+            Next: {next.label} · {formatDate(next.due!)}
           </span>
         )}
-        {m.kind === "possible" && !created && !dismissed && <span className="block opacity-80">Possible tender: please check</span>}
+        {possible && <span className="block opacity-80">Possible tender: please check</span>}
       </TooltipContent>
     </Tooltip>
   );
 }
+
+const DEADLINE_VERB: Record<TenderAction["kind"], string> = {
+  "Submission deadline": "Submit",
+  "Clarification deadline": "Questions",
+  "Site visit": "Site visit",
+  "Tender fee": "Pay fee",
+  NDA: "Sign NDA",
+};
 
 /** The run in numbers, on one line under the title. */
 function RunSummary({ mail, tenderOf }: { mail: MailItem[]; tenderOf: (m: MailItem) => Tender | undefined }) {
@@ -934,9 +1227,9 @@ function RunSummary({ mail, tenderOf }: { mail: MailItem[]; tenderOf: (m: MailIt
   const yes = tenders.filter(aiPrequalified).length;
   const dups = mail.filter((m) => m.kind === "duplicate").length;
   return (
-    <p className="mt-0.5 truncate text-[13px] text-foreground/70">
-      {mail.length} emails read · <b className="font-semibold text-foreground">{tenders.length} lead drafts</b> · {yes} pre-qualified ·{" "}
-      {dups} already a lead
+    <p className="text-xs">
+      {mail.length} emails read · <b className="font-semibold">{tenders.length} lead drafts</b> · {yes} pre-qualified · {dups}{" "}
+      already a lead
     </p>
   );
 }
@@ -979,11 +1272,3 @@ function MailRow({
     </Tooltip>
   );
 }
-
-const DEADLINE_VERB: Record<TenderAction["kind"], string> = {
-  "Submission deadline": "Submit",
-  "Clarification deadline": "Questions",
-  "Site visit": "Site visit",
-  "Tender fee": "Pay fee",
-  NDA: "Sign NDA",
-};

@@ -409,7 +409,7 @@ function ScanResults({ scan }: { scan: LastScan }) {
                     {t.intake === "Email alert" ? <Mail className="size-3" /> : <Radar className="size-3" />}
                     {t.intake === "Email alert" ? "from email alert" : "from portal scan"}
                     <span>·</span>
-                    {t.actions.length} actions logged
+                    {t.actions.length} deadlines &amp; obligations logged
                   </div>
                 </Link>
               </motion.div>
