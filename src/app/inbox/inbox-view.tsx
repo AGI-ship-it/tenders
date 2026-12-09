@@ -7,11 +7,12 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
   ArrowRight,
-  Settings2,
+  ListFilter,
   BadgeCheck,
   Building2,
   Ban,
   Check,
+  CheckCheck,
   Copy,
   FileText,
   Inbox,
@@ -20,7 +21,6 @@ import {
   RotateCw,
   Search,
   Sparkles,
-  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -39,6 +39,7 @@ import { CountUp } from "@/components/step-tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
+import { EmptySearch, EmptyState, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { LeadForm } from "@/components/lead-form";
 import outlookIcon from "@/assets/outlook.svg";
 
@@ -645,10 +646,6 @@ function OutlookLogo({ className }: { className?: string }) {
   return <img src={outlookIcon.src} alt="Outlook" draggable={false} className={cn("object-contain", className)} />;
 }
 
-function EmptyLane({ text }: { text: string }) {
-  return <p className="rounded-lg border border-dashed px-3 py-4 text-center text-[11px] text-muted-foreground">{text}</p>;
-}
-
 // ---------------------------------------------------------------------------
 // Results
 
@@ -696,12 +693,12 @@ function Results({
   const [filter, setFilter] = useState<DraftFilter>("review");
   // Search and the filter menu narrow the list first; the status chips count what is left.
   const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const q = query.trim().toLowerCase();
   const matched = leads.filter(
     ({ m, t }) =>
       (!q || [t.title, t.buyer, t.sourceRef, t.location, m.subject].some((v) => v?.toLowerCase().includes(q))) &&
-      filters.matches("drafted", draftedBucket(t.discoveredAt)) &&
+      filters.matchesDate("drafted", t.discoveredAt, draftedBucket(t.discoveredAt)) &&
+      filters.matchesDate("closing", t.deadline, closingBucket(t.deadline)) &&
       filters.matches("fit", aiPrequalified(t) ? "Yes" : "No") &&
       filters.matches("service", t.category) &&
       filters.matches("emirate", t.emirate),
@@ -712,7 +709,8 @@ function Results({
   const narrowed = q !== "" || filters.count > 0;
   const allLeads = allMail.filter(isTenderMail).map((m) => tenderOf(m)!);
   const facets: Facet[] = [
-    { key: "drafted", label: "Drafted", options: DRAFTED_BUCKETS },
+    { key: "drafted", label: "Drafted", options: DRAFTED_BUCKETS, dateRange: true },
+    { key: "closing", label: "Closing date", options: CLOSING_BUCKETS, dateRange: true },
     { key: "fit", label: "AI pre-qualified", options: ["Yes", "No"] },
     { key: "service", label: "Service", options: [...new Set(allLeads.map((t) => t.category))].sort() },
     { key: "emirate", label: "Emirate", options: [...new Set(allLeads.map((t) => t.emirate))].sort() },
@@ -740,62 +738,10 @@ function Results({
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-card">
       {/* Top bar: title, filter and search on the left; review progress on the right. */}
-      <div className="flex h-16 shrink-0 items-center gap-1 border-b border-black/[0.05] bg-card px-4 sm:px-6 dark:border-white/[0.06]">
-        <h2 className="mr-3 text-lg font-bold tracking-tight">Inbox</h2>
-        <FilterMenu facets={facets} filters={filters} iconOnly />
+      <Toolbar title="Inbox">
         <SortMenu sort={sort} onSort={setSort} />
-        <AnimatePresence initial={false}>
-          {searchOpen || query ? (
-            <motion.label
-              key="search"
-              initial={{ width: 36, opacity: 0 }}
-              animate={{ width: 260, opacity: 1 }}
-              exit={{ width: 36, opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex h-9 min-w-0 items-center gap-2 overflow-hidden rounded-full bg-muted/70 px-3 focus-within:ring-2 focus-within:ring-primary/25"
-            >
-              <Search className="size-4 shrink-0 text-muted-foreground" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onBlur={() => !query && setSearchOpen(false)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") {
-                    setQuery("");
-                    setSearchOpen(false);
-                  }
-                }}
-                placeholder="Search drafts"
-                aria-label="Search drafts"
-                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/70"
-              />
-              {query && (
-                <button
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    setQuery("");
-                    setSearchOpen(false);
-                  }}
-                  aria-label="Clear search"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  <X className="size-3.5" />
-                </button>
-              )}
-            </motion.label>
-          ) : (
-            <button
-              key="search-icon"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search drafts"
-              title="Search"
-              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Search className="size-[18px]" />
-            </button>
-          )}
-        </AnimatePresence>
+        <FilterMenu facets={facets} filters={filters} iconOnly />
+        <ToolbarSearch value={query} onChange={setQuery} placeholder="Search drafts" />
         <Tooltip>
           <TooltipTrigger
             render={<span />}
@@ -818,41 +764,14 @@ function Results({
         <Button size="lg" className="ml-1" onClick={onRun}>
           <RotateCw /> <span className="hidden sm:inline">Scan again</span>
         </Button>
-      </div>
+      </Toolbar>
 
-      {/* Status chips */}
-      <div
-        role="tablist"
-        aria-label="Draft status"
-        className="flex shrink-0 flex-wrap gap-2 border-b border-black/[0.05] bg-card px-4 py-3 sm:px-6 dark:border-white/[0.06]"
-      >
-        {DRAFT_FILTERS.map((f) => {
-          const active = filter === f.key;
-          const Icon = f.icon;
-          return (
-            <button
-              key={f.key}
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(f.key)}
-              className={cn(
-                "flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm transition-all",
-                active
-                  ? "border-transparent bg-card font-semibold text-foreground shadow-[0_1px_2px_rgb(16_24_40/0.06),0_2px_8px_-2px_rgb(16_24_40/0.08)] ring-1 ring-black/[0.08] dark:ring-white/15"
-                  : "border-dashed border-black/[0.12] text-muted-foreground hover:border-black/20 hover:text-foreground dark:border-white/15",
-              )}
-            >
-              <Icon className={cn("size-4", active ? "text-primary" : "")} />
-              {f.label}
-              <span
-                className={cn("tabular text-[13px] font-normal", active ? "text-muted-foreground" : "text-muted-foreground/70")}
-              >
-                {counts[f.key]}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <StatusChips
+        label="Draft status"
+        value={filter}
+        onChange={setFilter}
+        items={DRAFT_FILTERS.map((f) => ({ key: f.key, label: f.label, icon: f.icon, count: counts[f.key] }))}
+      />
 
       <FilterChips facets={facets} filters={filters} />
 
@@ -860,17 +779,22 @@ function Results({
         {/* Left: the drafts the AI prepared, one selected. */}
         <aside className="flex shrink-0 flex-col border-b border-black/[0.06] lg:min-h-0 lg:w-[380px] lg:border-r lg:border-b-0 xl:w-[420px] dark:border-white/[0.06]">
           <div className="max-h-[50vh] min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-5 lg:max-h-none">
-            {visible.length === 0 && (
-              <EmptyLane
-                text={
-                  leads.length === 0
-                    ? "No new tenders in the mailbox."
-                    : narrowed
-                      ? "No drafts match your search or filters."
-                      : DRAFT_FILTERS.find((f) => f.key === filter)!.empty
-                }
-              />
-            )}
+            {visible.length === 0 &&
+              (narrowed && leads.length > 0 ? (
+                <EmptySearch
+                  query={query}
+                  noun="drafts"
+                  actions={[
+                    ...(query ? [{ label: "Clear search", onClick: () => setQuery("") }] : []),
+                    ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
+                  ]}
+                />
+              ) : (
+                <EmptyState
+                  {...DRAFT_EMPTY[leads.length === 0 ? "none" : filter]}
+                  action={filter !== "review" ? { label: "Back to drafts to review", onClick: () => setFilter("review") } : undefined}
+                />
+              ))}
             {visible.map(({ m, t }, i) => (
               <motion.div
                 key={m.id}
@@ -1029,6 +953,15 @@ const SORTS: Record<InboxSort, { label: string; compare: (a: Row, b: Row) => num
 };
 
 const DRAFTED_BUCKETS = ["Today", "Yesterday", "Last 7 days", "Older"];
+const CLOSING_BUCKETS = ["Closed", "Next 7 days", "8–30 days", "After 30 days"];
+
+/** Which "Closing date" filter option a tender's deadline falls in. */
+function closingBucket(deadline: string) {
+  const d = daysUntil(deadline);
+  if (d < 0) return "Closed";
+  if (d <= 7) return "Next 7 days";
+  return d <= 30 ? "8–30 days" : "After 30 days";
+}
 
 /** Which "Drafted" filter option a draft falls in. */
 function draftedBucket(iso: string) {
@@ -1054,7 +987,7 @@ function SortMenu({ sort, onSort }: { sort: InboxSort; onSort: (s: InboxSort) =>
           />
         }
       >
-        <Settings2 className="size-[18px] -scale-x-100" />
+        <ListFilter className="size-[18px]" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-52 rounded-xl p-1.5">
         <div className="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">Sort by</div>
@@ -1098,6 +1031,30 @@ const DRAFT_FILTERS: {
     icon: Ban,
   },
 ];
+
+/** What an empty status chip says, with its own icon in the illustration. */
+const DRAFT_EMPTY: Record<DraftFilter | "none", { icon: typeof AlertTriangle; title: string; hint: string }> = {
+  none: {
+    icon: Inbox,
+    title: "No tenders in your emails yet",
+    hint: "The AI prepares a lead draft here as soon as a tender arrives in a connected inbox.",
+  },
+  review: {
+    icon: CheckCheck,
+    title: "All drafts reviewed",
+    hint: "Nothing waiting. New drafts appear here when the AI finds tenders in your emails.",
+  },
+  created: {
+    icon: BadgeCheck,
+    title: "No leads created in D365 yet",
+    hint: "Check a draft and choose Create lead in D365. It shows up here and in the Lead pipeline.",
+  },
+  dismissed: {
+    icon: Ban,
+    title: "Nothing dismissed",
+    hint: "Drafts you mark as Not a tender land here, so the AI learns what to skip.",
+  },
+};
 
 /** "6 of 12 reviewed" with a small ring and the percentage, on the right of the top bar. */
 function ReviewProgress({ done, total }: { done: number; total: number }) {
@@ -1166,7 +1123,7 @@ function DraftItem({ m, t, on, onSelect }: { m: MailItem; t: Tender; on: boolean
           <span className="flex items-center gap-2">
             <span
               className={cn(
-                "min-w-0 flex-1 truncate text-sm leading-snug font-semibold",
+                "min-w-0 flex-1 truncate text-[13px] leading-tight font-semibold",
                 created || dismissed ? "text-foreground/60" : "text-foreground",
               )}
             >
@@ -1174,8 +1131,8 @@ function DraftItem({ m, t, on, onSelect }: { m: MailItem; t: Tender; on: boolean
             </span>
             <FitPill t={t} />
           </span>
-          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t.buyer}</span>
-          <span className="mt-1.5 flex items-center justify-between gap-3 text-xs">
+          <span className="block truncate text-xs leading-tight text-muted-foreground">{t.buyer}</span>
+          <span className="mt-2.5 flex items-center justify-between gap-3 text-xs leading-tight">
             <span className="min-w-0 truncate text-muted-foreground">Drafted {drafted}</span>
             {created ? (
               <span className="flex shrink-0 items-center gap-0.5 font-medium text-emerald-700 dark:text-emerald-400">

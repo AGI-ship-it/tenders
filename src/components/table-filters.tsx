@@ -2,10 +2,11 @@
 
 import { useCallback, useState } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { Check, ChevronLeft, ChevronRight, ListFilter, Search, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, ListFilter, Search, Settings2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { RangeCalendar } from "@/components/ui/calendar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,6 +20,24 @@ export interface Facet {
   key: string;
   label: string;
   options: string[];
+  /** A date field: besides its preset options, the menu offers a custom From / To range. */
+  dateRange?: boolean;
+}
+
+/** A custom date range is stored among a facet's values as "range:YYYY-MM-DD..YYYY-MM-DD" (either end may be empty). */
+const RANGE = "range:";
+export const isRange = (v: string) => v.startsWith(RANGE);
+function parseRange(v: string) {
+  const [from = "", to = ""] = v.slice(RANGE.length).split("..");
+  return { from, to };
+}
+const shortDate = (d: string) => new Date(`${d}T00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+/** How a value reads in chips: presets as they are, a range as "1 Dec – 31 Dec". */
+export function valueLabel(v: string) {
+  if (!isRange(v)) return v;
+  const { from, to } = parseRange(v);
+  if (from && to) return `${shortDate(from)} – ${shortDate(to)}`;
+  return from ? `From ${shortDate(from)}` : `Until ${shortDate(to)}`;
 }
 
 /** Selected options per facet; an empty or missing list means no filter. */
@@ -41,6 +60,12 @@ export function useTableFilters() {
     setOps((o) => ({ ...o, [key]: "is" }));
   };
   const setOp = (key: string, op: FilterOp) => setOps((o) => ({ ...o, [key]: op }));
+  /** Set (or replace) the custom date range of a date facet; both ends empty removes it. */
+  const setRange = (key: string, from: string, to: string) =>
+    setValues((v) => {
+      const rest = (v[key] ?? []).filter((o) => !isRange(o));
+      return { ...v, [key]: from || to ? [...rest, `${RANGE}${from}..${to}`] : rest };
+    });
   const clear = () => {
     setValues({});
     setOps({});
@@ -54,8 +79,36 @@ export function useTableFilters() {
     },
     [values, ops],
   );
+  /** For a date facet: the row passes if its preset bucket is selected or its date falls in the custom range. */
+  const matchesDate = useCallback(
+    (key: string, isoDate: string, bucket: string) => {
+      const sel = values[key];
+      if (!sel?.length) return true;
+      const day = isoDate.slice(0, 10);
+      const hit = sel.some((v) => {
+        if (!isRange(v)) return v === bucket;
+        const { from, to } = parseRange(v);
+        return (!from || day >= from) && (!to || day <= to);
+      });
+      return (ops[key] ?? "is") === "is" ? hit : !hit;
+    },
+    [values, ops],
+  );
   const count = Object.values(values).reduce((n, l) => n + l.length, 0);
-  return { values, ops, toggle, remove, removeFacet, setOp, clear, matches, count, key: JSON.stringify([values, ops]) };
+  return {
+    values,
+    ops,
+    toggle,
+    remove,
+    removeFacet,
+    setOp,
+    setRange,
+    clear,
+    matches,
+    matchesDate,
+    count,
+    key: JSON.stringify([values, ops]),
+  };
 }
 
 /** The heading row of a table card: title and count on the left, search, filters and actions on the right. */
@@ -145,7 +198,7 @@ export function FilterMenu({
             />
           }
         >
-          <ListFilter className="size-[18px]" />
+          <Settings2 className="size-[18px] -scale-x-100" />
           {filters.count > 0 && (
             <span className="tabular absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
               {filters.count}
@@ -163,7 +216,10 @@ export function FilterMenu({
           <ListFilter />
         </DropdownMenuTrigger>
       )}
-      <DropdownMenuContent align={iconOnly ? "start" : "end"} className="w-64 rounded-xl p-1.5">
+      <DropdownMenuContent
+        align={iconOnly ? "start" : "end"}
+        className={cn("rounded-xl p-1.5", facet?.dateRange ? "w-72" : "w-64")}
+      >
         {facet ? (
           <>
             <DropdownMenuItem closeOnClick={false} onClick={() => setOpenKey(null)} className={cn(ITEM, "text-muted-foreground")}>
@@ -188,6 +244,16 @@ export function FilterMenu({
                 </CheckboxOption>
               ))}
             </div>
+            {facet.dateRange && (
+              <>
+                <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
+                <CustomRange
+                  key={selected.find(isRange) ?? "none"}
+                  value={selected.find(isRange)}
+                  onApply={(from, to) => filters.setRange(facet.key, from, to)}
+                />
+              </>
+            )}
           </>
         ) : (
           <>
@@ -222,6 +288,54 @@ export function FilterMenu({
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/** "Custom range": From and To dates with Apply, under a date facet's presets. Keys typed here stay out of the menu. */
+function CustomRange({ value, onApply }: { value?: string; onApply: (from: string, to: string) => void }) {
+  const initial = value ? parseRange(value) : { from: "", to: "" };
+  const [from, setFrom] = useState(initial.from);
+  const [to, setTo] = useState(initial.to);
+  const changed = from !== initial.from || to !== initial.to;
+  const end = (label: string, day: string, active: boolean) => (
+    <div
+      className={cn(
+        "rounded-lg px-2.5 py-1.5 ring-1 transition-colors",
+        active ? "bg-card ring-primary/40" : "bg-muted/60 ring-transparent",
+      )}
+    >
+      <div className="text-[11px] text-muted-foreground">{label}</div>
+      <div className={cn("text-[13px] font-medium", !day && "text-muted-foreground/70")}>
+        {day ? new Date(`${day}T00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Pick a day"}
+      </div>
+    </div>
+  );
+  return (
+    <div className="space-y-2.5 px-2.5 pt-1 pb-1.5" onKeyDown={(e) => e.stopPropagation()}>
+      <div className={MENU_LABEL}>Custom range</div>
+      <div className="grid grid-cols-2 gap-2">
+        {end("From", from, !from || (!!from && !!to))}
+        {end("To", to, !!from && !to)}
+      </div>
+      <RangeCalendar
+        from={from}
+        to={to}
+        onChange={(f, t) => {
+          setFrom(f);
+          setTo(t);
+        }}
+      />
+      <div className="flex justify-end gap-2">
+        {value && (
+          <Button variant="ghost" size="xs" onClick={() => onApply("", "")}>
+            Remove
+          </Button>
+        )}
+        <Button size="xs" disabled={!changed || !from} onClick={() => onApply(from, to)}>
+          Apply
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -308,7 +422,7 @@ function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnT
         <DropdownMenuTrigger
           render={<button className={cn(SEGMENT, "gap-1 font-semibold text-primary")} aria-label={`${f.label} values`} />}
         >
-          <span className="max-w-48 truncate">{selected[0]}</span>
+          <span className="max-w-48 truncate">{valueLabel(selected[0])}</span>
           {many && <span className="tabular font-medium text-muted-foreground">+{selected.length - 1}</span>}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-60 rounded-xl p-1.5">

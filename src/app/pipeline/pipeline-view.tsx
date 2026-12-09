@@ -4,19 +4,42 @@ import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDemo } from "@/lib/store";
 import { PROSPECT_STATUSES, aiPrequalified, fitScore, inD365, isActive, priorityScore, prospectStatus } from "@/lib/scoring";
-import { ChevronRight, Download } from "lucide-react";
+import {
+  Ban,
+  BadgeCheck,
+  ChevronRight,
+  CircleX,
+  Download,
+  FileText,
+  Hourglass,
+  Layers,
+  UserCheck,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { downloadCsv } from "@/lib/csv";
 import { Button } from "@/components/ui/button";
 import { daysUntil, formatDate, hoursLeft } from "@/lib/format";
 import type { ProspectStatus, Tender } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { FilterChips, FilterMenu, TableHeader, useTableFilters, type Facet } from "@/components/table-filters";
+import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
+import { EmptySearch, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { SortTh, nextSort, type SortState } from "@/components/sort-header";
 import { TablePagination, usePagination } from "@/components/table-pagination";
 import { PageHeader, PrequalBadge, StatusBadge, boldD365 } from "@/components/shared";
 
 type SortKey = "priority" | "lead" | "deadline" | "fit" | "status";
+
+/** One icon per status chip, in the same style as the Inbox chips. */
+const STATUS_ICON: Record<ProspectStatus | "All", LucideIcon> = {
+  All: Layers,
+  Draft: FileText,
+  "BD Head review": UserCheck,
+  "Awaiting HoD": Hourglass,
+  "Opportunity created": BadgeCheck,
+  Rejected: CircleX,
+  "Not a tender": Ban,
+};
 
 /**
  * Screen 3 · the Lead Pipeline: every D365 lead the Bid Analyst created from an AI draft, with the AI pre-qualification and where it
@@ -69,7 +92,8 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
           matches("status", prospectStatus(t.status)) &&
           (tab === "All" || t.status === tab) &&
           matches("ai", aiPrequalified(t) ? "Yes" : "No") &&
-          (!needle || `${t.id} ${t.lead.leadId} ${t.opportunity?.oppId ?? ""} ${t.title} ${t.buyer}`.toLowerCase().includes(needle)),
+          (!needle ||
+            `${t.id} ${t.lead.leadId} ${t.opportunity?.oppId ?? ""} ${t.title} ${t.buyer}`.toLowerCase().includes(needle)),
       )
       .sort((a, b) => {
         // The lead just created comes first, then open leads above decided ones.
@@ -98,36 +122,25 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
 
       {/* The table fills the rest of the window and scrolls inside, with its headings pinned. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
-        <TableHeader title="All cases" count={rows.length} search={q} onSearch={setQ}>
-          <FilterMenu facets={facets} filters={filters} />
-          <Button size="lg" onClick={() => exportCsv(rows)} disabled={!rows.length}>
+        <Toolbar title="Lead pipeline">
+          <FilterMenu facets={facets} filters={filters} iconOnly />
+          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or buyer" />
+          <Button size="lg" className="ml-auto" onClick={() => exportCsv(rows)} disabled={!rows.length}>
             Export <Download />
           </Button>
-        </TableHeader>
+        </Toolbar>
         {/* Every status in journey order, with how many cases are in each. */}
-        <div role="tablist" aria-label="Status" className="flex flex-wrap gap-1.5 border-b px-5 py-2.5">
-          {(["All", ...PROSPECT_STATUSES] as const).map((st) => {
-            const n = st === "All" ? leads.length : leads.filter((t) => t.status === st).length;
-            const on = tab === st;
-            return (
-              <button
-                key={st}
-                role="tab"
-                aria-selected={on}
-                onClick={() => setTab(st)}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 transition-colors",
-                  on
-                    ? "bg-primary text-primary-foreground ring-primary"
-                    : "bg-card text-muted-foreground ring-border hover:text-foreground",
-                )}
-              >
-                {st === "All" ? "All" : st}
-                <span className={cn("tabular rounded-full px-1.5 text-[10px]", on ? "bg-white/20" : "bg-muted")}>{n}</span>
-              </button>
-            );
-          })}
-        </div>
+        <StatusChips
+          label="Status"
+          value={tab}
+          onChange={setTab}
+          items={(["All", ...PROSPECT_STATUSES] as const).map((st) => ({
+            key: st,
+            label: st,
+            icon: STATUS_ICON[st],
+            count: st === "All" ? leads.length : leads.filter((t) => t.status === st).length,
+          }))}
+        />
         <FilterChips facets={facets} filters={filters} />
         <div className="min-h-0 flex-1 overflow-auto">
           <table className="w-full min-w-[1040px] text-sm">
@@ -198,7 +211,9 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       {formatDate(t.deadline)}
                       {days <= 14 && (
-                        <span className={cn("ml-1.5 text-xs", days > 0 ? "font-medium text-orange-700" : "text-muted-foreground")}>
+                        <span
+                          className={cn("ml-1.5 text-xs", days > 0 ? "font-medium text-orange-700" : "text-muted-foreground")}
+                        >
                           {days > 0 ? `${days}d left` : "Closed"}
                         </span>
                       )}
@@ -230,8 +245,16 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
               })}
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-5 py-14 text-center text-sm text-muted-foreground">
-                    No leads match these filters.
+                  <td colSpan={8}>
+                    <EmptySearch
+                      query={q}
+                      noun="leads"
+                      actions={[
+                        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
+                        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
+                        ...(tab !== "All" ? [{ label: "Show all statuses", onClick: () => setTab("All") }] : []),
+                      ]}
+                    />
                   </td>
                 </tr>
               )}

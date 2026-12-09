@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Download, Inbox, Mail, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ClipboardList, Clock, Download, Hourglass, Inbox, Mail, X } from "lucide-react";
 import { currentUser, useDemo } from "@/lib/store";
 import { APPROVAL_STATUSES, IN_APPROVAL, aiPrequalified, prospectStatus } from "@/lib/scoring";
 import { downloadCsv } from "@/lib/csv";
@@ -12,7 +12,8 @@ import type { Tender } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { AiSpark } from "@/components/ai-spark";
 import { Button } from "@/components/ui/button";
-import { FilterChips, FilterMenu, TableHeader, useTableFilters, type Facet } from "@/components/table-filters";
+import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
+import { EmptySearch, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { SortTh, compareBy, nextSort, type SortState } from "@/components/sort-header";
 import { TablePagination, usePagination } from "@/components/table-pagination";
 import { DecisionPanel } from "@/components/decision-panel";
@@ -101,33 +102,15 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
   const hodOpen = hodRequests.filter((t) => t.status === "Awaiting HoD").length;
   // Switch between the register of every lead in the chain and the tracker of HoD requests, in the table header.
   const tabs = (
-    <div role="tablist" aria-label="View" className="flex flex-wrap gap-1.5">
-      {(
-        [
-          ["register", "Approval register", routed.length],
-          ["tracker", "HoD tracker", hodOpen],
-        ] as const
-      ).map(([k, label, n]) => (
-        <button
-          key={k}
-          role="tab"
-          aria-selected={view === k}
-          onClick={() => setView(k)}
-          className={cn(
-            "flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 transition-colors",
-            view === k
-              ? "bg-primary text-primary-foreground ring-primary"
-              : "bg-card text-muted-foreground ring-border hover:text-foreground",
-          )}
-        >
-          {label}
-          <span className={cn("tabular rounded-full px-1.5 text-[10px]", view === k ? "bg-white/20" : "bg-muted")}>
-            {n}
-            {k === "tracker" && " open"}
-          </span>
-        </button>
-      ))}
-    </div>
+    <StatusChips
+      label="View"
+      value={view}
+      onChange={setView}
+      items={[
+        { key: "register", label: "Approval register", icon: ClipboardList, count: routed.length },
+        { key: "tracker", label: "HoD tracker", icon: Hourglass, count: hodOpen },
+      ]}
+    />
   );
 
   function open(id: string) {
@@ -142,8 +125,8 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
           title="Approval for Bidding"
           description={
             <>
-              Each lead goes to the BD Head, who can ask the service line&apos;s HoD first (interested or not, 24 h). The BD Head&apos;s
-              approval creates the <D365 /> opportunity.
+              Each lead goes to the BD Head, who can ask the service line&apos;s HoD first (interested or not, 24 h). The BD
+              Head&apos;s approval creates the <D365 /> opportunity.
             </>
           }
         />
@@ -161,7 +144,9 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
               <div className="text-xs text-muted-foreground">{vp.title}</div>
             </div>
             {myAwaiting > 0 && (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">{myAwaiting} for you</span>
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                {myAwaiting} for you
+              </span>
             )}
           </div>
           {fromEmail && (
@@ -276,16 +261,19 @@ function ReviewPanel({
               <div className="text-emerald-900/80">
                 {tender.opportunity ? (
                   <>
-                    Opportunity <span className="tabular-nums font-semibold">{tender.opportunity.oppId}</span> handed to the bidding agent.
+                    Opportunity <span className="tabular-nums font-semibold">{tender.opportunity.oppId}</span> handed to the
+                    bidding agent.
                   </>
                 ) : (
                   <>
-                    Lead <span className="tabular-nums font-semibold">{tender.lead.leadId}</span> {tender.lead.state.toLowerCase()} in <D365 />
-                    .
+                    Lead <span className="tabular-nums font-semibold">{tender.lead.leadId}</span>{" "}
+                    {tender.lead.state.toLowerCase()} in <D365 />.
                   </>
                 )}
               </div>
-              <div className="text-emerald-900/80">{remaining ? `${remaining} more waiting for you` : "You're all caught up."}</div>
+              <div className="text-emerald-900/80">
+                {remaining ? `${remaining} more waiting for you` : "You're all caught up."}
+              </div>
             </div>
             {next && (
               <Button variant="success" size="lg" onClick={() => onOpen(next.id)}>
@@ -302,8 +290,8 @@ function ReviewPanel({
               {tender.buyer} · {tender.emirate}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              <span className="tabular-nums">{tender.id}</span> · lead <span className="tabular-nums">{tender.lead.leadId}</span> ·{" "}
-              {tender.category}
+              <span className="tabular-nums">{tender.id}</span> · lead <span className="tabular-nums">{tender.lead.leadId}</span>{" "}
+              · {tender.category}
             </div>
           </div>
           <AiSpark label="AI pre-qualification">
@@ -429,7 +417,8 @@ function Register({
         filters.matches("status", prospectStatus(t.status)) &&
         filters.matches("line", serviceLineFor(t.category).name) &&
         filters.matches("ai", aiPrequalified(t) ? "Yes" : "No") &&
-        (!needle || `${t.id} ${t.lead.leadId} ${t.opportunity?.oppId ?? ""} ${t.title} ${t.buyer}`.toLowerCase().includes(needle)),
+        (!needle ||
+          `${t.id} ${t.lead.leadId} ${t.opportunity?.oppId ?? ""} ${t.title} ${t.buyer}`.toLowerCase().includes(needle)),
     )
     .sort((a, b) => {
       if (sort.key === "order") return sort.dir === "asc" ? registerOrder(a, b) : registerOrder(b, a);
@@ -443,12 +432,14 @@ function Register({
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {/* The table fills the rest of the window and scrolls inside, with its headings pinned. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
-        <TableHeader title="Approval register" count={sorted.length} search={q} onSearch={setQ} tabs={tabs}>
-          <FilterMenu facets={facets} filters={filters} />
-          <Button size="lg" onClick={() => exportCsv(sorted)} disabled={!sorted.length}>
+        <Toolbar title="Approvals">
+          <FilterMenu facets={facets} filters={filters} iconOnly />
+          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or buyer" />
+          <Button size="lg" className="ml-auto" onClick={() => exportCsv(sorted)} disabled={!sorted.length}>
             Export <Download />
           </Button>
-        </TableHeader>
+        </Toolbar>
+        {tabs}
         <FilterChips facets={facets} filters={filters} />
         <div className="min-h-0 flex-1 overflow-auto">
           <table className="w-full min-w-[1040px] text-sm">
@@ -547,8 +538,15 @@ function Register({
               })}
               {sorted.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-5 py-12 text-center text-sm text-muted-foreground">
-                    No prospects match these filters.
+                  <td colSpan={7}>
+                    <EmptySearch
+                      query={q}
+                      noun="leads"
+                      actions={[
+                        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
+                        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
+                      ]}
+                    />
                   </td>
                 </tr>
               )}
@@ -574,12 +572,12 @@ function HodTracker({ tenders, onOpen, tabs }: { tenders: Tender[]; onOpen: (id:
   });
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
-      <div className="flex min-h-[65px] shrink-0 flex-wrap items-center gap-2 border-b px-4 py-3 sm:px-5">
-        {tabs}
-        <span className="text-xs text-muted-foreground sm:ml-auto">
+      <Toolbar title="Approvals">
+        <span className="ml-auto hidden text-xs text-muted-foreground sm:block">
           Interested or not within 24 h · overdue requests escalate to the BD Head
         </span>
-      </div>
+      </Toolbar>
+      {tabs}
       <div className="min-h-0 flex-1 overflow-auto">
         <table className="w-full min-w-[960px] text-sm">
           <thead className="sticky top-0 z-10 border-b bg-zinc-50 text-left text-xs text-muted-foreground">
@@ -626,7 +624,12 @@ function HodTracker({ tenders, onOpen, tabs }: { tenders: Tender[]; onOpen: (id:
                         <span className="text-xs font-semibold text-orange-700">Overdue · reminded</span>
                       )
                     ) : o.repliedAt ? (
-                      <span className={cn("text-xs", new Date(o.repliedAt) <= new Date(o.dueAt) ? "text-emerald-700" : "text-orange-700")}>
+                      <span
+                        className={cn(
+                          "text-xs",
+                          new Date(o.repliedAt) <= new Date(o.dueAt) ? "text-emerald-700" : "text-orange-700",
+                        )}
+                      >
                         {new Date(o.repliedAt) <= new Date(o.dueAt) ? "Within SLA" : "Late"}
                       </span>
                     ) : (
