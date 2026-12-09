@@ -6,6 +6,8 @@ const isPages = process.env.GITHUB_PAGES === "true";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Hides the dev-only "Insight" upgrade badge; doesn't affect builds.
+  experimental: { agentUpgrade: false },
   ...(isPages && {
     output: "export",
     basePath: "/tenders",
