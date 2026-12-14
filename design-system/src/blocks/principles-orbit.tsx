@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Eye, Globe, Hand, Heart, Layers, Ruler, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import { Accessibility, Brain, Ear, Eye, Globe, Hand, Heart, Keyboard, Languages, Layers, Ruler, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 
 /* The eight principles orbiting the system, drawn live so it can move.
    Light lavender scene, purple orbits, white icon dots with label pills, a purple planet at the centre. */
@@ -24,7 +24,9 @@ function at(o: Orbit, deg: number) {
   return { x: C.x + x * Math.cos(r) - y * Math.sin(r), y: C.y + x * Math.sin(r) + y * Math.cos(r) };
 }
 
-const NODES: [string, LucideIcon, number, number][] = [
+type Node = [string, LucideIcon, number, number];
+
+const NODES: Node[] = [
   ["Purpose", Target, 0, 182],
   ["Control", Hand, 0, 8],
   ["Consistency", Layers, 1, 128],
@@ -33,6 +35,16 @@ const NODES: [string, LucideIcon, number, number][] = [
   ["Warmth", Heart, 2, 74],
   ["Clarity", Eye, 2, 336],
   ["Craft", Ruler, 2, 206],
+];
+
+/** Accessibility: the six areas around the person. */
+const A11Y_NODES: Node[] = [
+  ["Vision", Eye, 0, 182],
+  ["Hearing", Ear, 0, 8],
+  ["Mobility", Hand, 1, 132],
+  ["Speech and input", Keyboard, 1, 40],
+  ["Cognition", Brain, 1, 256],
+  ["Arabic and RTL", Languages, 2, 300],
 ];
 
 const SPARKS: [number, number, number][] = [
@@ -46,7 +58,12 @@ const ellipsePath = (o: Orbit) =>
 const sparkPath = (s: number) =>
   `M0 ${-22 * s} C ${3 * s} ${-6 * s} ${6 * s} ${-3 * s} ${22 * s} 0 C ${6 * s} ${3 * s} ${3 * s} ${6 * s} 0 ${22 * s} C ${-3 * s} ${6 * s} ${-6 * s} ${3 * s} ${-22 * s} 0 C ${-6 * s} ${-3 * s} ${-3 * s} ${-6 * s} 0 ${-22 * s} Z`;
 
-export function PrinciplesOrbit() {
+export function PrinciplesOrbit({
+  nodes = NODES,
+  center,
+  label = "Design principles: Purpose, Control, Trust, Consistency, Inclusion, Clarity, Craft and Warmth orbit the design system",
+}: { nodes?: Node[]; center?: LucideIcon; label?: string } = {}) {
+  const Center = center;
   const [motion, setMotion] = useState(false);
   useEffect(() => {
     const q = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,7 +77,7 @@ export function PrinciplesOrbit() {
     <div
       className={`pl-orbit${motion ? " is-moving" : ""}`}
       role="img"
-      aria-label="Design principles: Purpose, Control, Trust, Consistency, Inclusion, Clarity, Craft and Warmth orbit the design system"
+      aria-label={label}
     >
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" preserveAspectRatio="xMidYMid meet">
         <defs>
@@ -121,10 +138,12 @@ export function PrinciplesOrbit() {
         {/* centre planet */}
         <circle className="pl-halo" cx={C.x} cy={C.y} r="150" fill="url(#pl-halo)" />
         <circle cx={C.x} cy={C.y} r="95" fill="url(#pl-core)" />
-        <g transform={`rotate(-22 ${C.x} ${C.y})`} fill="none" stroke="#fff" strokeLinecap="round">
-          <circle cx={C.x} cy={C.y} r="40" strokeWidth="11" />
-          <ellipse cx={C.x} cy={C.y} rx="70" ry="24" strokeWidth="9" strokeDasharray="150 42" strokeDashoffset="-62" />
-        </g>
+        {!Center && (
+          <g transform={`rotate(-22 ${C.x} ${C.y})`} fill="none" stroke="#fff" strokeLinecap="round">
+            <circle cx={C.x} cy={C.y} r="40" strokeWidth="11" />
+            <ellipse cx={C.x} cy={C.y} rx="70" ry="24" strokeWidth="9" strokeDasharray="150 42" strokeDashoffset="-62" />
+          </g>
+        )}
 
         {/* sparkles */}
         {SPARKS.map(([x, y, s], i) => (
@@ -132,7 +151,13 @@ export function PrinciplesOrbit() {
         ))}
       </svg>
 
-      {NODES.map(([name, Icon, oi, deg], i) => {
+      {Center && (
+        <span className="pl-center" aria-hidden="true">
+          <Center strokeWidth={2} />
+        </span>
+      )}
+
+      {nodes.map(([name, Icon, oi, deg], i) => {
         const p = at(ORBITS[oi], deg);
         const left = p.x < C.x;
         return (
@@ -152,3 +177,12 @@ export function PrinciplesOrbit() {
     </div>
   );
 }
+
+/** The same scene for Foundations › Accessibility. */
+export const AccessibilityOrbit = () => (
+  <PrinciplesOrbit
+    nodes={A11Y_NODES}
+    center={Accessibility}
+    label="Accessibility at the centre, with Vision, Hearing, Mobility, Speech and input, Cognition, Arabic and RTL orbiting it"
+  />
+);
