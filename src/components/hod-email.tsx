@@ -207,11 +207,10 @@ export function HodEmailHost() {
               <div className="shrink-0 border-b px-6 pt-5 pb-4">
                 <h2 className="text-xl font-semibold text-zinc-900">Approval for bidding needed · due {formatDate(dueBy)}</h2>
                 <div className="mt-4 flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">AT</span>
-                  <div className="min-w-0 flex-1 text-[13px] leading-snug">
-                    <div className="font-semibold text-zinc-900">AGFS Tender Intelligence</div>
-                    <div className="text-[#605e5c]">To: {vp.name}</div>
-                  </div>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                    <Sparkles aria-hidden className="size-4" />
+                  </span>
+                  <div className="min-w-0 flex-1 self-center text-[13px] leading-snug text-[#605e5c]">To: {vp.name}</div>
                   <div className="flex shrink-0 items-center gap-1 text-zinc-500">
                     {[Reply, ReplyAll, Forward].map((I, i) => (
                       <span key={i} className="grid size-8 place-items-center rounded hover:bg-[#f3f2f1]">

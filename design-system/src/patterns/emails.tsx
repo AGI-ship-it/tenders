@@ -34,18 +34,17 @@ const first = (n: string) => n.split(" ")[0];
 
 /* ------------------------------------------------------------------ building blocks */
 
-/** The mail client's message header: subject, sender, recipient, time. */
+/** The mail client's message header: subject, recipient, time. */
 function MessageHeader({ subject, to, time }: { subject: string; to: string; time: string }) {
   return (
     <div className="border-b border-[#e1dfdd] bg-white px-6 pt-5 pb-4">
       <h3 className="text-lg font-semibold text-zinc-900">{subject}</h3>
       <div className="mt-3 flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#410266] text-xs font-bold text-white">AT</span>
-        <div className="min-w-0 flex-1 text-[13px] leading-snug">
-          <div className="font-semibold text-zinc-900">AGFS Tender Intelligence</div>
-          <div className="text-[#605e5c]">To: {to}</div>
-        </div>
-        <span className="shrink-0 text-xs text-zinc-500">{time}</span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#410266] text-white">
+          <Sparkles aria-hidden className="size-4" />
+        </span>
+        <div className="min-w-0 flex-1 self-center text-[13px] leading-snug text-[#605e5c]">To: {to}</div>
+        <span className="shrink-0 self-center text-xs text-zinc-500">{time}</span>
       </div>
     </div>
   );
