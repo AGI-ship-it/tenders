@@ -193,7 +193,9 @@ export function FilterMenu({
               title="Filter"
               className={cn(
                 "relative grid size-9 place-items-center rounded-full transition-colors",
-                filters.count ? "bg-primary/[0.08] text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                filters.count
+                  ? "bg-purple-100 text-primary dark:bg-primary/[0.08]"
+                  : "text-muted-foreground hover:bg-purple-50 hover:text-foreground dark:hover:bg-muted",
               )}
             />
           }
@@ -206,7 +208,15 @@ export function FilterMenu({
           )}
         </DropdownMenuTrigger>
       ) : (
-        <DropdownMenuTrigger render={<Button variant="secondary" size="lg" />}>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="secondary"
+              size="lg"
+              className={FILTER_TINT}
+            />
+          }
+        >
           Filter
           {filters.count > 0 && (
             <span className="tabular grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
@@ -266,7 +276,7 @@ export function FilterMenu({
                     {f.label}
                     <span className="ml-auto flex items-center gap-1.5">
                       {n > 0 && (
-                        <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-primary/10 px-1.5 text-[11px] font-semibold text-primary">
+                        <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-purple-100 px-1.5 text-[11px] font-semibold text-primary dark:bg-primary/10">
                           {n}
                         </span>
                       )}
@@ -387,7 +397,11 @@ export function FilterChips({ facets, filters }: { facets: Facet[]; filters: Ret
   );
 }
 
-const SEGMENT = "flex h-full items-center px-2.5 transition-colors hover:bg-primary/10 aria-expanded:bg-primary/10";
+/** Light brand purple for filter controls (not the pinker secondary); dark mode keeps the muted secondary. */
+const FILTER_TINT =
+  "border-transparent bg-purple-100 hover:border-transparent hover:bg-purple-200/50 aria-expanded:border-transparent aria-expanded:bg-purple-200/50 dark:bg-secondary dark:hover:bg-secondary/80";
+
+const SEGMENT = "flex h-full items-center px-2.5 transition-colors hover:bg-purple-200/40 aria-expanded:bg-purple-200/40 dark:hover:bg-primary/10 dark:aria-expanded:bg-primary/10";
 
 function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnType<typeof useTableFilters> }) {
   const selected = filters.values[f.key] ?? [];
@@ -395,7 +409,7 @@ function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnT
   const many = selected.length > 1;
   const opLabel = (o: FilterOp) => (o === "is" ? (many ? "is any of" : "is") : many ? "is none of" : "is not");
   return (
-    <div className="inline-flex h-8 items-stretch divide-x divide-primary/15 overflow-hidden rounded-full bg-secondary text-xs">
+    <div className="inline-flex h-8 items-stretch divide-x divide-purple-200/70 overflow-hidden rounded-full bg-purple-100 text-xs dark:divide-primary/15 dark:bg-secondary">
       <span className="flex items-center pr-2.5 pl-3.5 font-semibold text-foreground">{f.label}</span>
 
       <DropdownMenu>
@@ -441,7 +455,7 @@ function FilterCondition({ facet: f, filters }: { facet: Facet; filters: ReturnT
         aria-label={`Remove ${f.label} filter`}
         title="Remove filter"
         onClick={() => filters.removeFacet(f.key)}
-        className="grid w-9 place-items-center pr-0.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+        className="grid w-9 place-items-center pr-0.5 text-muted-foreground transition-colors hover:bg-purple-200/40 hover:text-primary dark:hover:bg-primary/10"
       >
         <X className="size-3.5" />
       </button>
