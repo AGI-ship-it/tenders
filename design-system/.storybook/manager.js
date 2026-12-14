@@ -3,7 +3,7 @@ import React from 'react';
 import { addons, types } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 
-const LINKS = {"github": "https://github.com/AGI-ship-it/tenders"};
+const LINKS = {"figma": "https://www.figma.com/make/wtDbu31vdpck54Of7LC7PA/Prototype-Prospects-to-lead", "github": "https://github.com/AGI-ship-it/tenders"};
 const VERSION = "1.0.0";
 const VERSIONS = [];
 
@@ -53,7 +53,7 @@ addons.register('ds/portal', (api) => {
             onChange: (e) => { const v = VERSIONS.find((x) => x.label === e.target.value); if (v && v.url) window.location.href = v.url; } },
             VERSIONS.map((v) => h('option', { key: v.label, value: v.label }, 'v' + v.label)))
         : h('span', { style: pill }, 'v' + VERSION),
-      LINKS.figma ? h('a', { href: LINKS.figma, target: '_blank', rel: 'noopener', style: pill }, 'Figma ↗') : null,
+      LINKS.figma ? h('a', { href: LINKS.figma, target: '_blank', rel: 'noopener', style: pill }, 'Figma Make ↗') : null,
       LINKS.github ? h('a', { href: LINKS.github, target: '_blank', rel: 'noopener', style: pill }, 'GitHub ↗') : null,
     ),
   });

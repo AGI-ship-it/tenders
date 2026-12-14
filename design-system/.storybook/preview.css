@@ -22,3 +22,36 @@
 /* Section headings in docs pages: room above, so they never sit on the content before them. */
 .sbdocs.sbdocs-content > h2 { margin-top: 3rem; }
 .sbdocs.sbdocs-content > h3 { margin-top: 2rem; }
+
+/* Design principles: the live orbit. Sizes follow the card width (container units). */
+.pl-orbit {
+  direction: ltr; position: relative; container-type: inline-size; aspect-ratio: 1884 / 835;
+  margin: .25rem 0 2rem; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, #f8f4fe, #fdfbff 45%, #f6f0fd);
+}
+.pl-orbit > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-node {
+  position: absolute; display: flex; align-items: center; gap: .6cqw;
+  transform: translate(-2.4cqw, -50%);
+}
+.pl-node.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 2.4cqw), -50%); }
+.pl-dot {
+  display: grid; place-items: center; width: 4.8cqw; height: 4.8cqw; min-width: 30px; min-height: 30px;
+  border-radius: 50%; background: #fff; color: #5b16b0;
+  box-shadow: 0 0 0 .5cqw rgb(237 226 252 / .7), 0 .8cqw 2cqw rgb(110 40 200 / .18);
+}
+.pl-dot svg { width: 46%; height: 46%; }
+.pl-name {
+  font: 700 clamp(11px, 1.75cqw, 20px) var(--font-sans, "Geist Variable"), sans-serif; color: #1c0b45;
+  padding: .45cqw 1.2cqw; border-radius: 999px; background: #ece1fb; white-space: nowrap;
+}
+.pl-orbit.is-moving .pl-node { animation: pl-float 7s ease-in-out infinite; }
+.pl-orbit.is-moving .pl-node.is-left { animation-name: pl-float-left; }
+.pl-orbit.is-moving .pl-dash { animation: pl-dash 6s linear infinite; }
+.pl-orbit.is-moving .pl-halo { animation: pl-pulse 5s ease-in-out infinite; transform-origin: 942px 420px; }
+.pl-orbit.is-moving .pl-spark { animation: pl-twinkle 3.2s ease-in-out infinite; }
+@keyframes pl-float { 50% { transform: translate(-2.4cqw, calc(-50% - .5cqw)); } }
+@keyframes pl-float-left { 50% { transform: translate(calc(-100% + 2.4cqw), calc(-50% - .5cqw)); } }
+@keyframes pl-dash { to { stroke-dashoffset: -40; } }
+@keyframes pl-pulse { 50% { transform: scale(1.12); opacity: .7; } }
+@keyframes pl-twinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .35; scale: .7; } }
