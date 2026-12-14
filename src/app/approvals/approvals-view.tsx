@@ -1,27 +1,24 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowUpRight, CheckCircle2, ClipboardList, Clock, Download, Hourglass, Inbox, Mail, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList, Clock, Download, Hourglass, Inbox, Mail, X } from "lucide-react";
 import { currentUser, useDemo } from "@/lib/store";
-import { APPROVAL_STATUSES, IN_APPROVAL, aiPrequalified, prospectStatus } from "@/lib/scoring";
+import { APPROVAL_STATUSES, IN_APPROVAL, aiPrequalified, aiPriority, prospectStatus } from "@/lib/scoring";
 import { downloadCsv } from "@/lib/csv";
 import { daysUntil, formatDate, formatDateTime, hoursLeft, timeAgo } from "@/lib/format";
 import type { Tender } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { AiSpark } from "@/components/ai-spark";
 import { Button } from "@/components/ui/button";
 import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
 import { EmptySearch, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { SortTh, compareBy, nextSort, type SortState } from "@/components/sort-header";
 import { TablePagination, usePagination } from "@/components/table-pagination";
 import { DecisionPanel } from "@/components/decision-panel";
-import { openHodEmail } from "@/components/hod-email";
 import { motion } from "motion/react";
 import { D365, PageHeader, PrequalBadge, StatusBadge, boldD365 } from "@/components/shared";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { PEOPLE, SERVICE_LINES, serviceLineFor } from "@/lib/mock-data";
+import { SERVICE_LINES, serviceLineFor } from "@/lib/mock-data";
 
 const PENDING: readonly Tender["status"][] = IN_APPROVAL;
 
@@ -283,45 +280,26 @@ function ReviewPanel({
           </motion.div>
         )}
 
-        <div className="flex items-start gap-3 pr-8">
-          <div className="min-w-0 flex-1">
-            <h2 className="text-lg leading-tight font-bold tracking-tight text-primary">{tender.title}</h2>
-            <div className="mt-1.5 text-sm text-muted-foreground">
-              {tender.buyer} · {tender.emirate}
-            </div>
-            <div className="mt-0.5 text-xs text-muted-foreground">
-              <span className="tabular-nums">{tender.id}</span> · lead <span className="tabular-nums">{tender.lead.leadId}</span>{" "}
-              · {tender.category}
-            </div>
-          </div>
-          <AiSpark label="AI pre-qualification">
-            <span className="flex items-center gap-2 font-semibold">
-              AI pre-qualification <PrequalBadge yes={aiPrequalified(tender)} />
+        <div className="space-y-2.5 pr-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge status={tender.status} />
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              AI pre-qual <PrequalBadge yes={aiPrequalified(tender)} />
             </span>
-            <span className="block opacity-80">{tender.aiNarrative}</span>
-          </AiSpark>
+            <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-primary">
+              {aiPriority(tender)} priority
+            </span>
+          </div>
+          <h2 className="truncate text-xl leading-tight font-bold tracking-tight" title={tender.title}>
+            {tender.title}
+          </h2>
+          <div className="truncate text-sm text-muted-foreground">
+            <span className="tabular-nums">{tender.lead.leadId}</span> · {tender.buyer} · {closesIn(tender.deadline)}
+          </div>
         </div>
 
-        <Button
-          variant="link"
-          nativeButton={false}
-          render={<Link href={`/opportunity?id=${encodeURIComponent(tender.id)}&from=approvals`} />}
-        >
-          Open full lead and AI reasoning <ArrowUpRight />
-        </Button>
-
-        <div className="rounded-xl bg-muted/30 p-5">
-          <h3 className="mb-4 text-sm font-bold text-primary">Conflict check, then approval</h3>
-          <DecisionPanel tender={tender} />
-        </div>
+        <DecisionPanel tender={tender} rationaleHref={`/opportunity?id=${encodeURIComponent(tender.id)}&from=approvals`} />
       </div>
-      {!isHod && PENDING.includes(tender.status) && (
-        <div className="sticky bottom-0 border-t bg-background/90 px-7 py-4 backdrop-blur">
-          <Button size="lg" className="w-full" onClick={() => openHodEmail(tender.id)}>
-            <Mail /> Preview email to {PEOPLE.vp.name}
-          </Button>
-        </div>
-      )}
     </div>
   );
 }
@@ -668,4 +646,9 @@ function EmptyState({ text }: { text: string }) {
       <p className="mt-3 max-w-sm text-sm text-muted-foreground">{text}</p>
     </div>
   );
+}
+
+function closesIn(deadline: string): string {
+  const d = daysUntil(deadline);
+  return d < 0 ? "closed" : d === 0 ? "closes today" : `closes in ${d} day${d === 1 ? "" : "s"}`;
 }
