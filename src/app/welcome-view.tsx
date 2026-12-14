@@ -74,12 +74,9 @@ export function WelcomeView() {
         transition={{ duration: 0.4 }}
         className="flex w-full flex-col items-center text-center"
       >
-        <div className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground shadow-md">
-          <Radar className="size-6" />
-        </div>
-        <h1 className="mt-6 text-3xl font-bold text-primary tracking-tight sm:text-4xl">AGFS Tender Intelligence</h1>
+        <h1 className="sr-only">AGFS Tender Intelligence: choose your role</h1>
 
-        <div className="mt-10 grid w-full max-w-4xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full max-w-4xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
           <LoginCard
             icon={<UserRound className="size-5" />}
             tone="bg-purple-100 text-purple-900"
