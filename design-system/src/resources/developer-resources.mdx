@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Resources/Developer resources" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Developer resources
+
+<p className="dsdoc-lead">Where things live in the repo.</p>
+
+<div className="dsdoc-html">
+  <table className="ds-table">
+    <thead><tr><th>What</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Tokens (raw, semantic, Tailwind theme)</td><td><code>src/app/globals.css</code></td></tr>
+      <tr><td>UI primitives</td><td><code>{"src/components/ui/*"}</code></td></tr>
+      <tr><td>App components (status, AI marks, toolbar, tables)</td><td><code>{"src/components/*"}</code></td></tr>
+      <tr><td>Demo data</td><td><code>src/lib/mock-data.ts</code></td></tr>
+      <tr><td>This portal</td><td><code>design-system/</code> (config in <code>.storybook</code>)</td></tr>
+      <tr><td>Global guidance (principles, accessibility, usage)</td><td><code>design-system/src/content/guidelines.json</code></td></tr>
+      <tr><td>Source</td><td><a href="https://github.com/AGI-ship-it/tenders" target="_blank" rel="noopener">github.com/AGI-ship-it/tenders</a></td></tr>
+    </tbody>
+  </table>
+</div>

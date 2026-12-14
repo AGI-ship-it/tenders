@@ -1,0 +1,7 @@
+/* Segmented meter */
+.ag-meter{display:grid;gap:.4rem;max-width:420px}
+.ag-meter__track{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.ag-meter__seg{height:8px;border-radius:var(--radius-full);background:var(--neutral-200)}
+.ag-meter__seg.is-on{background:var(--_tone,var(--color-primary))}
+.ag-meter--success{--_tone:var(--success-600)}.ag-meter--warning{--_tone:var(--warning-500)}.ag-meter--error{--_tone:var(--error-600)}.ag-meter--secondary{--_tone:var(--color-secondary)}
+.ag-meter__label{display:flex;justify-content:space-between;font-size:var(--text-sm);color:var(--text-muted)}

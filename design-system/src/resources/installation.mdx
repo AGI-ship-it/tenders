@@ -1,0 +1,41 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+
+<Meta title="Resources/Installation" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Installation
+
+<p className="dsdoc-lead">The design system is the app's own code. Components live in <code>src/components</code>, tokens in <code>src/app/globals.css</code>. This Storybook documents them.</p>
+
+## Run it
+
+<Source language="bash" code={"npm install\nnpm run dev            # the app, http://localhost:3000\nnpm run storybook      # this portal, http://localhost:6006\nnpm run build-storybook  # static build in design-system/storybook-static"} />
+
+## Use a component
+
+<Source language="tsx" code={'import { Button } from "@/components/ui/button";\nimport { StatusBadge } from "@/components/shared";\n\nexport function Actions() {\n  return (\n    <Button size="lg">\n      Create lead in D365 <ArrowRight />\n    </Button>\n  );\n}'} />
+
+## Stack
+
+<div className="dsdoc-html">
+  <table className="ds-table">
+    <tbody>
+      <tr><td>Framework</td><td>Next.js 16, React 19</td></tr>
+      <tr><td>Styling</td><td>Tailwind CSS 4, tokens in <code>src/app/globals.css</code></td></tr>
+      <tr><td>Primitives</td><td>shadcn components on Base UI (<code>src/components/ui</code>)</td></tr>
+      <tr><td>Font</td><td>Geist</td></tr>
+      <tr><td>Icons</td><td>Lucide (<code>lucide-react</code>)</td></tr>
+      <tr><td>Theme</td><td>Light and dark (<code>.dark</code> on html, next-themes)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Add a component to this portal
+
+<div className="dsdoc-html">
+  <ol className="ds-list ds-anatomy">
+    <li>Build it in <code>src/components</code> with the tokens, never hex values.</li>
+    <li>Add <code>design-system/src/components/&lt;name&gt;.stories.tsx</code>: a Playground with documented args, States and variant stories.</li>
+    <li>Add <code>&lt;name&gt;.mdx</code> with <code>&lt;ComponentDoc&gt;</code>: it builds the band, the tabs, the playground and the properties table.</li>
+    <li>Add it to the Catalogue in <code>design-system/src/blocks/catalogue.tsx</code>.</li>
+  </ol>
+</div>

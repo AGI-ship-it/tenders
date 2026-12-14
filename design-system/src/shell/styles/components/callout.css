@@ -1,0 +1,6 @@
+/* Callout */
+.ag-callout{display:flex;gap:.75rem;padding:1rem 1.25rem;border-radius:var(--radius-md);background:var(--info-50);border:1px solid var(--info-200);color:var(--info-900)}
+.ag-callout strong{display:block;margin-bottom:.25rem}
+.ag-callout--success{background:var(--success-50);border-color:var(--success-200);color:var(--success-900)}
+.ag-callout--warning{background:var(--warning-50);border-color:var(--warning-200);color:var(--warning-900)}
+.ag-callout--error{background:var(--error-50);border-color:var(--error-200);color:var(--error-900)}

@@ -1,0 +1,8 @@
+/* Badge */
+.ag-badge{display:inline-flex;align-items:center;gap:.25rem;font:600 var(--text-xs)/1 var(--font-body);padding:.35rem .6rem;border-radius:var(--badge-radius);background:var(--primary-100);color:var(--primary-800)}
+.ag-badge--secondary{background:var(--secondary-100);color:var(--secondary-900)}
+.ag-badge--success{background:var(--success-100);color:var(--success-800)}
+.ag-badge--warning{background:var(--warning-100);color:var(--warning-900)}
+.ag-badge--error{background:var(--error-100);color:var(--error-800)}
+.ag-badge--neutral{background:var(--neutral-100);color:var(--neutral-800)}
+.ag-badge--solid{background:var(--color-primary);color:var(--color-on-primary)}

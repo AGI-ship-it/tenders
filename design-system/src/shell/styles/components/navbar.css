@@ -1,0 +1,5 @@
+/* Navbar */
+.ag-navbar{display:flex;gap:.25rem;flex-wrap:wrap;padding:.375rem;background:var(--surface-muted);border-radius:var(--radius-md)}
+.ag-navbar a{padding:.6rem 1rem;border-radius:var(--radius-sm);color:var(--text);text-decoration:none;font-weight:500}
+.ag-navbar a:hover{background:var(--surface)}
+.ag-navbar a[aria-current]{background:var(--surface);color:var(--primary-700);box-shadow:var(--shadow-sm)}

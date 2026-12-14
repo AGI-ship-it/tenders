@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./progress-indicators.stories";
+
+<Meta title="Components/Feedback/Progress indicators" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Progress indicators"
+  group="Feedback"
+  summary="Show how far a long task is, such as the AI scan, or that something is working."
+  stories={S}
+  variants={[["Scan steps", S.VSteps], ["Spinner", S.VSpinner]]}
+  guide="progress-indicators"
+  related={[["Toast notifications", "components-feedback-toast-notifications"], ["Empty states", "components-feedback-empty-states"]]}
+  parts={["Label", "Value (percent)", "Track", "Indicator"]}
+  style={[["Track", "background", "--muted"], ["Indicator", "background", "--primary", "#410266"], ["Label", "font", "Geist 500, 14 px"]]}
+  source="src/components/ui/progress.tsx"
+  importCode={'import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";\n\n<Progress value={64}>\n  <ProgressLabel>Reading emails</ProgressLabel>\n  <ProgressValue />\n</Progress>'}
+  tokens={["--primary", "--muted"]}
+/>

@@ -1,0 +1,9 @@
+/* Forced states (docs previews) */
+.ag-btn.is-hover{--_bg:color-mix(in srgb,var(--color-primary) 82%,#000)}
+.ag-btn--outline.is-hover,.ag-btn--ghost.is-hover{--_bg:var(--primary-50)}
+.ag-btn.is-focus,.ag-input.is-focus,.ag-select.is-focus{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ag-input.is-hover,.ag-select.is-hover{border-color:var(--control-border-hover)}
+.ag-input.is-focus,.ag-select.is-focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--control-ring),var(--control-shadow)}
+.ag-input-icon{position:relative}
+.ag-input-icon>svg.lucide{position:absolute;inset-inline-start:.65rem;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;width:16px;height:16px}
+.ag-input-icon .ag-input{padding-inline-start:2.1rem}

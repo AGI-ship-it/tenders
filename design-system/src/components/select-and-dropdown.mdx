@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./select-and-dropdown.stories";
+
+<Meta title="Components/Forms/Select and dropdown" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Select and dropdown"
+  group="Forms"
+  summary="A custom listbox for one choice from a list, and an action menu for row actions. No system dropdowns."
+  stories={S}
+  variants={[["Grouped", S.VGrouped], ["Action menu", S.VMenu]]}
+  guide="select-and-dropdown"
+  related={[["Inputs", "components-forms-inputs"], ["Checkbox and radio", "components-forms-checkbox-and-radio"]]}
+  parts={["Label", "Trigger (value + chevron)", "Popover", "Option (check mark when chosen)", "Group label and separator"]}
+  style={[["Trigger", "border", "--input"], ["Trigger:focus", "ring", "--ring"], ["Popover", "background", "--popover"], ["Option:highlighted", "background", "--accent"], ["Popover", "radius", "rounded-lg"]]}
+  source="src/components/ui/select.tsx"
+  importCode={'import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";\n\n<Select defaultValue="Integrated FM">\n  <SelectTrigger><SelectValue /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="Integrated FM">Integrated FM</SelectItem>\n  </SelectContent>\n</Select>'}
+  tokens={["--input", "--popover", "--accent", "--ring"]}
+/>

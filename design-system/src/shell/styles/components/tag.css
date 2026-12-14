@@ -1,0 +1,5 @@
+/* Tag (removable badge) */
+.ag-badge .ag-tag-remove{all:unset;cursor:pointer;display:inline-grid;place-items:center;border-radius:50%;width:16px;height:16px;margin-inline-start:.1rem}
+.ag-badge .ag-tag-remove:hover{background:rgb(0 0 0/.08)}.ag-badge .ag-tag-remove:focus-visible{outline:2px solid var(--focus-ring)}
+.ag-badge .ag-tag-remove svg.lucide{width:12px;height:12px}
+.ag-badge svg.lucide{width:14px;height:14px}

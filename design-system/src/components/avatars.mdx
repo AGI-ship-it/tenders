@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./avatars.stories";
+
+<Meta title="Components/Data display/Avatars" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Avatars"
+  group="Data display"
+  summary="A person's initials in a circle: who created the lead, who decides, who was asked."
+  stories={S}
+  variants={[["Sizes", S.VSizes], ["People in the flow", S.VPeople], ["Group", S.VGroup]]}
+  guide="avatars"
+  related={[["Cards", "components-data-display-cards"]]}
+  extraDo={["Always show the name next to the avatar; initials alone don't say who it is."]}
+  parts={["Circle", "Initials or photo", "Hairline border"]}
+  style={[["Circle", "background", "--muted"], ["Initials", "color", "--muted-foreground"], ["Circle", "size", "size-6 · size-8 · size-10"]]}
+  source="src/components/ui/avatar.tsx"
+  importCode={'import { Avatar, AvatarFallback } from "@/components/ui/avatar";\n\n<Avatar><AvatarFallback>CP</AvatarFallback></Avatar>'}
+  tokens={["--muted", "--muted-foreground", "--border"]}
+/>

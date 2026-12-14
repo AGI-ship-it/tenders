@@ -1,0 +1,1171 @@
+{
+  "source": "design-system-builder skill, global guidance only",
+  "principles": {
+    "lead": "The ideas behind every token, component and pattern in this system.",
+    "intro": "Good product design starts with the people who use it: the work they need to finish, what slows them down, and what makes them trust a tool. These principles turn that understanding into choices. They are not a checklist. Use them to weigh options when goals pull in different directions, to settle debates, and to judge when a screen is ready.",
+    "items": [
+      {
+        "name": "Purpose",
+        "icon": "target",
+        "tagline": "Solve the real job.",
+        "summary": "Start from the task people came to do. Every screen should move that task forward.",
+        "guidelines": [
+          [
+            "Know the job before the screen.",
+            "Talk to the people who will use it. Write down the task, what starts it and what “done” looks like before you draw anything."
+          ],
+          [
+            "Lead with what matters most.",
+            "Put the main action and the key data first. Secondary features can live one click away."
+          ],
+          [
+            "Judge by outcomes.",
+            "A design is good when people finish faster and make fewer mistakes, not when it looks good in a review."
+          ]
+        ]
+      },
+      {
+        "name": "Control",
+        "icon": "hand",
+        "tagline": "People decide. The product supports.",
+        "summary": "Give people room to act, show them what is happening, and make steps easy to reverse.",
+        "guidelines": [
+          [
+            "Never trap people.",
+            "Every flow has a clear way back, a way to cancel and a way to keep progress. Guided steps can always be skipped."
+          ],
+          [
+            "Show what the system is doing.",
+            "Loading, saving, syncing and failures are always visible, in plain words, close to where they happen."
+          ],
+          [
+            "Prefer undo to “Are you sure?”.",
+            "Let people reverse an action instead of stopping them with a dialog. Confirm only what cannot be undone."
+          ]
+        ]
+      },
+      {
+        "name": "Trust",
+        "icon": "shield-check",
+        "tagline": "Be honest. Keep people safe.",
+        "summary": "People hand over their data and their work. Protect both, and be open about what the product does.",
+        "guidelines": [
+          [
+            "Explain before you ask.",
+            "When you need a permission or personal data, say why in one sentence, at the moment you ask."
+          ],
+          [
+            "Collect only what the task needs.",
+            "Mask sensitive values, respect roles and access rights, and plan for misuse before it happens."
+          ],
+          [
+            "Label automation and AI.",
+            "Mark generated content, show its sources, and let people review it before anything is sent or saved."
+          ]
+        ]
+      },
+      {
+        "name": "Consistency",
+        "icon": "layers",
+        "tagline": "One way to do one thing.",
+        "summary": "Reuse what people already know: from the real world, from other tools, and from the rest of this product.",
+        "guidelines": [
+          [
+            "Use the component, not a copy.",
+            "Same task, same component, same place, same words. Learn it once, use it everywhere."
+          ],
+          [
+            "Follow known conventions.",
+            "Familiar icons, layouts and shortcuts let people bring their experience with them."
+          ],
+          [
+            "Answer every action.",
+            "Each click, tap or key press gets a visible response: a state change, a message or a progress indicator."
+          ]
+        ]
+      },
+      {
+        "name": "Inclusion",
+        "icon": "globe",
+        "tagline": "Built for everyone.",
+        "summary": "Different people, languages, devices and abilities. Design for the full range from the first sketch.",
+        "guidelines": [
+          [
+            "Accessibility is part of done.",
+            "Meet WCAG 2.2 AA. Contrast, focus, labels, keyboard and screen reader support are not a later phase."
+          ],
+          [
+            "Arabic and English are equal.",
+            "Design and review in both. Layouts mirror in RTL, numbers and dates follow the locale, and text has room to grow."
+          ],
+          [
+            "Support every input.",
+            "Mouse, touch, keyboard and assistive technology should all reach every feature."
+          ]
+        ]
+      },
+      {
+        "name": "Clarity",
+        "icon": "eye",
+        "tagline": "Say less. Show what matters.",
+        "summary": "Remove what does not help. Clear structure and plain words make complex work feel simple.",
+        "guidelines": [
+          [
+            "Every element earns its place.",
+            "If removing something changes nothing for the user, remove it. Simple is not the same as empty."
+          ],
+          [
+            "Write like a person.",
+            "Short sentences, common words, active voice. Name things the way users name them."
+          ],
+          [
+            "Make the hierarchy visible.",
+            "Size, weight, spacing and colour show what to read first and what to do next."
+          ]
+        ]
+      },
+      {
+        "name": "Craft",
+        "icon": "ruler",
+        "tagline": "Details are the product.",
+        "summary": "Quality shows in alignment, motion, words and edge cases. Small things add up to trust.",
+        "guidelines": [
+          [
+            "Design the edges.",
+            "Empty, loading, error, long text, no access: every state is designed, not left to chance."
+          ],
+          [
+            "Prototype early, test often.",
+            "Try ideas with real data and real people. Keep what works, drop what does not, and raise the bar each round."
+          ],
+          [
+            "Keep it current.",
+            "A release is a milestone, not the finish. Review components, pay down debt and evolve the system with the product."
+          ]
+        ]
+      },
+      {
+        "name": "Warmth",
+        "icon": "heart",
+        "tagline": "Make work feel lighter.",
+        "summary": "Enterprise does not have to feel cold. A little warmth makes long working days easier.",
+        "guidelines": [
+          [
+            "Choose the feeling.",
+            "Calm for operations, confident for finance, encouraging for onboarding. Let that feeling guide tone, colour and motion."
+          ],
+          [
+            "Mark the moments that matter.",
+            "A finished task, a first success, a solved error: acknowledge them briefly and move on."
+          ],
+          [
+            "Delight never blocks work.",
+            "Personality supports the task. If a flourish slows anyone down, take it out."
+          ]
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "lead": "Everyone should be able to use what we ship: whatever their abilities, language, device or situation.",
+    "context": "Every use case starts as a prototype and moves on to production. Accessibility is cheapest at the start: a prototype built with these components, tokens and checks reaches production without an accessibility rework. The target for every component, pattern and screen is WCAG 2.2 level AA, in Arabic and in English.",
+    "qualities": [
+      {
+        "icon": "map",
+        "name": "Easy to follow",
+        "text": "Familiar patterns, plain words and a predictable layout. Nobody has to learn the interface twice."
+      },
+      {
+        "icon": "layers",
+        "name": "More than one sense",
+        "text": "Information never depends on one sense alone: colour, sound or a precise movement always has a backup."
+      },
+      {
+        "icon": "keyboard",
+        "name": "Any way in",
+        "text": "Mouse, touch, keyboard, voice, switch or screen reader: every task can be finished with each of them."
+      },
+      {
+        "icon": "sliders-horizontal",
+        "name": "Fits the person",
+        "text": "Respects zoom, text size, contrast, motion and language settings instead of fighting them."
+      }
+    ],
+    "areas": [
+      {
+        "slug": "vision",
+        "name": "Vision",
+        "icon": "eye",
+        "who": "People who are blind, have low vision or colour blindness, or are sensitive to light. Also anyone reading a laptop in sunlight or a dim control room.",
+        "rules": [
+          [
+            "Let text grow.",
+            "Size text in rem, not px. The page must still work at 200% browser zoom and reflow to a single column at 320 px wide, with no sideways scrolling."
+          ],
+          [
+            "Start from readable sizes.",
+            "Use the type scale below. Small sizes are for secondary detail only, never for the information a decision depends on."
+          ],
+          [
+            "Pick weight with size.",
+            "Thin weights fade at small sizes. Use regular (400) or medium (500) for body and labels; keep light weights for large display text."
+          ],
+          [
+            "Meet contrast minimums.",
+            "Check every text, icon and control edge against its background, in light and dark themes. The tokens are tuned for AA; raw colours are not."
+          ],
+          [
+            "Never rely on colour alone.",
+            "Pair colour with an icon, text, pattern or position. Statuses, errors, required fields and chart series all need a second signal."
+          ],
+          [
+            "Describe what is shown.",
+            "Meaningful images get alt text that says why they are there. Decorative ones get alt=\"\". Icon-only buttons get an accessible name."
+          ]
+        ]
+      },
+      {
+        "slug": "hearing",
+        "name": "Hearing",
+        "icon": "ear",
+        "who": "People who are deaf or hard of hearing. Also anyone in an open office, a noisy site or a meeting with the sound off.",
+        "rules": [
+          [
+            "Caption every video.",
+            "Demo videos, pitch recordings and tutorials need synced captions in the language spoken. Offer the other language as subtitles."
+          ],
+          [
+            "Publish a transcript.",
+            "Long recordings, podcasts and webinars get a full text version that people can read, search and translate."
+          ],
+          [
+            "Sound is never the only signal.",
+            "Every chime or alert also shows on screen: a toast, a badge, a changed state. Do not autoplay sound."
+          ],
+          [
+            "Show who is speaking.",
+            "In live sessions and AI voice features, show speaker names and a text version of the conversation."
+          ]
+        ]
+      },
+      {
+        "slug": "mobility",
+        "name": "Mobility",
+        "icon": "hand",
+        "who": "People with limited reach, strength or precision, tremors, or who use a keyboard, switch, head pointer or eye tracking. Also anyone on a bumpy commute or holding a phone in one hand.",
+        "rules": [
+          [
+            "Make targets big enough.",
+            "At least 24 × 24 px for every clickable thing (WCAG 2.2), 44 × 44 px on touch screens and kiosks. Our buttons are 36 px high by default and 40 px for page actions."
+          ],
+          [
+            "Space them out.",
+            "Leave at least 8 px between bordered controls and 16 px around borderless icons, so a near miss does not trigger the wrong action."
+          ],
+          [
+            "Offer a click for every gesture.",
+            "Drag and drop, swipe and pinch always have a button or menu alternative: Move up, Move down, Delete, Zoom in."
+          ],
+          [
+            "Keep the keyboard path whole.",
+            "Every action works with Tab, Enter, Space, arrows and Esc. Focus is always visible, never trapped, and follows the reading order."
+          ],
+          [
+            "Add a skip link and landmarks.",
+            "A “Skip to content” link and header, nav, main and footer landmarks let people jump past repeated blocks."
+          ]
+        ]
+      },
+      {
+        "slug": "speech",
+        "name": "Speech and input",
+        "icon": "mic",
+        "who": "People who cannot speak, or who control the computer by voice, dictation or a switch device. Also anyone who prefers typing to talking.",
+        "rules": [
+          [
+            "Say what you show.",
+            "The accessible name of a control starts with its visible label, so “Click Submit request” works with voice control."
+          ],
+          [
+            "Respect the keyboard.",
+            "Do not override browser or screen-reader shortcuts. Single-key shortcuts must be possible to turn off or remap."
+          ],
+          [
+            "Never require speaking.",
+            "Voice input, voice search and AI voice assistants always have a typed alternative with the same result."
+          ],
+          [
+            "Accept dictated text.",
+            "Inputs should not block paste, autocomplete or dictation, and should forgive spacing and format (for example phone numbers)."
+          ]
+        ]
+      },
+      {
+        "slug": "cognition",
+        "name": "Cognition",
+        "icon": "brain",
+        "who": "People with learning disabilities, ADHD, dyslexia, memory loss or anxiety. Also anyone tired, interrupted, stressed or using a second language.",
+        "rules": [
+          [
+            "Keep it simple and consistent.",
+            "Same navigation, same names and same placement on every screen. Use plain words and short sentences."
+          ],
+          [
+            "One main task per step.",
+            "Break long forms and workflows into steps with a clear progress indicator, and keep what people already entered."
+          ],
+          [
+            "No surprise timers.",
+            "Do not auto-dismiss important messages or log people out without warning. Let them extend, pause or turn off time limits."
+          ],
+          [
+            "Let people control media.",
+            "Nothing plays by itself. Video, audio and carousels have visible play, pause and stop controls."
+          ],
+          [
+            "Calm the motion.",
+            "Follow prefers-reduced-motion: swap slides and zooms for fades, stop looping animation, and never flash more than three times a second."
+          ],
+          [
+            "Prevent and forgive errors.",
+            "Explain the format before people type, say exactly what went wrong and how to fix it, offer undo, and confirm actions that cannot be undone."
+          ],
+          [
+            "Label AI output.",
+            "Mark generated content, show its sources and let people review and edit it before it is sent or saved."
+          ]
+        ]
+      },
+      {
+        "slug": "language",
+        "name": "Arabic and RTL",
+        "icon": "languages",
+        "who": "People who read Arabic, English or both, and switch between them during the day.",
+        "rules": [
+          [
+            "Set the language and direction.",
+            "Use lang=\"ar\" or lang=\"en\" and dir=\"rtl\" on the page, and on any block in the other language, so screen readers use the right voice."
+          ],
+          [
+            "Mirror the layout, not everything.",
+            "Navigation, progress and arrows flip in RTL; media controls, clocks, charts' time axis and logos do not. Use logical CSS (margin-inline-start)."
+          ],
+          [
+            "Give Arabic room.",
+            "Arabic text needs a slightly larger size or line height (1.6–1.8) to stay readable. Never shrink it to fit an English layout."
+          ],
+          [
+            "Format for the locale.",
+            "Dates, numbers, currency and names follow the reader’s language. Keep data like IDs and phone numbers left-to-right inside RTL text."
+          ]
+        ]
+      }
+    ],
+    "type": [
+      [
+        "Body text",
+        "16 px (text-base)",
+        "14 px (text-sm) in dense tables and forms"
+      ],
+      [
+        "Labels and helper text",
+        "14 px (text-sm)",
+        "12 px (text-xs), never for key information"
+      ],
+      [
+        "Headings",
+        "20 px and up",
+        "Keep the scale order: H1 > H2 > H3"
+      ],
+      [
+        "Arabic body text",
+        "16–17 px, line height 1.7",
+        "14 px with line height 1.8"
+      ]
+    ],
+    "contrast": [
+      [
+        "Normal text (under 24 px, or under 18.7 px bold)",
+        "4.5 : 1"
+      ],
+      [
+        "Large text (24 px and up, or 18.7 px bold and up)",
+        "3 : 1"
+      ],
+      [
+        "Icons, control borders, chart lines, focus rings",
+        "3 : 1 against what is next to them"
+      ],
+      [
+        "Disabled controls and logos",
+        "No minimum, but keep them legible"
+      ]
+    ],
+    "targets": [
+      [
+        "Minimum for any target (WCAG 2.2 AA)",
+        "24 × 24 px, or 24 px clear space around it"
+      ],
+      [
+        "Our default controls",
+        "36 px (default), 32 px (sm), 40 px (lg, page actions), 48 px (xl)"
+      ],
+      [
+        "Touch screens and kiosks",
+        "44 × 44 px"
+      ],
+      [
+        "Space between targets",
+        "8 px between bordered controls, 16 px around borderless icons"
+      ]
+    ],
+    "stages": [
+      {
+        "name": "Prototype",
+        "icon": "pencil-ruler",
+        "items": [
+          "Include people with disabilities and situational limits in personas and tests.",
+          "Build only with design system components and tokens.",
+          "Walk the main flow with the keyboard alone.",
+          "Check both languages and both themes."
+        ]
+      },
+      {
+        "name": "Hand-off",
+        "icon": "file-check-2",
+        "items": [
+          "Annotate headings, landmarks and focus order.",
+          "Name every control, image and icon button.",
+          "Write error, empty and loading messages.",
+          "List motion, timing and media behaviour."
+        ]
+      },
+      {
+        "name": "Production",
+        "icon": "rocket",
+        "items": [
+          "Run automated checks (axe, Lighthouse) in CI.",
+          "Test with NVDA, VoiceOver and TalkBack, and keyboard only.",
+          "Test 200% zoom, 320 px width and forced colours.",
+          "Sign off against WCAG 2.2 AA before release."
+        ]
+      }
+    ],
+    "tools": [
+      [
+        "Storybook Accessibility panel",
+        "axe checks on every story"
+      ],
+      [
+        "Browser dev tools",
+        "contrast picker, accessibility tree, emulate reduced motion and forced colours"
+      ],
+      [
+        "Screen readers",
+        "NVDA (Windows), VoiceOver (macOS, iOS), TalkBack (Android)"
+      ],
+      [
+        "Keyboard only",
+        "unplug the mouse and finish the main task"
+      ],
+      [
+        "Zoom and reflow",
+        "200% zoom and a 320 px wide window"
+      ],
+      [
+        "Direction toolbar",
+        "switch to RTL and check mirroring"
+      ]
+    ]
+  },
+  "components": {
+    "buttons": {
+      "title": "Buttons",
+      "when": [
+        "Use for actions on the current screen.",
+        "Use a link instead when it only goes to another page."
+      ],
+      "do": [
+        "One primary button per view.",
+        "Start labels with a verb: Save, Pay, Continue.",
+        "Keep labels to 1–3 words."
+      ],
+      "dont": [
+        "Don't place more than three buttons side by side.",
+        "Don't disable a submit button to hide errors. Show the errors.",
+        "Don't use a button to navigate."
+      ],
+      "a11y": [
+        "Targets are at least 24 × 24 px (WCAG 2.2 AA); use lg (40 px) for page actions and 44 px on touch screens.",
+        "Icon-only buttons need aria-label.",
+        "Loading sets aria-busy=\"true\".",
+        "Focus ring 3 px, at least 3:1 contrast."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves focus to the button"
+        ],
+        [
+          "Enter / Space",
+          "Activates the button"
+        ]
+      ]
+    },
+    "inputs": {
+      "title": "Inputs",
+      "when": [
+        "Use for short, free-text answers.",
+        "Use a textarea for answers longer than one line."
+      ],
+      "do": [
+        "Always show a visible label.",
+        "Put the error above the field and say how to fix it.",
+        "Use the right type and autocomplete."
+      ],
+      "dont": [
+        "Don't use the placeholder as a label.",
+        "Don't block copy and paste.",
+        "Don't validate while the person is still typing."
+      ],
+      "a11y": [
+        "Label linked with for/id.",
+        "Hint and error linked with aria-describedby.",
+        "aria-invalid=\"true\" on error.",
+        "Required fields use the required attribute."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves focus into the field"
+        ],
+        [
+          "Esc",
+          "Clears search fields (type=search)"
+        ]
+      ]
+    },
+    "select-and-dropdown": {
+      "title": "Select and dropdown",
+      "when": [
+        "Select: 7 or more options.",
+        "Dropdown: secondary actions for an item.",
+        "Use radios for fewer than 7 options."
+      ],
+      "do": [
+        "Order options logically: alphabetical, or most used first.",
+        "Keep dropdown menus to 7 items or fewer."
+      ],
+      "dont": [
+        "Don't hide the main action in a dropdown.",
+        "Don't use a select for yes/no."
+      ],
+      "a11y": [
+        "The trigger is a button with aria-haspopup=\"listbox\" and aria-expanded.",
+        "Options use role=\"option\" and aria-selected; the active one is set with aria-activedescendant.",
+        "Lists and menus close with Esc and on outside click.",
+        "Menu items are links or buttons."
+      ],
+      "keys": [
+        [
+          "Space / Enter / ↓",
+          "Opens the list"
+        ],
+        [
+          "↑ ↓ Home End",
+          "Move between options"
+        ],
+        [
+          "Enter",
+          "Picks the option"
+        ],
+        [
+          "Type letters",
+          "Jumps to a match"
+        ],
+        [
+          "Esc",
+          "Closes without change"
+        ]
+      ]
+    },
+    "checkbox-and-radio": {
+      "title": "Checkbox and radio",
+      "when": [
+        "Checkbox: several answers allowed, or a single opt-in.",
+        "Radio: one answer from 2–6 options."
+      ],
+      "do": [
+        "Group related options in a fieldset with a legend.",
+        "Make the label clickable."
+      ],
+      "dont": [
+        "Don't pre-select consent boxes.",
+        "Don't use one checkbox for two meanings."
+      ],
+      "a11y": [
+        "fieldset + legend for groups.",
+        "Radios move with arrow keys.",
+        "Use native inputs."
+      ],
+      "keys": [
+        [
+          "Space",
+          "Toggles the checkbox"
+        ],
+        [
+          "Arrow keys",
+          "Move between radios"
+        ]
+      ]
+    },
+    "toggle-and-switch": {
+      "title": "Toggle and switch",
+      "when": [
+        "Use when the change applies immediately.",
+        "Use a checkbox when the change waits for a Save button."
+      ],
+      "do": [
+        "Label the setting, not the state.",
+        "Apply the change immediately."
+      ],
+      "dont": [
+        "Don't use inside forms that need a submit."
+      ],
+      "a11y": [
+        "role=\"switch\" on the input.",
+        "The label is clickable.",
+        "Off is an outlined track, on is filled, so the state does not rely on colour alone."
+      ],
+      "keys": [
+        [
+          "Space",
+          "Toggles on or off"
+        ]
+      ]
+    },
+    "date-picker": {
+      "title": "Date picker",
+      "when": [
+        "Single date: deadlines, bookings, a day near today.",
+        "Range with presets: reports, filters, dashboards.",
+        "For known dates (date of birth), use three fields: see Patterns > Forms."
+      ],
+      "do": [
+        "Offer presets for ranges people use often.",
+        "Show the chosen range in words and dates.",
+        "Start the week on Monday where that is local practice."
+      ],
+      "dont": [
+        "Don't force the calendar for dates far in the past.",
+        "Don't apply a range before the user presses Apply."
+      ],
+      "a11y": [
+        "The field is a button with aria-haspopup=\"dialog\" and aria-expanded.",
+        "Arrow keys move between days; Page Up/Down change month; Esc closes and returns focus.",
+        "Presets are toggle buttons (aria-pressed); each day has a full date as its label."
+      ],
+      "keys": [
+        [
+          "Enter / Space",
+          "Opens the calendar, picks a day"
+        ],
+        [
+          "Arrow keys",
+          "Previous / next day or week"
+        ],
+        [
+          "Page Up / Page Down",
+          "Previous / next month"
+        ],
+        [
+          "Esc",
+          "Closes"
+        ]
+      ]
+    },
+    "badges-and-tags": {
+      "title": "Badges and tags",
+      "when": [
+        "Badge: status (Approved, Pending) or a count.",
+        "Tag: a filter or keyword the user can remove."
+      ],
+      "do": [
+        "Use one or two words.",
+        "Match colour to meaning."
+      ],
+      "dont": [
+        "Don't make badges clickable.",
+        "Don't rely on colour alone."
+      ],
+      "a11y": [
+        "Text carries the meaning, not colour.",
+        "Remove buttons have aria-label=\"Remove <label>\"."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves to a tag's remove button"
+        ],
+        [
+          "Enter",
+          "Removes the tag"
+        ]
+      ]
+    },
+    "chips": {
+      "title": "Chips",
+      "when": [
+        "Filter chips: quick multi-select filters above a list.",
+        "Choice chips: pick one or more options in a small set.",
+        "Input chips: values the user typed or picked, each removable."
+      ],
+      "do": [
+        "Keep labels to one or two words.",
+        "Show a check when a chip without an icon is selected.",
+        "Group related chips in one row with a label."
+      ],
+      "dont": [
+        "Don't use chips for main actions: use buttons.",
+        "Don't mix filter chips and input chips in one row."
+      ],
+      "a11y": [
+        "Toggle chips are buttons with aria-pressed.",
+        "Remove buttons have aria-label=\"Remove <label>\".",
+        "Selected state uses a border and a check, not colour alone."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves between chips"
+        ],
+        [
+          "Enter / Space",
+          "Toggles a chip or removes an input chip"
+        ]
+      ]
+    },
+    "avatars": {
+      "title": "Avatars",
+      "when": [
+        "Use next to a name in lists, headers and comments."
+      ],
+      "do": [
+        "Use initials when there is no photo."
+      ],
+      "dont": [
+        "Don't use the avatar as the only label for a person."
+      ],
+      "a11y": [
+        "Name and status in aria-label or visible text nearby."
+      ],
+      "keys": []
+    },
+    "cards": {
+      "title": "Cards",
+      "when": [
+        "Use for items people scan and compare: services, records, summaries."
+      ],
+      "do": [
+        "Keep cards in a group the same structure.",
+        "One main action per card."
+      ],
+      "dont": [
+        "Don't nest cards.",
+        "Don't use cards just to add a border."
+      ],
+      "a11y": [
+        "Each card has a heading.",
+        "If the whole card is clickable, use one link, not many."
+      ],
+      "keys": []
+    },
+    "tabs": {
+      "title": "Tabs",
+      "when": [
+        "Use for 2–6 related views of the same item."
+      ],
+      "do": [
+        "Use short labels.",
+        "Order tabs by importance."
+      ],
+      "dont": [
+        "Don't use tabs for steps in a process.",
+        "Don't nest tabs."
+      ],
+      "a11y": [
+        "ARIA tabs pattern: tablist, tab, tabpanel.",
+        "Only the active tab is in the tab order."
+      ],
+      "keys": [
+        [
+          "Arrow left / right",
+          "Move between tabs (mirrored in RTL)"
+        ],
+        [
+          "Tab",
+          "Moves into the panel"
+        ]
+      ]
+    },
+    "accordion": {
+      "title": "Accordion",
+      "when": [
+        "Use to shorten long pages: FAQs, settings groups."
+      ],
+      "do": [
+        "Keep summary text short and specific."
+      ],
+      "dont": [
+        "Don't hide content everyone must read.",
+        "Don't nest accordions."
+      ],
+      "a11y": [
+        "Native details/summary.",
+        "Enter or Space toggles."
+      ],
+      "keys": [
+        [
+          "Enter / Space",
+          "Opens or closes an item"
+        ]
+      ]
+    },
+    "tables-and-data-grids": {
+      "title": "Data table",
+      "when": [
+        "Simple table: short, read-only lists that fit the screen, such as a legend or a summary.",
+        "Data table: many columns or rows, people compare, sort, filter and edit values in place.",
+        "Data table: rows that need states, such as not planned or missing data.",
+        "Not for layout, and not for two or three values: use a description list or cards."
+      ],
+      "do": [
+        "Pin the columns that identify a row (code, BU), so they stay in view.",
+        "End-align numbers and currency, with tabular figures and the same decimals in a column.",
+        "Show a missing value as a muted em dash, never as 0.",
+        "Tie row states to a filter chip, so people can find every row that needs attention.",
+        "Keep the header and the footer visible while the body scrolls."
+      ],
+      "dont": [
+        "Don't use the data table for short reference lists: use the simple table.",
+        "Don't use colour alone for a row state: add an icon, a pill or text.",
+        "Don't add brand colour inside the grid: keep it neutral and let status colours carry meaning.",
+        "Don't put more than one control in a cell, or a control in a column that can't be edited.",
+        "Don't truncate codes: they never wrap and never shorten.",
+        "Don't auto-save a cell on every key press: commit on Enter or blur, cancel on Esc."
+      ],
+      "a11y": [
+        "role=\"grid\" with aria-rowcount, aria-colcount and aria-colindex; one Tab stop, then arrow keys move between cells.",
+        "Enter or F2 edits a cell or opens its select; Esc cancels and returns focus to the cell.",
+        "Sort buttons sit in headers with aria-sort; pin buttons say what they do (“Pin columns 1 to 4”, “Unpin this column”).",
+        "Disabled rows use aria-disabled and muted text that still passes 4.5:1, in light and dark.",
+        "Select menus are listboxes with aria-activedescendant; they open outside the scroll area, so they never clip.",
+        "Empty and no-results states use role=\"status\"; the row count is a live region."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves into the grid, then out of it"
+        ],
+        [
+          "↑ ↓ ← →",
+          "Moves between cells (mirrored in RTL)"
+        ],
+        [
+          "Home / End",
+          "First or last cell in the row"
+        ],
+        [
+          "Ctrl + Home / End",
+          "First or last row"
+        ],
+        [
+          "Page Up / Down",
+          "Next or previous page"
+        ],
+        [
+          "Enter / F2",
+          "Edits the cell, opens its select, or sorts a header"
+        ],
+        [
+          "Esc",
+          "Cancels the edit or closes the menu"
+        ],
+        [
+          "Space",
+          "Ticks the row checkbox"
+        ]
+      ]
+    },
+    "progress-indicators": {
+      "title": "Progress indicators",
+      "when": [
+        "Bar: known progress (uploads).",
+        "Steps: multi-step flows.",
+        "Spinner: short, unknown waits."
+      ],
+      "do": [
+        "Say what is happening: Uploading, Saving."
+      ],
+      "dont": [
+        "Don't show progress for tasks under 1 second."
+      ],
+      "a11y": [
+        "role=\"progressbar\" with aria-valuenow.",
+        "Spinner has role=\"status\" and a label."
+      ],
+      "keys": []
+    },
+    "segmented-meters": {
+      "title": "Segmented meters",
+      "when": [
+        "Use for a value with few levels: password strength, plan usage, rating."
+      ],
+      "do": [
+        "Always show the value as text too.",
+        "Use 3–10 segments."
+      ],
+      "dont": [
+        "Don't use for precise numbers: use a progress bar."
+      ],
+      "a11y": [
+        "role=\"meter\" with aria-valuenow and aria-valuetext.",
+        "Colour is never the only signal."
+      ],
+      "keys": []
+    },
+    "tooltips": {
+      "title": "Tooltips",
+      "when": [
+        "Use to name icon-only buttons or explain a short term."
+      ],
+      "do": [
+        "Keep tips to a few words."
+      ],
+      "dont": [
+        "Don't put key information or links in a tooltip."
+      ],
+      "a11y": [
+        "Shows on focus and hover.",
+        "Linked with aria-describedby."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Focus shows the tip"
+        ],
+        [
+          "Esc",
+          "Hides the tip"
+        ]
+      ]
+    },
+    "toast-notifications": {
+      "title": "Toast notifications",
+      "when": [
+        "Toast: confirm a completed action.",
+        "Callout: a message inside the page.",
+        "Banner: a site-wide notice."
+      ],
+      "do": [
+        "Confirm what happened in a few words.",
+        "Offer Undo for reversible actions."
+      ],
+      "dont": [
+        "Don't put errors that need action in a toast. Use a callout.",
+        "Don't stack more than three toasts."
+      ],
+      "a11y": [
+        "Region uses role=\"status\" (polite).",
+        "Stays at least 5 seconds; pauses on hover."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Reaches the toast action"
+        ]
+      ]
+    },
+    "dialogs-and-modals": {
+      "title": "Dialogs and modals",
+      "when": [
+        "Modal: confirmations and short decisions.",
+        "Drawer: filters, details, secondary tasks."
+      ],
+      "do": [
+        "Title as a question for confirmations.",
+        "Name the confirm button after the action: Delete, not OK."
+      ],
+      "dont": [
+        "Don't open a dialog on page load.",
+        "Don't stack dialogs."
+      ],
+      "a11y": [
+        "Native dialog: focus trapped, Esc closes.",
+        "Focus returns to the trigger.",
+        "aria-labelledby points at the title."
+      ],
+      "keys": [
+        [
+          "Esc",
+          "Closes"
+        ],
+        [
+          "Tab",
+          "Cycles inside the dialog"
+        ]
+      ]
+    },
+    "navigation": {
+      "title": "Navigation",
+      "when": [
+        "Side navigation: main sections of the app.",
+        "App bar: product name, search, user menu.",
+        "Breadcrumbs: deep hierarchies."
+      ],
+      "do": [
+        "5–9 top-level items.",
+        "Keep the same navigation on every screen."
+      ],
+      "dont": [
+        "Don't nest more than one level.",
+        "Don't mix links and buttons in one menu."
+      ],
+      "a11y": [
+        "nav landmark with aria-label.",
+        "aria-current=\"page\" on the current item.",
+        "Collapsed items keep an aria-label."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves through items"
+        ]
+      ]
+    },
+    "empty-states": {
+      "title": "Empty states",
+      "when": [
+        "First use: nothing created yet. Lead with the action that creates the first item.",
+        "No results or no filter matches: say what was searched, and offer to clear it.",
+        "All done: celebrate briefly; no action needed.",
+        "Errors, offline, maintenance: say what happened and offer to retry or check status.",
+        "No access or not found: explain, and offer a way out (request access, go home).",
+        "Set-up, upload, coming soon: show the first step.",
+        "Select an item: guide the eye in master-detail layouts.",
+        "Use page size for whole screens, section size inside a page, compact in cards, side panels and table bodies."
+      ],
+      "do": [
+        "Say what is missing and what to do next.",
+        "Offer one clear primary action, and at most one secondary.",
+        "Keep search words in the message, so people see what they searched.",
+        "Use the compact size inside tables, cards and side panels."
+      ],
+      "dont": [
+        "Don't leave a screen blank.",
+        "Don't blame the user (“You entered…”).",
+        "Don't use an illustration in small spaces.",
+        "Don't show an empty state while data is still loading: use a skeleton."
+      ],
+      "a11y": [
+        "Container uses role=\"status\"; error and offline use role=\"alert\".",
+        "Illustrations are decorative (aria-hidden); the title carries the meaning.",
+        "Titles fit the page outline: h2 for a page, h3 inside a section.",
+        "Actions are real buttons, reachable by keyboard."
+      ],
+      "keys": [
+        [
+          "Tab",
+          "Moves to the actions"
+        ]
+      ]
+    },
+    "skeleton-loaders": {
+      "title": "Skeleton loaders",
+      "when": [
+        "Use for loads over 300 ms where the layout is known."
+      ],
+      "do": [
+        "Match the real layout.",
+        "Swap in content all at once."
+      ],
+      "dont": [
+        "Don't use for loads under 300 ms.",
+        "Don't animate when reduced motion is on."
+      ],
+      "a11y": [
+        "Container has role=\"status\" and a Loading label.",
+        "Animation stops with prefers-reduced-motion."
+      ],
+      "keys": []
+    }
+  },
+  "patterns": {
+    "forms": {
+      "lead": "Collect information with clear labels, simple steps and helpful errors.",
+      "do": [
+        "One question or topic per page for long flows.",
+        "Labels above fields; hints under labels.",
+        "Validate on submit, not while typing.",
+        "Show an error summary at the top and an error at each field."
+      ],
+      "dont": [
+        "Don't use placeholders as labels.",
+        "Don't ask for data you already have."
+      ]
+    },
+    "dashboards": {
+      "lead": "Show what needs attention first, then detail on demand.",
+      "do": [
+        "Lead with 3–6 key numbers.",
+        "Each widget answers one question.",
+        "Link every number to its detail."
+      ],
+      "dont": [
+        "Don't fill the screen with charts nobody uses.",
+        "Don't auto-refresh while people read."
+      ]
+    },
+    "ai": {
+      "lead": "Make AI help visible, checkable and under the user's control.",
+      "do": [
+        "Label AI-generated content.",
+        "Show sources.",
+        "Let people edit, undo and give feedback.",
+        "Offer suggested prompts.",
+        "Show a stop button while generating."
+      ],
+      "dont": [
+        "Don't present AI output as fact without sources.",
+        "Don't apply AI changes without confirmation.",
+        "Don't give the assistant a human persona."
+      ]
+    },
+    "errors": {
+      "lead": "Prevent errors first. When they happen, say what went wrong and how to fix it.",
+      "do": [
+        "Say what happened and what to do next.",
+        "Keep the user's input.",
+        "Move focus to the error summary on submit."
+      ],
+      "dont": [
+        "Don't blame the user.",
+        "Don't show error codes alone.",
+        "Don't use a toast for errors that need action."
+      ]
+    },
+    "loading": {
+      "lead": "Keep people informed while things load.",
+      "do": [
+        "Under 300 ms: show nothing.",
+        "300 ms – 2 s: skeleton or spinner.",
+        "Over 2 s: progress with a label.",
+        "Over 10 s: let people leave and notify them."
+      ],
+      "dont": [
+        "Don't block the whole screen for a small update.",
+        "Don't animate when reduced motion is on."
+      ]
+    }
+  }
+}

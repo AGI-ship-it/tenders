@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./dialogs-and-modals.stories";
+
+<Meta title="Components/Overlays/Dialogs and modals" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Dialogs and modals"
+  group="Overlays"
+  summary="Stop for one decision or a short form, such as the reason for a rejection. Side sheets hold settings."
+  stories={S}
+  variants={[["Confirm", S.VConfirm], ["Side sheet", S.VSheet]]}
+  guide="dialogs-and-modals"
+  related={[["Buttons", "components-actions-buttons"], ["Toast notifications", "components-feedback-toast-notifications"]]}
+  parts={["Overlay", "Panel", "Title", "Description", "Content (optional form)", "Footer: Cancel, then the main action"]}
+  style={[["Overlay", "background", "black / 10% + blur"], ["Panel", "background", "--popover"], ["Panel", "radius", "rounded-xl"], ["Description", "color", "--muted-foreground"]]}
+  source="src/components/ui/dialog.tsx"
+  importCode={'import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";'}
+  tokens={["--popover", "--popover-foreground", "--muted-foreground", "--border"]}
+/>

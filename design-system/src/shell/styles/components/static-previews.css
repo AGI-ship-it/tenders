@@ -1,0 +1,7 @@
+/* Static previews (docs) */
+.ag-modal--static{position:relative;display:block;margin:0;border:1px solid var(--border)}
+.ag-toast--inline{animation:none}
+.ag-toast--error{border-inline-start:4px solid var(--error-500)}.ag-toast--info{border-inline-start:4px solid var(--info-500)}
+.ag-toast .ag-toast__action{margin-inline-start:auto;background:none;border:none;color:var(--primary-300);font-weight:600;cursor:pointer}
+.ag-tooltip--bottom [role=tooltip]{bottom:auto;top:calc(100% + 8px)}
+.ag-tooltip--static [role=tooltip]{opacity:1}

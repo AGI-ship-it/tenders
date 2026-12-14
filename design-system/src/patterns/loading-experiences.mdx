@@ -1,0 +1,21 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, Lead, PatternRules } from "../blocks/pattern";
+import * as S from "./patterns.stories";
+
+<Meta title="Patterns/Loading experiences" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Loading experiences
+
+<Lead type="loading" />
+
+## Skeleton and working state
+
+<Canvas of={S.Loading} sourceState="none" />
+
+## Guidelines
+
+<PatternRules type="loading" />
+
+## Accessibility
+
+<Checks items={["Loading regions set aria-busy; progress text uses role=status.", "Skeletons and spinners stop moving with reduced motion."]} />

@@ -1,0 +1,44 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, PatternRules } from "../blocks/pattern";
+import * as S from "./patterns.stories";
+
+<Meta title="Patterns/Search and filters" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Search and filters
+
+<p className="dsdoc-lead">How every list in the app narrows down: a toolbar with search, status chips with counts, the table, an empty state when nothing matches, and pagination that says what filters hide. Try it below.</p>
+
+## Live example
+
+<Canvas of={S.SearchAndFilters} sourceState="none" />
+
+## Parts
+
+<div className="dsdoc-html">
+  <ol className="ds-list ds-anatomy">
+    <li><a href="./?path=/docs/components-navigation-status-chips--docs" target="_top">Toolbar</a>: page title, search (opens from an icon), actions</li>
+    <li><a href="./?path=/docs/components-navigation-status-chips--docs" target="_top">Status chips</a> with live counts</li>
+    <li><a href="./?path=/docs/components-data-display-tables-and-data-grids--docs" target="_top">Table</a></li>
+    <li><a href="./?path=/docs/components-feedback-empty-states--docs" target="_top">Empty state</a> with Clear search / Show all</li>
+    <li><a href="./?path=/docs/components-navigation-pagination--docs" target="_top">Pagination</a>: “1–6 of 24 · filtered from 40”</li>
+  </ol>
+</div>
+
+## Logic
+
+<div className="dsdoc-html">
+  <ul className="ds-list">
+    <li>Search matches the tender title, client and tender number.</li>
+    <li>Counts on the chips follow the search, so people see where results are.</li>
+    <li>Changing search or status goes back to page 1.</li>
+    <li>The empty state offers only the ways back that apply.</li>
+  </ul>
+</div>
+
+## Guidelines
+
+<PatternRules extraDo={["Keep the search and the chips when nothing matches, so people can undo.", "Say how many rows the filters hide."]} extraDont={["Don't clear filters on your own.", "Don't hide a status chip because its count is zero."]} />
+
+## Accessibility
+
+<Checks items={["Search has a label; Esc clears and closes it.", "Status chips are a tablist with aria-selected.", "The result count is announced when it changes.", "Pagination is a nav labelled Pagination."]} />

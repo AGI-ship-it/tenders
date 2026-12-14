@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./pagination.stories";
+
+<Meta title="Components/Navigation/Pagination" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Pagination"
+  group="Navigation"
+  summary="Footer of a table card: the range on the left, page buttons on the right."
+  stories={S}
+  wide
+  variants={[["Many pages", S.VMany], ["Filtered", S.VFiltered], ["One page", S.VOne]]}
+  guide="navigation"
+  related={[["Tables and data grids", "components-data-display-tables-and-data-grids"], ["Status chips", "components-navigation-status-chips"]]}
+  extraDo={["Say how many rows filters hide: “1–10 of 24 leads · filtered from 128”.", "Hide the page buttons when everything fits on one page."]}
+  parts={["Range text", "Previous", "Page numbers with gaps (…)", "Next"]}
+  style={[["Footer", "border-top", "--border"], ["Page:current", "background", "--primary", "#410266"], ["Range", "color", "--muted-foreground"]]}
+  keys={[["Tab", "Moves between page buttons"], ["Enter / Space", "Opens the page"]]}
+  source="src/components/table-pagination.tsx"
+  importCode={'import { TablePagination } from "@/components/table-pagination";\n\n<TablePagination page={page} pageCount={pages} setPage={setPage} from={1} to={10} total={24} overall={128} />'}
+  tokens={["--border", "--primary", "--muted-foreground"]}
+/>

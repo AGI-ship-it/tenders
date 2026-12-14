@@ -1,0 +1,6 @@
+/* Icons (Lucide) */
+.ag-icon,svg.lucide{width:var(--icon-size);height:var(--icon-size);stroke-width:var(--icon-stroke);flex:none;vertical-align:middle}
+.ag-icon--sm{--icon-size:16px}.ag-icon--lg{--icon-size:24px}.ag-icon--xl{--icon-size:32px}
+.ag-btn svg.lucide,.ag-dropdown svg.lucide,.ag-pagination svg.lucide{width:1.15em;height:1.15em}
+.ag-close svg.lucide{width:20px;height:20px}
+.ag-upload svg.lucide{width:32px;height:32px;color:var(--primary-600)}

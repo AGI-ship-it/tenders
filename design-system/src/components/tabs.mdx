@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./tabs.stories";
+
+<Meta title="Components/Navigation/Tabs" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Tabs"
+  group="Navigation"
+  summary="Switch between views of the same thing, such as the sections of a tender."
+  stories={S}
+  variants={[["Default", S.VDefault], ["Line", S.VLine], ["With a disabled tab", S.VDisabled]]}
+  guide="tabs"
+  related={[["Status chips", "components-navigation-status-chips"], ["Cards", "components-data-display-cards"]]}
+  parts={["Track (list)", "Tab", "Selected tab", "Panel"]}
+  style={[["Track", "background", "--muted"], ["Tab:selected", "background", "--background"], ["Tab", "color", "--foreground / 60%"], ["Tab:focus", "ring", "--ring"], ["Track", "radius", "rounded-lg"]]}
+  source="src/components/ui/tabs.tsx"
+  importCode={'import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";\n\n<Tabs defaultValue="overview">\n  <TabsList>\n    <TabsTrigger value="overview">Overview</TabsTrigger>\n  </TabsList>\n  <TabsContent value="overview">…</TabsContent>\n</Tabs>'}
+  tokens={["--muted", "--background", "--foreground", "--ring"]}
+/>

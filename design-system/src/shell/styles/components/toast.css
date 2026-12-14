@@ -1,0 +1,5 @@
+/* Toast */
+.ag-toast-region{position:fixed;z-index:100;bottom:1.5rem;inset-inline-end:1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.ag-toast{display:flex;gap:.75rem;align-items:flex-start;min-width:280px;max-width:380px;padding:1rem;background:var(--neutral-900);color:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);animation:ag-up .2s ease}
+.ag-toast--success{border-inline-start:4px solid var(--success-500)}
+@keyframes ag-up{from{transform:translateY(12px);opacity:0}}

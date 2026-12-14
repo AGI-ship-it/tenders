@@ -207,7 +207,7 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
         }}
       >
         <SheetContent className="w-full overflow-y-auto p-0 sm:max-w-xl data-[side=right]:sm:max-w-xl">
-          <SheetTitle className="sr-only">{selected?.title ?? "Prospect"}</SheetTitle>
+          <SheetTitle className="sr-only">{selected?.title ?? "Lead"}</SheetTitle>
           {selected && (
             <ReviewPanel
               tender={selected}

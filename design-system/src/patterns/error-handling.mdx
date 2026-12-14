@@ -1,0 +1,21 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, Lead, PatternRules } from "../blocks/pattern";
+import * as S from "./patterns.stories";
+
+<Meta title="Patterns/Error handling" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Error handling
+
+<Lead type="errors" />
+
+## A step failed
+
+<Canvas of={S.ErrorInline} sourceState="none" />
+
+## Guidelines
+
+<PatternRules type="errors" />
+
+## Accessibility
+
+<Checks items={["Errors use role=alert so screen readers hear them.", "Colour is never the only sign: there is an icon and words.", "Focus goes to the first problem in a form."]} />

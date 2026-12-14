@@ -1,0 +1,6 @@
+/* Skeleton */
+.ag-skeleton{display:block;background:var(--neutral-200);border-radius:var(--radius-sm);height:12px}
+.ag-skeleton--animated{background:linear-gradient(90deg,var(--neutral-200) 25%,var(--neutral-100) 50%,var(--neutral-200) 75%);background-size:200% 100%;animation:ag-shimmer 1.4s ease infinite}
+.ag-skeleton--circle{border-radius:50%}
+@keyframes ag-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ag-skeleton--animated,.ag-spinner,.ag-btn.is-loading::before{animation:none}}

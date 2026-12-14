@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./ai-marks.stories";
+
+<Meta title="Components/AI/AI marks" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="AI marks"
+  group="AI"
+  summary="How the app shows the AI's work: the spark that opens its note, the fit pill, and the star on fields it filled."
+  stories={S}
+  variants={[["Fit pill", S.VFit], ["AI star", S.VStar], ["AI spark", S.VSpark]]}
+  related={[["AI and Copilot interactions", "patterns-ai-and-copilot-interactions"], ["Badges and tags", "components-data-display-badges-and-tags"]]}
+  when={["Mark every value and verdict the AI produced, so people know what to check.", "Use the spark where the AI explains itself; use the star on single fields."]}
+  extraDo={["Say Yes or No in words in the fit pill, not colour alone.", "Keep the AI's note short: the verdict, then the reason."]}
+  extraDont={["Don't use the AI marks for things a person decided.", "Don't animate the spark when reduced motion is on (it stops by itself)."]}
+  extraA11y={["The spark is a button with an aria-label; its note opens on focus too.", "The star is decorative (aria-hidden); the label carries the meaning."]}
+  keys={[["Tab", "Moves to the spark"], ["Esc", "Closes the note"]]}
+  parts={["Spark: gradient button with ripple", "Note (tooltip)", "Fit pill: star + Yes / No", "Star next to a label"]}
+  style={[["Spark", "background", "--primary → --magenta"], ["Fit pill (yes)", "background", "lavender → blue wash"], ["Fit pill (no)", "background", "rose wash"], ["Star", "color", "--primary", "#410266"]]}
+  source="src/components/ai-spark.tsx"
+  importCode={'import { AiSpark } from "@/components/ai-spark";\nimport { AiStar, FitPill } from "@/components/fit-pill";\n\n<AiSpark label="AI note">{note}</AiSpark>\n<FitPill t={tender} />'}
+  tokens={["--primary", "--magenta"]}
+/>

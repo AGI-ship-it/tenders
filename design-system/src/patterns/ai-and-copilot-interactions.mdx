@@ -1,0 +1,28 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, Lead, PatternRules } from "../blocks/pattern";
+import * as S from "./patterns.stories";
+
+<Meta title="Patterns/AI and Copilot interactions" parameters={{ docs: { toc: { disable: false } } }} />
+
+# AI and Copilot interactions
+
+<Lead type="ai" />
+
+## Review what the AI drafted
+
+<Canvas of={S.AiReview} sourceState="none" />
+
+<div className="dsdoc-html">
+  <ul className="ds-list">
+    <li>The AI reads the mailboxes and drafts a lead. A person checks it and creates it in D365. Nothing is created without them.</li>
+    <li>Every field the AI filled has the AI star. Its verdict is the fit pill; its reasons open from the spark.</li>
+  </ul>
+</div>
+
+## Guidelines
+
+<PatternRules type="ai" />
+
+## Accessibility
+
+<Checks items={["The spark is a button with a name; its note opens on focus.", "The fit pill says Yes or No in words.", "Animations stop with reduced motion."]} />

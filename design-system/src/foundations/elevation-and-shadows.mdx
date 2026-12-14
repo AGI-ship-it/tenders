@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Shadows } from "../blocks/foundations";
+
+<Meta title="Foundations/Elevation and shadows" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Elevation and shadows
+
+<p className="dsdoc-lead">Two soft shadows with a hairline ring. Most surfaces are flat with a border; shadows mark what floats.</p>
+
+## Levels
+
+<Shadows />
+
+## Rules
+
+<div className="dsdoc-html">
+  <ul className="ds-list">
+    <li>Use <code>shadow-soft</code> for cards and panels on the grey canvas.</li>
+    <li>Use <code>shadow-soft-lg</code> for things above the page: popovers, menus, a card while you hover it.</li>
+    <li>Dark mode has its own, deeper values; the token switches by itself.</li>
+    <li>Don't stack shadows or add new ones. Separate with a border first.</li>
+  </ul>
+</div>

@@ -1,0 +1,6 @@
+/* App bar */
+.ag-appbar{display:flex;align-items:center;gap:1rem;height:64px;padding:0 1rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.ag-appbar__title{font:700 var(--text-lg) var(--font-heading);color:var(--text);display:flex;align-items:center;gap:.6rem}
+.ag-appbar__title i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary))}
+.ag-appbar__search{flex:1;max-width:420px}
+.ag-appbar__actions{margin-inline-start:auto;display:flex;align-items:center;gap:.5rem}

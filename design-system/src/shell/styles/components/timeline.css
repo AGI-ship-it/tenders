@@ -1,0 +1,6 @@
+/* Timeline */
+.ag-timeline{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--primary-200)}
+.ag-timeline li{position:relative;padding:0 0 1.5rem 1.5rem;padding-inline-start:1.5rem;padding-inline-end:0}
+.ag-timeline li::before{content:"";position:absolute;inset-inline-start:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--color-primary);box-shadow:0 0 0 4px var(--primary-100)}
+.ag-timeline time{font-size:var(--text-sm);color:var(--text-muted)}
+.ag-timeline h4{margin:.125rem 0 .25rem}

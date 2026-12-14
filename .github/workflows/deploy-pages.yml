@@ -1,5 +1,5 @@
 # Builds the prototype as a static site and publishes it to GitHub Pages:
-# https://agi-ship-it.github.io/tenders/
+# https://agi-ship-it.github.io/tenders/ (app) and /tenders/design-system/ (design system)
 name: Deploy to GitHub Pages
 
 on:
@@ -33,6 +33,11 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: "true"
+
+      # The design system (Storybook) in a sub-folder of the same site:
+      # https://agi-ship-it.github.io/tenders/design-system/
+      - name: Build design system
+        run: npm run build-storybook -- -o out/design-system
 
       - uses: actions/upload-pages-artifact@v3
         with:

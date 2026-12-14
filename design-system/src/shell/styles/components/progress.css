@@ -1,0 +1,8 @@
+/* Progress */
+.ag-progress{height:8px;background:var(--neutral-200);border-radius:var(--radius-full);overflow:hidden}
+.ag-progress>span{display:block;height:100%;background:var(--color-primary);border-radius:inherit}
+.ag-progress--secondary>span{background:var(--color-secondary)}
+.ag-steps{display:flex;gap:.5rem;list-style:none;padding:0;margin:0;counter-reset:s}
+.ag-steps li{flex:1;counter-increment:s;font-size:var(--text-sm);color:var(--text-muted);border-top:4px solid var(--neutral-200);padding-top:.5rem}
+.ag-steps li::before{content:"Step " counter(s);display:block;font-weight:600}
+.ag-steps .is-done{border-color:var(--color-primary)}.ag-steps [aria-current]{border-color:var(--color-secondary);color:var(--text)}

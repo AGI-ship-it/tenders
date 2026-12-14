@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./tables-and-data-grids.stories";
+
+<Meta title="Components/Data display/Tables and data grids" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Tables and data grids"
+  group="Data display"
+  summary="Lists of leads and tenders: one row each, sortable headers, status and AI columns, pagination in the footer."
+  stories={S}
+  wide
+  variants={[["Sortable leads", S.VSortable], ["Simple", S.VSimple]]}
+  guide="tables-and-data-grids"
+  related={[["Pagination", "components-navigation-pagination"], ["Status chips", "components-navigation-status-chips"], ["Search and filters", "patterns-search-and-filters"]]}
+  extraDo={["Titles stay on one line and truncate; the client goes on a second muted line.", "Right-align money and use tabular figures."]}
+  parts={["Table card", "Header row (sort arrows)", "Row", "Cell: title + client", "Status and AI badges", "Footer (pagination)"]}
+  style={[["Card", "border", "--border"], ["Header", "font", "Geist 700, 14 px"], ["Row:hover", "background", "--muted / 50%"], ["Client", "color", "--muted-foreground"], ["Sort icon:active", "color", "--foreground"]]}
+  source="src/components/ui/table.tsx"
+  importCode={'import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";\nimport { SortTh } from "@/components/sort-header";'}
+  tokens={["--border", "--muted", "--muted-foreground", "--foreground"]}
+/>

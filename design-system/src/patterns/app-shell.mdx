@@ -1,0 +1,34 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, PatternRules } from "../blocks/pattern";
+import * as S from "./patterns.stories";
+
+<Meta title="Patterns/App shell" parameters={{ docs: { toc: { disable: false } } }} />
+
+# App shell
+
+<p className="dsdoc-lead">The frame of every screen: logo, the navigation for your role, the appearance switch and your profile. This is the app's real header (<code>src/components/app-shell.tsx</code>).</p>
+
+## Desktop
+
+<Canvas of={S.AppShellAnalyst} sourceState="none" />
+
+## Navigation by role
+
+<div className="dsdoc-html">
+  <table className="ds-table">
+    <thead><tr><th>Role</th><th>Lands on</th><th>Main screens</th></tr></thead>
+    <tbody>
+      <tr><td>Bid Analyst</td><td>Inbox</td><td>Inbox, Pipeline, Settings</td></tr>
+      <tr><td>BD Head</td><td>Approvals</td><td>Approvals, Pipeline</td></tr>
+      <tr><td>Head of Department</td><td>Approvals (questions for you)</td><td>Approvals</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Guidelines
+
+<PatternRules extraDo={["Keep one header for every role; only the links change.", "Sign-in happens with the Microsoft 365 account. The app has no sign-in screen.", "Hide the main links while a first-time user connects a mailbox."]} extraDont={["Don't add page-specific actions to the header. They go in the page toolbar.", "Don't shorten the product name below the logo on desktop."]} />
+
+## Accessibility
+
+<Checks items={["The header is a landmark (header) and the links a nav with the current page marked.", "The appearance switch is a radio group with a label.", "Everything works with the keyboard, in the order you see it.", "Checked in RTL: the logo and links mirror."]} />

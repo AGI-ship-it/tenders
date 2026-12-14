@@ -1,0 +1,30 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap">
+<!-- GENERATED: portal chrome. Grey app frame, content in a rounded card, sidebar toggle. -->
+<style>
+  .sidebar-item svg { color: #71717A !important; }
+  .sidebar-item[aria-selected="true"] svg { color: #FFFFFF !important; }
+  /* no settings menu: the sidebar toggle replaces it */
+  .sidebar-header button[aria-label="Settings"] { display: none !important; }
+  .sidebar-header { align-items: center; }
+  .ds-navtoggle, .ds-navshow { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0;
+    border: 0; border-radius: 8px; background: transparent; color: #52525B; cursor: pointer; transition: background .15s, color .15s; }
+  .ds-navtoggle:hover, .ds-navshow:hover { background: #E9E9EB; color: #18181B; }
+  .ds-navtoggle:focus-visible, .ds-navshow:focus-visible { outline: 2px solid #18181B; outline-offset: 1px; }
+  /* content area (toolbar + page) as a rounded card on the grey frame */
+  div:has(> .sb-bar + #storybook-preview-region) { margin: 10px 10px 10px 0; height: calc(100% - 20px); width: calc(100% - 10px);
+    border: 1px solid #ECECEC; border-radius: 16px; overflow: hidden; background: #FFFFFF; box-sizing: border-box; }
+  body.ds-nav-hidden div:has(> .sb-bar + #storybook-preview-region) { margin-left: 10px; width: calc(100% - 20px); }
+  div:has(> .sb-bar + #storybook-preview-region) > .sb-bar { box-shadow: none !important; border-bottom: 1px solid #F2F2F2; }
+  /* the built-in "Show sidebar" button uses the same panel icon */
+  button[aria-label="Show sidebar"] svg { display: none; }
+  button[aria-label="Show sidebar"]::before { content: ""; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: var(--ds-panel-icon) center / contain no-repeat; mask: var(--ds-panel-icon) center / contain no-repeat; }
+  :root { --ds-panel-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='3'/%3E%3Cpath d='M9 3v18'/%3E%3C/svg%3E"); }
+  @media (max-width: 599px) { div:has(> .sb-bar + #storybook-preview-region) { margin: 0; width: 100%; height: 100%; border: 0; border-radius: 0; } }
+</style>
+<style>
+  /* the Storybook UI uses the design-system body font */
+  body, #root, #root button, #root input { font-family: 'Geist', system-ui, sans-serif; }
+  #root code, #root pre { font-family: 'Geist Mono', ui-monospace, monospace; }
+</style>

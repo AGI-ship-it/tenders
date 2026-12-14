@@ -1,0 +1,4 @@
+/* Link */
+.ag-link,.ag-link:visited{color:var(--primary-700);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:500}
+.ag-link:hover{text-decoration-thickness:2px;color:var(--primary-800)}
+.ag-link:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:2px}

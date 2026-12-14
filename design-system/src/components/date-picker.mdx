@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./date-picker.stories";
+
+<Meta title="Components/Forms/Date picker" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Date picker"
+  group="Forms"
+  summary="A range calendar: one month, Monday first. Click a start day, then an end day. Used by the closing-date filter."
+  stories={S}
+  variants={[["No range yet", S.VEmpty], ["Closing date range", S.VRange]]}
+  guide="date-picker"
+  related={[["Inputs", "components-forms-inputs"], ["Search and filters", "patterns-search-and-filters"]]}
+  parts={["Month heading with previous / next", "Weekday row (Mo–Su)", "Day cells", "Range start and end", "Days in range (tinted)"]}
+  style={[["Day:selected", "background", "--primary", "#410266"], ["Day:in-range", "background", "--secondary"], ["Day:today", "ring", "--ring"], ["Day", "radius", "rounded-full"]]}
+  source="src/components/ui/calendar.tsx"
+  importCode={'import { RangeCalendar } from "@/components/ui/calendar";\n\n<RangeCalendar from={from} to={to} onChange={(f, t) => setRange(f, t)} />'}
+  tokens={["--primary", "--secondary", "--ring"]}
+/>

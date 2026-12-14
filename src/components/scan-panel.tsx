@@ -317,7 +317,7 @@ export function ScanPanel({
       <footer className="flex shrink-0 items-center justify-between gap-2 border-t bg-muted/30 px-6 py-3">
         {phase === "done" ? (
           <Button variant="secondary" size="lg" className="ml-auto" nativeButton={false} render={<Link href="/pipeline" />}>
-            Next: Review prospects <ArrowRight />
+            Next: Review leads <ArrowRight />
           </Button>
         ) : (
           <Button variant="outline" size="lg" className="ml-auto" onClick={cancel}>
@@ -372,7 +372,7 @@ function ScanResults({ scan }: { scan: LastScan }) {
 
       <section className="space-y-2">
         <h3 className="text-xs font-bold tracking-wide text-primary uppercase">
-          {newTenders.length ? "New leads in D365" : "Prospects found"}
+          {newTenders.length ? "New leads in D365" : "Leads found"}
         </h3>
         {list.length === 0 ? (
           <p className="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">

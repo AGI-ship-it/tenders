@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./empty-states.stories";
+
+<Meta title="Components/Feedback/Empty states" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Empty states"
+  group="Feedback"
+  summary="When a list has nothing to show: say what happened in plain words and offer one way back."
+  stories={S}
+  variants={[["No search results", S.VNoResults], ["Filters leave nothing", S.VNoFilter], ["All done", S.VAllDone]]}
+  guide="empty-states"
+  related={[["Tables and data grids", "components-data-display-tables-and-data-grids"], ["Search and filters", "patterns-search-and-filters"]]}
+  parts={["Illustration: faded cards with a status icon", "Title", "Hint", "Actions (only the ones that apply)"]}
+  style={[["Illustration", "fill", "--secondary"], ["Icon badge", "background", "--primary", "#410266"], ["Title", "font", "Geist 600, 14 px"], ["Hint", "color", "--muted-foreground"]]}
+  source="src/components/toolbar.tsx"
+  importCode={'import { EmptyState, EmptySearch } from "@/components/toolbar";\n\n<EmptySearch query={q} noun="leads" actions={[{ label: "Clear search", onClick: clear }]} />'}
+  tokens={["--secondary", "--primary", "--muted-foreground"]}
+/>

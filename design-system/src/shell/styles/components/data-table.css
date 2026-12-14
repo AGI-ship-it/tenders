@@ -1,0 +1,15 @@
+/* Data table */
+.ag-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ag-dt-dark{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--surface);color:var(--text)}
+.ag-dt-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--space-24) * 2.9),1fr));gap:var(--space-4);width:100%}
+.ag-dt-cells figure{margin:0;display:grid;gap:var(--space-2);align-content:start}
+.ag-dt-cells figcaption{display:grid;gap:2px;font-size:var(--text-xs);color:var(--text-muted)}
+.ag-dt-cells figcaption code{font:var(--weight-semibold) var(--text-sm) var(--font-mono);color:var(--text)}
+.ag-dt-cells .ag-dt__scroll{max-height:none}
+.ag-dt-host{display:block;width:100%;min-width:0}
+.ag-table-wrap{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:auto;background:var(--surface)}
+.ag-table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.ag-table th button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center}
+.ag-table th button:focus-visible{outline:3px solid var(--focus-ring)}
+.ag-table .num{text-align:end;font-variant-numeric:tabular-nums}
+.ag-table-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);font-size:var(--text-sm);color:var(--text-muted)}

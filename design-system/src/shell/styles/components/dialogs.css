@@ -1,0 +1,14 @@
+/* Dialogs: modal + drawer */
+.ag-modal{border:none;border-radius:var(--radius-lg);padding:0;width:min(520px,92vw);box-shadow:var(--shadow-lg);color:var(--text);background:var(--surface)}
+.ag-modal::backdrop{background:rgb(10 15 20/.55)}
+.ag-modal__head{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.ag-modal__head h2{margin:0;font-size:var(--text-xl)}
+.ag-modal__body{padding:1.5rem;color:var(--text-muted)}
+.ag-modal__foot{display:flex;gap:.75rem;justify-content:flex-end;padding:1rem 1.5rem;background:var(--surface-muted)}
+.ag-close{display:inline-grid;place-items:center;background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--text-muted);width:40px;height:40px;border-radius:var(--radius-md)}
+.ag-close:hover{background:var(--neutral-100)}
+.ag-drawer{margin:0;margin-inline-start:auto;height:100vh;max-height:100vh;width:min(400px,90vw);border-radius:0}
+.ag-drawer[open]{animation:ag-slide .25s ease}
+@keyframes ag-slide{from{transform:translateX(100%)}}
+[dir=rtl] .ag-drawer[open]{animation-name:ag-slide-rtl}
+@keyframes ag-slide-rtl{from{transform:translateX(-100%)}}

@@ -1,0 +1,28 @@
+/* Buttons */
+.ag-btn{box-sizing:border-box;--_bg:var(--color-primary);--_fg:var(--color-on-primary);--_bd:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:var(--btn-weight) var(--text-base)/1 var(--font-body);text-transform:var(--btn-case);letter-spacing:var(--btn-tracking);padding:var(--btn-py) var(--btn-px);min-height:var(--control-height);border-radius:var(--btn-radius);border:var(--border-width) solid var(--_bd);background:var(--_bg);color:var(--_fg);cursor:pointer;text-decoration:none;transition:background .15s,box-shadow .15s,transform .05s}
+.ag-btn:hover{--_bg:color-mix(in srgb,var(--color-primary) 82%,#000)}
+.ag-btn:active{transform:translateY(1px)}
+.ag-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ag-btn--secondary{--_bg:var(--color-secondary);--_fg:var(--color-on-secondary)}
+.ag-btn--secondary:hover{--_bg:color-mix(in srgb,var(--color-secondary) 85%,#000)}
+.ag-btn--outline{--_bg:transparent;--_fg:var(--primary-700);--_bd:var(--primary-600)}
+.ag-btn--outline:hover{--_bg:var(--primary-50)}
+.ag-btn--ghost{--_bg:transparent;--_fg:var(--primary-700)}
+.ag-btn--ghost:hover{--_bg:var(--primary-50)}
+.ag-btn--neutral{--_bg:var(--neutral-900);--_fg:var(--neutral-50)}
+.ag-btn--neutral:hover{--_bg:var(--neutral-700)}
+.ag-btn--danger{--_bg:var(--error-600);--_fg:#fff}
+.ag-btn--danger:hover{--_bg:var(--error-700)}
+.ag-btn--sm{padding:.5rem .875rem;min-height:36px;font-size:var(--text-sm)}
+.ag-btn--lg{padding:1rem 1.75rem;min-height:52px;font-size:var(--text-lg)}
+.ag-btn--icon{padding:0;width:44px}
+.ag-btn--block{width:100%}
+.ag-btn[disabled],.ag-btn[aria-disabled=true]{--_bg:var(--neutral-200);--_fg:var(--neutral-500);--_bd:transparent;cursor:not-allowed}
+.ag-btn.is-loading::before{content:"";width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ag-spin .7s linear infinite}
+@keyframes ag-spin{to{transform:rotate(360deg)}}
+.ag-btn-group{display:inline-flex}
+.ag-btn-group .ag-btn{border-radius:0}
+.ag-btn-group .ag-btn:first-child{border-start-start-radius:var(--btn-radius);border-end-start-radius:var(--btn-radius)}
+.ag-btn-group .ag-btn:last-child{border-start-end-radius:var(--btn-radius);border-end-end-radius:var(--btn-radius)}
+.ag-btn-group .ag-btn+.ag-btn{margin-inline-start:-1.5px}
+[dir=rtl] .ag-flip{transform:scaleX(-1)}

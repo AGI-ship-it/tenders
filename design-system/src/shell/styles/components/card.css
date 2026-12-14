@@ -1,0 +1,7 @@
+/* Card */
+.ag-card{display:flex;flex-direction:column;gap:.75rem;background:var(--surface);border:var(--card-border);border-radius:var(--card-radius);padding:var(--card-pad);box-shadow:var(--card-shadow);transition:box-shadow .2s,border-color .2s}
+.ag-card:hover{box-shadow:var(--card-shadow-hover)}
+.ag-card h3,.ag-card h4{margin:0;font-family:var(--font-heading)}
+.ag-card p{margin:0;color:var(--text-muted)}
+.ag-card--filled{background:var(--primary-50);border-color:var(--primary-100)}
+.ag-card--media{padding:0;overflow:hidden}.ag-card--media .ag-card__body{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}

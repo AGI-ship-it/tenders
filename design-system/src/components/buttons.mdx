@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ArrowRight, Check, Download, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./buttons.stories";
+
+<Meta title="Components/Actions/Buttons" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Buttons"
+  group="Actions"
+  summary="Buttons start an action: create a lead, approve, reject, export."
+  stories={S}
+  variants={[["Variants", S.VVariants], ["Sizes", S.VSizes], ["Icons", S.VIcons], ["Decision bar", S.VActionBar]]}
+  gallery={[
+    ["Variants", <div className="flex flex-wrap gap-3"><Button size="lg">Create lead</Button><Button size="lg" variant="success">Approve</Button><Button size="lg" variant="secondary">Filter</Button><Button size="lg" variant="outline">Cancel</Button><Button size="lg" variant="ghost">Back</Button><Button size="lg" variant="destructive">Reject</Button><Button size="lg" variant="link">Open in D365</Button></div>],
+    ["Sizes", <div className="flex flex-wrap items-center gap-3"><Button size="xs">xs</Button><Button size="sm">sm</Button><Button>default</Button><Button size="lg">lg</Button><Button size="xl">xl</Button></div>],
+    ["Icons after the label", <div className="flex flex-wrap gap-3"><Button size="lg">Continue <ArrowRight className="rtl:rotate-180" /></Button><Button size="lg" variant="outline">Export <Download /></Button><Button size="icon-lg" variant="ghost" aria-label="Add"><Plus /></Button></div>],
+    ["States", <div className="flex flex-wrap gap-3"><Button size="lg">Base</Button><Button size="lg" disabled>Disabled</Button></div>],
+    ["Decision bar", <div className="flex flex-wrap gap-2"><Button size="lg" variant="success">Approve <Check /></Button><Button size="lg" variant="outline">Ask the HoD</Button><Button size="lg" variant="destructive">Reject</Button></div>],
+  ]}
+  guide="buttons"
+  related={[["Inputs", "components-forms-inputs"], ["Dialogs and modals", "components-overlays-dialogs-and-modals"], ["Toast notifications", "components-feedback-toast-notifications"]]}
+  extraDo={["Use lg (40 px) for page and toolbar actions so buttons side by side line up.", "Put icons after the label."]}
+  extraDont={["Don't add one-off heights, radii or colours in className."]}
+  parts={["Container (fully rounded)", "Label", "Trailing icon (optional)", "Focus ring"]}
+  style={[
+    ["Container", "background", "--primary", "#410266"],
+    ["Container:hover", "background", "--primary / 85%"],
+    ["Container (success)", "background", "emerald-700"],
+    ["Container (destructive)", "background", "--destructive"],
+    ["Container:focus", "ring", "--ring / 50%"],
+    ["Label", "color", "--primary-foreground", "#ffffff"],
+    ["Label", "font", "Geist 500, 14 px"],
+    ["Container", "radius", "rounded-full"],
+    ["Container", "height", "h-7 · h-8 · h-9 · h-10 · h-12"],
+  ]}
+  source="src/components/ui/button.tsx"
+  importCode={'import { Button } from "@/components/ui/button";\n\n<Button size="lg">\n  Create lead in D365 <ArrowRight />\n</Button>'}
+  tokens={["--primary", "--primary-foreground", "--ring", "--destructive", "--radius"]}
+/>

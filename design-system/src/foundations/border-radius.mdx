@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { RadiusScale } from "../blocks/foundations";
+
+<Meta title="Foundations/Border radius" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Border radius
+
+<p className="dsdoc-lead">One base radius, <code>--radius: 0.625rem</code> (10 px). Every step is a multiple of it, so changing the base changes the whole app.</p>
+
+## Scale
+
+<RadiusScale />
+
+## Where each is used
+
+<div className="dsdoc-html">
+  <table className="ds-table">
+    <thead><tr><th>Element</th><th>Radius</th></tr></thead>
+    <tbody>
+      <tr><td>Buttons, badges, chips, avatars, page buttons</td><td><code>rounded-full</code></td></tr>
+      <tr><td>Inputs, select triggers, tabs track</td><td><code>rounded-lg</code></td></tr>
+      <tr><td>Status chips, menus</td><td><code>rounded-xl</code></td></tr>
+      <tr><td>Cards, dialogs, table cards</td><td><code>rounded-xl</code> – <code>rounded-2xl</code></td></tr>
+      <tr><td>Page hero panels</td><td><code>rounded-3xl</code></td></tr>
+    </tbody>
+  </table>
+</div>

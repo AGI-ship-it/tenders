@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./inputs.stories";
+
+<Meta title="Components/Forms/Inputs" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Inputs"
+  group="Forms"
+  summary="Text fields for the lead form, search and notes. Label on top, hint or error below."
+  stories={S}
+  variants={[["States", S.States], ["With icon", S.VIcon], ["Textarea", S.VTextarea]]}
+  guide="inputs"
+  related={[["Select and dropdown", "components-forms-select-and-dropdown"], ["Date picker", "components-forms-date-picker"], ["Buttons", "components-actions-buttons"]]}
+  extraDo={["Mark fields the AI filled with the AI star next to the label, so people know what to check."]}
+  parts={["Label (with AI star when AI filled)", "Field", "Leading icon (optional)", "Hint or error message"]}
+  style={[["Field", "border", "--input"], ["Field:focus", "border / ring", "--ring"], ["Field:invalid", "border", "--destructive"], ["Field", "radius", "rounded-lg"], ["Field", "height", "h-8"], ["Label", "font", "Geist 500, 14 px"], ["Hint", "color", "--muted-foreground"]]}
+  source="src/components/ui/input.tsx"
+  importCode={'import { Input } from "@/components/ui/input";\nimport { Label } from "@/components/ui/label";\n\n<Label htmlFor="no">Tender no.</Label>\n<Input id="no" placeholder="e.g. CTA-IFM-2026-04" />'}
+  tokens={["--input", "--ring", "--destructive", "--muted-foreground"]}
+/>

@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./status-chips.stories";
+
+<Meta title="Components/Navigation/Status chips" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Status chips"
+  group="Navigation"
+  summary="Dashed chips above a list, one per status with its count. The selected one turns solid white."
+  stories={S}
+  wide
+  variants={[["List filter", S.VList], ["Another status selected", S.VSecond]]}
+  guide="chips"
+  related={[["Tabs", "components-navigation-tabs"], ["Search and filters", "patterns-search-and-filters"], ["Pagination", "components-navigation-pagination"]]}
+  extraDo={["Show the count for every status, including zero.", "Keep the order of the flow: Inbox, Created in D365, Not a tender, Dismissed."]}
+  parts={["Bar", "Chip: icon, label, count", "Selected chip (solid, shadow)"]}
+  style={[["Chip", "border", "dashed black / 12%"], ["Chip:selected", "background", "--card"], ["Chip:selected icon", "color", "--primary", "#410266"], ["Count", "color", "--muted-foreground"], ["Chip", "radius", "rounded-xl"]]}
+  keys={[["Tab", "Moves to the chips"], ["Enter / Space", "Selects the chip"]]}
+  source="src/components/toolbar.tsx"
+  importCode={'import { StatusChips } from "@/components/toolbar";\n\n<StatusChips items={items} value={status} onChange={setStatus} label="Lead status" />'}
+  tokens={["--card", "--primary", "--muted-foreground"]}
+/>

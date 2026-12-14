@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./toast-notifications.stories";
+
+<Meta title="Components/Feedback/Toast notifications" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Toast notifications"
+  group="Feedback"
+  summary="A short message after an action: lead created, approved, HoD asked. It closes by itself."
+  stories={S}
+  variants={[["Kinds", S.VKinds]]}
+  guide="toast-notifications"
+  related={[["Progress indicators", "components-feedback-progress-indicators"], ["Dialogs and modals", "components-overlays-dialogs-and-modals"]]}
+  parts={["Container", "Icon (by kind)", "Message", "Description (optional)"]}
+  style={[["Container", "background", "--popover"], ["Container", "border", "--border"], ["Container", "radius", "--radius"], ["Description", "color", "--muted-foreground"]]}
+  source="src/components/ui/sonner.tsx"
+  importCode={'import { toast } from "sonner";\n\ntoast.success("Lead created in D365", { description: "LEAD-48211 · sent to the BD Head" });'}
+  tokens={["--popover", "--popover-foreground", "--border", "--radius"]}
+/>

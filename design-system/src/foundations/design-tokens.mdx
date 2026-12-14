@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { RawTokens, SemanticColours, TokenChain } from "../blocks/foundations";
+
+<Meta title="Foundations/Design tokens" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Design tokens
+
+<p className="dsdoc-lead">All tokens live in one file, <code>src/app/globals.css</code>. This page reads them from there.</p>
+
+## Architecture
+
+<div className="dsdoc-html">
+  <ol className="ds-list ds-anatomy">
+    <li><b>Raw</b>: the Al Ghurair palettes, <code>--ag-purple-800</code>, in <code>@theme</code>.</li>
+    <li><b>Semantic</b>: what a colour is for, <code>--primary</code>, in <code>:root</code> and <code>.dark</code>.</li>
+    <li><b>Tailwind</b>: <code>@theme inline</code> maps them to classes, <code>--color-primary</code> → <code>bg-primary</code>.</li>
+    <li><b>Components</b> use the classes only. No hex values.</li>
+  </ol>
+</div>
+
+## From token to class
+
+<TokenChain />
+
+## Semantic tokens
+
+<SemanticColours />
+
+## Raw tokens
+
+<RawTokens />
+
+## Themes
+
+<div className="dsdoc-html">
+  <ul className="ds-list">
+    <li>Light is the default. Dark is the <code>.dark</code> class on <code>html</code> (next-themes, storage key <code>agfs-theme</code>).</li>
+    <li>Use the Theme toolbar button to see every component in dark.</li>
+  </ul>
+</div>

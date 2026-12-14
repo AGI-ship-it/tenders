@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./cards.stories";
+
+<Meta title="Components/Data display/Cards" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Cards"
+  group="Data display"
+  summary="A white surface for one thing: a lead, a stat, a panel of details."
+  stories={S}
+  variants={[["Lead card", S.VLead], ["Stat card", S.VStat]]}
+  guide="cards"
+  related={[["Badges and tags", "components-data-display-badges-and-tags"], ["Tables and data grids", "components-data-display-tables-and-data-grids"]]}
+  extraDo={["Keep titles on one line and truncate with an ellipsis."]}
+  parts={["Container", "Header: title, description", "Action (top corner)", "Content", "Footer"]}
+  style={[["Container", "background", "--card"], ["Container", "border", "--border"], ["Container", "radius", "rounded-xl"], ["Title", "font", "Geist 600, 16 px"], ["Description", "color", "--muted-foreground"]]}
+  source="src/components/ui/card.tsx"
+  importCode={'import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";\n\n<Card>\n  <CardHeader><CardTitle>…</CardTitle></CardHeader>\n  <CardContent>…</CardContent>\n</Card>'}
+  tokens={["--card", "--card-foreground", "--border", "--muted-foreground"]}
+/>

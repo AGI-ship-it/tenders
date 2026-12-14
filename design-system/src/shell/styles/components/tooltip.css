@@ -1,0 +1,4 @@
+/* Tooltip */
+.ag-tooltip{position:relative;display:inline-flex}
+.ag-tooltip [role=tooltip]{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--neutral-900);color:#fff;font-size:var(--text-xs);padding:.4rem .6rem;border-radius:var(--radius-sm);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.ag-tooltip:hover [role=tooltip],.ag-tooltip:focus-within [role=tooltip]{opacity:1}

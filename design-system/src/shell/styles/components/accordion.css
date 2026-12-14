@@ -1,0 +1,9 @@
+/* Accordion */
+.ag-accordion{border-top:1px solid var(--border)}
+.ag-accordion details{border-bottom:1px solid var(--border)}
+.ag-accordion summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem .25rem;font:600 var(--text-lg) var(--font-heading);color:var(--text)}
+.ag-accordion summary::-webkit-details-marker{display:none}
+.ag-accordion summary::after{content:"+";font-size:1.5rem;color:var(--primary-600);transition:transform .2s}
+.ag-accordion details[open] summary::after{transform:rotate(45deg)}
+.ag-accordion summary:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ag-accordion .ag-accordion__body{padding:0 .25rem 1.25rem;color:var(--text-muted)}

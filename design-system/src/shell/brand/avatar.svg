@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Orbit avatar">
+  <rect width="96" height="96" fill="#DCE4F7"/>
+  <ellipse cx="48" cy="48" rx="40" ry="15" fill="none" stroke="#B4C2EA" stroke-width="2" transform="rotate(-24 48 48)"/>
+  <circle cx="48" cy="38" r="16" fill="#121A2E"/>
+  <path d="M16 96c2-20 15-32 32-32s30 12 32 32z" fill="#121A2E"/>
+  <circle cx="80" cy="30" r="4" fill="#4F6BED"/>
+</svg>

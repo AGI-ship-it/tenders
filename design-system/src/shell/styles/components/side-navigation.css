@@ -1,0 +1,9 @@
+/* Side navigation */
+.ag-sidenav{width:248px;padding:.75rem;background:var(--surface-muted);border-inline-end:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.ag-sidenav h6{margin:1rem .75rem .35rem;font:600 var(--text-xs) var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.ag-sidenav a{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:var(--radius-md);color:var(--text);text-decoration:none;font-weight:500}
+.ag-sidenav a:hover{background:var(--neutral-100)}
+.ag-sidenav a[aria-current]{background:var(--primary-100);color:var(--primary-800)}
+.ag-sidenav a:focus-visible{outline:3px solid var(--focus-ring)}
+.ag-sidenav .count{margin-inline-start:auto;font-size:var(--text-xs);background:var(--neutral-200);border-radius:var(--radius-full);padding:.1rem .5rem}
+.ag-sidenav--collapsed{width:64px}.ag-sidenav--collapsed span,.ag-sidenav--collapsed h6,.ag-sidenav--collapsed .count{display:none}

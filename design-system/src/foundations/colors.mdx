@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { BrandTiles, ContrastPairs, Palettes, SemanticColours } from "../blocks/foundations";
+
+<Meta title="Foundations/Colors" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Colors
+
+<p className="dsdoc-lead">The app's own colours, read from <code>src/app/globals.css</code>: the Al Ghurair palettes, the semantic tokens the components use, and their dark values. Click a swatch to copy its token.</p>
+
+## Brand
+
+<BrandTiles />
+
+## Palettes
+
+<Palettes />
+
+## Semantic colours (light and dark)
+
+<p className="ds-hint">Components only use these. Each points at a palette step, so dark mode follows by itself.</p>
+
+<SemanticColours />
+
+## Contrast
+
+<ContrastPairs />
+
+## Usage
+
+<div className="dsdoc-html">
+  <ul className="ds-list">
+    <li>Use <code>--primary</code> (purple 800) for the one main action on a screen, links and selected states.</li>
+    <li>Use <code>--magenta</code> only as an accent: the AI gradient, eyebrows, small highlights. Never for body text.</li>
+    <li>Text is warm ink (<code>--foreground</code>); secondary text is <code>--muted-foreground</code>. Don't use cool greys.</li>
+    <li>Status colours always come with words or an icon. Colour alone never carries meaning.</li>
+    <li>Never type a hex value in a component. Use the token or its Tailwind class (<code>bg-primary</code>, <code>text-muted-foreground</code>).</li>
+  </ul>
+</div>

@@ -1,0 +1,92 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Checks, PatternRules } from "../blocks/pattern";
+import { EMAILS } from "./emails";
+import * as S from "./email-templates.stories";
+
+<Meta title="Patterns/Email templates" parameters={{ docs: { toc: { disable: false } } }} />
+
+# Email templates
+
+<p className="dsdoc-lead">The nine emails the app sends, one for each step where someone has to act. Each asks one person for one thing, links straight to it, and says when it is needed.</p>
+
+## When each email is sent
+
+<div className="dsdoc-html">
+  <table className="ds-table">
+    <thead><tr><th>#</th><th>Email</th><th>To</th><th>Sent when</th><th>Main action</th></tr></thead>
+    <tbody>{EMAILS.map((e) => <tr key={e.n}><td>{e.n}</td><td><b>{e.name}</b></td><td>{e.to}</td><td>{e.when}</td><td>{e.action}</td></tr>)}</tbody>
+  </table>
+</div>
+
+## Anatomy
+
+<div className="dsdoc-html">
+  <ol className="ds-list ds-anatomy">
+    <li>Subject: the action and the date</li>
+    <li>Brand band: AGFS Tender Intelligence</li>
+    <li>Status line (reminders, replies, outcomes): icon and words</li>
+    <li>Greeting and one or two short sentences</li>
+    <li>The tender in brief: title, client, value, closing date, AI pre-qualification</li>
+    <li>The person's note or reason, quoted with their name</li>
+    <li>One main button (a second only for a two-way answer)</li>
+    <li>Deadline line, then the footer: why you get this email</li>
+  </ol>
+</div>
+
+## Guidelines
+
+<PatternRules extraDo={["Put the action and the date in the subject: “Approval for bidding needed · due 17 Dec 2026”.", "Link the button to the exact screen: the lead in Approvals, the opportunity in D365.", "Quote the person's own note or reason, so nobody has to open the app to know why."]} extraDont={["Don't send an email for things nobody has to act on; the lead history covers those.", "Don't send more than one reminder per step.", "Don't use the app's dark theme in email. Mail always renders light."]} />
+
+## Accessibility
+
+<Checks items={["Subjects start with the key words.", "Buttons are links with words that make sense alone (“Review & decide”).", "Text is at least 14 px with 4.5:1 contrast; buttons are 44 px high.", "Icons are decorative; the words say the same thing.", "Send a plain-text version with the same words and links."]} />
+
+## BD Head
+
+### 1 · Approval needed
+
+<Canvas of={S.ApprovalNeeded} sourceState="none" />
+
+### 2 · Decision reminder
+
+<Canvas of={S.DecisionReminder} sourceState="none" />
+
+### 2b · Decision overdue
+
+<Canvas of={S.DecisionOverdue} sourceState="none" />
+
+### 5 · HoD replied: interested
+
+<Canvas of={S.HodReplied} sourceState="none" />
+
+### 5b · HoD replied: not interested
+
+<Canvas of={S.HodRepliedNo} sourceState="none" />
+
+## Head of Department
+
+### 3 · Ask the HoD
+
+<Canvas of={S.AskHod} sourceState="none" />
+
+### 4 · HoD reminder
+
+<Canvas of={S.HodReminder} sourceState="none" />
+
+## Bid Analyst
+
+### 6 · Lead approved
+
+<Canvas of={S.LeadApproved} sourceState="none" />
+
+### 7 · Lead rejected
+
+<Canvas of={S.LeadRejected} sourceState="none" />
+
+### 8 · Daily scan
+
+<Canvas of={S.DailyScan} sourceState="none" />
+
+### 9 · Mailbox disconnected
+
+<Canvas of={S.MailboxDisconnected} sourceState="none" />

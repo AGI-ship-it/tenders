@@ -1,0 +1,31 @@
+{/* GENERATED from design-system.config.json. Run `npm run tokens` to update. */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Iconography" parameters={{ docs: { toc: {"disable": false} } }} />
+
+# Iconography
+
+<p className="dsdoc-lead">Lucide is the one icon set: 2,181 outline icons, 2 px stroke, 24 px grid. Search them all below. Open an icon for its page on lucide.dev, or copy its name.</p>
+
+## All icons
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<div data-lucide-gallery></div>" }} />
+
+## Sizes
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p><code>ag-icon--sm</code> 16 \u00b7 default 20 \u00b7 <code>ag-icon--lg</code> 24 \u00b7 <code>ag-icon--xl</code> 32. Token: <code>--icon-size</code>, <code>--icon-stroke</code>.</p>" }} />
+
+## Usage
+
+```html
+<i data-lucide="plus" class="ag-icon" aria-hidden="true"></i>
+```
+
+```jsx
+import { Plus } from 'lucide-react';
+<Plus className="ag-icon" aria-hidden />
+```
+
+## Rules
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<ul class=\"ds-list\"><li>Pair icons with text.</li><li>Icon-only buttons need aria-label.</li><li>Flip direction icons in RTL.</li><li>Don&#39;t mix icon sets.</li></ul>" }} />

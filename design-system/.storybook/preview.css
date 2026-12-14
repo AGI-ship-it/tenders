@@ -1,0 +1,16 @@
+/*
+ * Portal look from the design-system builder (frame, header band, tabs, playground, tables) in its own layer,
+ * between Tailwind's base and utilities: it beats the reset, and the app components' own classes still win.
+ * Then the app's theme, unchanged: Orbit / Al Ghurair tokens, Tailwind 4 and shadcn base styles.
+ */
+@layer theme, base, ds, components, utilities;
+@import "../src/shell/tokens/tokens.css" layer(ds);
+@import "../src/shell/styles/components/index.css" layer(ds);
+@import "./docs.css" layer(ds);
+@import "../../src/app/globals.css";
+@source "../../src";
+@source "../src";
+
+:root {
+  --font-geist: "Geist Variable";
+}

@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./checkbox-and-radio.stories";
+
+<Meta title="Components/Forms/Checkbox and radio" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Checkbox and radio"
+  group="Forms"
+  summary="Pick any number of options, such as the Outlook folders the AI reads."
+  stories={S}
+  variants={[["States", S.States], ["Folder list", S.VFolders]]}
+  guide="checkbox-and-radio"
+  related={[["Select and dropdown", "components-forms-select-and-dropdown"], ["Inputs", "components-forms-inputs"]]}
+  parts={["Box", "Check mark or dash", "Label (clickable)", "Group legend"]}
+  style={[["Box", "border", "--input"], ["Box:checked", "background", "--primary", "#410266"], ["Mark", "color", "--primary-foreground"], ["Box", "radius", "4px"], ["Box:focus", "ring", "--ring"]]}
+  source="src/components/ui/checkbox.tsx"
+  importCode={'import { Checkbox } from "@/components/ui/checkbox";\n\n<Label><Checkbox defaultChecked /> Inbox / Tenders</Label>'}
+  tokens={["--primary", "--input", "--ring"]}
+/>

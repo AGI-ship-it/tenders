@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./tooltips.stories";
+
+<Meta title="Components/Overlays/Tooltips" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Tooltips"
+  group="Overlays"
+  summary="A short hint on hover or focus, such as where the AI read a value."
+  stories={S}
+  variants={[["On hover", S.VHover]]}
+  guide="tooltips"
+  related={[["AI marks", "components-ai-ai-marks"], ["Buttons", "components-actions-buttons"]]}
+  parts={["Trigger", "Bubble", "Arrow"]}
+  style={[["Bubble", "background", "--foreground"], ["Text", "color", "--background"], ["Bubble", "radius", "rounded-md"], ["Text", "font", "Geist 500, 12 px"]]}
+  source="src/components/ui/tooltip.tsx"
+  importCode={'import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";'}
+  tokens={["--foreground", "--background"]}
+/>

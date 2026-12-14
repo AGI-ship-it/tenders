@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./badges-and-tags.stories";
+
+<Meta title="Components/Data display/Badges and tags" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Badges and tags"
+  group="Data display"
+  summary="Short labels: the lead's status in the flow, the AI pre-qualification, the service line, and the Simulated tag."
+  stories={S}
+  variants={[["Lead status", S.VStatus], ["AI pre-qualification", S.VPrequal], ["Variants", S.VVariants], ["Simulated tag", S.VSimulated]]}
+  guide="badges-and-tags"
+  related={[["AI marks", "components-ai-ai-marks"], ["Tables and data grids", "components-data-display-tables-and-data-grids"]]}
+  extraDo={["Use StatusBadge for the flow status; its colours are fixed per status.", "Show the pre-qualification as Yes / No with a dot, never colour alone."]}
+  parts={["Container (pill)", "Dot or icon (optional)", "Label"]}
+  style={[["Container", "radius", "rounded-4xl"], ["Container", "height", "h-5"], ["Label", "font", "Geist 500, 12 px"], ["Default", "background", "--primary", "#410266"], ["Secondary", "background", "--secondary"]]}
+  source="src/components/shared.tsx"
+  importCode={'import { StatusBadge, PrequalBadge } from "@/components/shared";\nimport { Badge } from "@/components/ui/badge";\n\n<StatusBadge status="BD Head review" />\n<PrequalBadge yes />'}
+  tokens={["--primary", "--secondary", "--secondary-foreground", "--destructive"]}
+/>

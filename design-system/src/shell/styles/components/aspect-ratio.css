@@ -1,0 +1,4 @@
+/* Aspect ratio */
+.ag-ratio{position:relative;width:100%;overflow:hidden;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--primary-200),var(--secondary-200))}
+.ag-ratio>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ag-ratio--16x9{aspect-ratio:16/9}.ag-ratio--4x3{aspect-ratio:4/3}.ag-ratio--1x1{aspect-ratio:1}

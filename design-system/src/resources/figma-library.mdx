@@ -1,0 +1,20 @@
+{/* GENERATED from design-system.config.json. Run `npm run tokens` to update. */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Resources/Figma library" parameters={{ docs: { toc: {"disable": false} } }} />
+
+# Figma library
+
+<p className="dsdoc-lead">The same tokens and components, as a Figma library.</p>
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<p class=\"ds-hint\">Add the library link to <code>links.figma</code> in the config.</p>" }} />
+
+## What is in the library
+
+<div className="dsdoc-html" dangerouslySetInnerHTML={{ __html: "<table class=\"ds-table\"><thead><tr><th>Code</th><th>Figma</th></tr></thead><tbody><tr><td><code>--primary-500</code></td><td>Variable Primitives/primary/500</td></tr><tr><td><code>--text</code>, <code>--surface</code></td><td>Semantic/color/* (Light and Dark modes)</td></tr><tr><td><code>--btn-radius</code></td><td>Components/button/radius</td></tr><tr><td>Text styles</td><td>Display, Heading/H1\u2013H4, Body, Label, Caption, Code</td></tr><tr><td>Lucide icons</td><td>Icon/&lt;name&gt; components</td></tr></tbody></table>" }} />
+
+## How to update
+
+1. Change the config, then run `npm run tokens`.
+2. Ask Claude to update the Figma library from `src/tokens/figma-variables.json`.
+3. Without the Figma connector: import `src/tokens/tokens.json` with the Tokens Studio plugin.
