@@ -1,8 +1,9 @@
 "use client";
 
+import { AiStar } from "@/components/fit-pill";
 import { useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, FileText, Forward, Grip, Inbox, Reply, ReplyAll, Search, Send, Sparkles, SquarePen, Trash2, X } from "lucide-react";
+import { Archive, FileText, Forward, Grip, Inbox, Reply, ReplyAll, Search, Send, SquarePen, Trash2, X } from "lucide-react";
 import { useDemo } from "@/lib/store";
 import { aiPrequalified } from "@/lib/scoring";
 import { formatDate, formatDateTime, formatTime, isToday } from "@/lib/format";
@@ -208,7 +209,7 @@ export function HodEmailHost() {
                 <h2 className="text-xl font-semibold text-zinc-900">Approval for bidding needed · due {formatDate(dueBy)}</h2>
                 <div className="mt-4 flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-                    <Sparkles aria-hidden className="size-4" />
+                    <AiStar className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1 self-center text-[13px] leading-snug text-[#605e5c]">To: {vp.name}</div>
                   <div className="flex shrink-0 items-center gap-1 text-zinc-500">
@@ -226,7 +227,7 @@ export function HodEmailHost() {
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#f5f5f5] px-4 py-6 sm:px-8">
                 <div className="mx-auto max-w-xl overflow-hidden rounded-md bg-white text-zinc-800 shadow-sm ring-1 ring-black/5 [font-family:var(--font-sans)]">
                   <div className="flex items-center gap-2.5 bg-[#410266] px-6 py-4 text-white">
-                    <Sparkles aria-hidden className="size-5 shrink-0" />
+                    <AiStar className="size-5 shrink-0" />
                     <h3 className="text-lg font-bold leading-snug tracking-tight">Approval for bidding needed · due {formatDate(dueBy)}</h3>
                   </div>
                   <div className="space-y-5 p-6">
