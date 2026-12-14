@@ -18,7 +18,7 @@ export default function DesignSystemPage() {
           <ExternalLink aria-hidden className="size-3.5" />
         </a>
       </div>
-      <iframe src={DESIGN_SYSTEM_URL} title="Prospect to Lead design system" className="w-full flex-1 border-0 bg-white" />
+      <iframe src={DESIGN_SYSTEM_URL} title="Prospects to Lead design system" className="w-full flex-1 border-0 bg-white" />
     </div>
   );
 }

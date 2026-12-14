@@ -5,7 +5,7 @@ import { PrequalBadge } from "@/components/shared";
 import { cn } from "@/lib/utils";
 
 /*
- * The emails AGFS Tender Intelligence sends, one per step of the flow:
+ * The emails Prospects to Lead sends, one per step of the flow:
  *   Bid Analyst creates the lead → BD Head is asked to decide (and reminded) → BD Head may ask the HoD (and the HoD is
  *   reminded) → the HoD's reply goes back to the BD Head → the decision goes back to the Bid Analyst.
  * Plus two for the Bid Analyst's mailbox: the daily scan summary and a disconnected mailbox.
@@ -95,7 +95,7 @@ export function EmailShell({
           )}
           <div className="space-y-5 p-6 text-sm">{children}</div>
           <div className="bg-[#faf9f8] px-6 py-3 text-[11px] text-zinc-500">
-            Sent by AGFS Tender Intelligence. {why}
+            Sent by Prospects to Lead. {why}
           </div>
         </div>
       </div>
@@ -324,7 +324,7 @@ export function LeadApprovedEmail() {
         {PEOPLE.bd.name} approved lead {SAMPLE.leadId}. We created opportunity {SAMPLE.oppId} in D365, so the bid can start.
       </Muted>
       <TenderCard withPrequal={false} extra={<p className="mt-3 text-xs text-zinc-500">Lead {SAMPLE.leadId} → Opportunity {SAMPLE.oppId}</p>} />
-      <Actions main="Open opportunity in D365" second="View in Tender Intelligence" />
+      <Actions main="Open opportunity in D365" second="View in Prospects to Lead" />
       <Deadline>
         The tender closes on <span className="font-semibold text-zinc-800">{SAMPLE.deadline}</span>.
       </Deadline>

@@ -30,7 +30,6 @@ const ANALYST_ONLY = ["/sources", "/onboarding", "/pipeline", "/portals", "/inbo
 
 const HOD_NAV = [
   { href: "/approvals", label: "Approvals", match: ["/approvals", "/opportunity"] },
-  { href: "/design", label: "Design system", match: ["/design"] },
 ];
 
 // Portal scanning (Scan Portal, Portal Registry) is out of scope for phase one; those screens stay in the code but
@@ -39,7 +38,6 @@ const NAV = [
   { href: "/inbox", label: "Inbox", match: ["/inbox", "/lead"] },
   { href: "/pipeline", label: "Lead Pipeline", match: ["/pipeline", "/opportunity"] },
   { href: "/approvals", label: "Approvals", match: ["/approvals"] },
-  { href: "/design", label: "Design system", match: ["/design"] },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -57,7 +55,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   // The welcome screen is full-screen, without app chrome. First-time setup uses the normal layout.
   if (pathname === "/") {
-    return <div className="min-h-screen">{demo ? children : null}</div>;
+    return (
+      <div className="min-h-screen">
+        {demo ? children : null}
+        <HodEmailHost />
+      </div>
+    );
   }
 
   // Scan Portal and the prospect page fit the window; long sections scroll inside their own cards.
@@ -73,10 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="grid size-9 place-items-center rounded-[10px] bg-primary text-primary-foreground">
               <AiStar className="size-4" />
             </div>
-            <div className="leading-tight">
-              <div className="text-sm font-bold tracking-tight">AGFS Tender</div>
-              <div className="text-sm font-medium tracking-tight text-muted-foreground">Intelligence</div>
-            </div>
+            <div className="text-sm font-bold leading-tight tracking-tight">Prospects to Lead</div>
           </Link>
           <nav data-main-nav className="ml-6 hidden items-center gap-1 md:flex">
             {nav.map((n) => {

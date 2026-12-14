@@ -12,7 +12,7 @@ addons.setConfig({
   sidebar: { showRoots: true, collapsedRoots: [] },
   theme: create({
     base: 'light',
-    brandTitle: "<span style=\"display:inline-flex;align-items:center;gap:12px;padding:6px 2px\"><img src=\"./brand/logo.svg\" alt=\"\" style=\"height:32px;width:auto;max-width:120px;border-radius:8px\">" + "Prospect to Lead" + ' <small style="opacity:.6;font-weight:500">v' + VERSION + '</small></span>',
+    brandTitle: "<span style=\"display:inline-flex;align-items:center;gap:12px;padding:6px 2px\"><img src=\"./brand/logo.svg\" alt=\"\" style=\"height:32px;width:auto;max-width:120px;border-radius:8px\">" + "Prospects to Lead" + ' <small style="opacity:.6;font-weight:500">v' + VERSION + '</small></span>',
     brandUrl: LINKS.docs || './',
 
     colorPrimary: "#410266",

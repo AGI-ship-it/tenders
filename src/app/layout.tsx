@@ -13,7 +13,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "AGFS Tender Intelligence (Demo)",
+  title: "Prospects to Lead (Demo)",
   description:
     "Clickable prototype: tender alerts and portal scans become D365 leads, AI prequalifies, VP Commercial approves for bidding. All data simulated.",
 };

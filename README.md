@@ -1,4 +1,4 @@
-# AGFS Tender Intelligence
+# Prospects to Lead
 
 A clickable prototype of the to-be **lead-to-opportunity** process in four screens: tenders arrive in the shared sales mailbox, the AI spots them, pulls out the details and prepares a **lead draft** for every tender; the Bid Analyst checks each draft and **pushes it to Dynamics 365** (manual push), AI prequalifies the lead, and VP Commercial approves it, which creates the D365 opportunity and hands it to the bidding agent.
 

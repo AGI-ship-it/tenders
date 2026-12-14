@@ -8,6 +8,7 @@ import { ensureReturningMailboxes, requestScan, resetDemo, setRole, useDemo } fr
 import { PEOPLE, SERVICE_LINES } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { openAskHodEmail } from "@/components/hod-email";
 
 /**
  * One sign-in per persona. The Bid Analyst lands on the inbox; the BD Head (VP Commercial) on the leads to decide; an
@@ -47,6 +48,9 @@ export function WelcomeView() {
   const [hodLine, setHodLine] = useState(busiest.id);
   const hod = SERVICE_LINES.find((l) => l.id === hodLine) ?? busiest;
 
+  // The newest request waiting for the chosen HoD: the email they answer from.
+  const hodRequest = demo.tenders.find((t) => t.status === "Awaiting HoD" && t.opsInput?.person === hod.opsHead);
+
   function signInHod() {
     setRole("ops", hod.id);
     router.push("/approvals");
@@ -74,7 +78,7 @@ export function WelcomeView() {
         transition={{ duration: 0.4 }}
         className="flex w-full flex-col items-center text-center"
       >
-        <h1 className="sr-only">AGFS Tender Intelligence: choose your role</h1>
+        <h1 className="sr-only">Prospects to Lead: choose your role</h1>
 
         <div className="grid w-full max-w-4xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
           <LoginCard
@@ -112,7 +116,7 @@ export function WelcomeView() {
             icon={<Users className="size-5" />}
             tone="bg-amber-100 text-amber-800"
             title="Head of Department"
-            description={`When ${vp.name.split(" ")[0]} asks, say whether your service line is interested in bidding.`}
+            description={`When ${vp.name.split(" ")[0]} asks, reply from the email: interested or not. One click, no sign-in.`}
             footer={
               <div className="flex flex-wrap gap-1.5">
                 {SERVICE_LINES.map((l) => {
@@ -145,7 +149,22 @@ export function WelcomeView() {
                 })}
               </div>
             }
-            onSignIn={signInHod}
+            actions={
+              <div className="mt-4 grid min-w-0 gap-2">
+                <Button
+                  size="xl"
+                  onClick={() => hodRequest && openAskHodEmail(hodRequest.id)}
+                  disabled={!hodRequest}
+                  className="w-full"
+                  title={hodRequest ? `The email ${hod.opsHead} receives` : `No question for ${hod.opsHead.split(" ")[0]} yet`}
+                >
+                  <Mail /> {hodRequest ? `Open ${hod.opsHead.split(" ")[0]}'s email` : "No question yet"}
+                </Button>
+                <Button size="lg" variant="outline" onClick={signInHod} className="w-full">
+                  Or see requests in the app <ArrowRight />
+                </Button>
+              </div>
+            }
           />
         </div>
       </motion.div>
@@ -219,7 +238,7 @@ function EmailSignIn({
           <Radar className="size-6" />
         </div>
         <h1 className="mt-6 text-2xl font-bold tracking-tight text-primary">Sign in to review</h1>
-        <p className="mt-2 text-sm text-muted-foreground">AGFS Tender Intelligence</p>
+        <p className="mt-2 text-sm text-muted-foreground">Prospects to Lead</p>
 
         {prospectTitle && (
           <div className="mt-6 flex w-full items-start gap-3 rounded-xl bg-secondary px-4 py-3 text-left text-sm text-secondary-foreground">

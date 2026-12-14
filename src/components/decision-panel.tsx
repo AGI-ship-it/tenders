@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { D365, boldD365 } from "@/components/shared";
-import { openHodEmail } from "@/components/hod-email";
+import { openAskHodEmail, openHodEmail } from "@/components/hod-email";
 
 /**
  * The "what happens next" panel for a lead, adapted to role and status, in three parts: the action for whoever has the
@@ -246,6 +246,14 @@ function HodWait({ tender, ops, canDecide, showEmail }: { tender: Tender; ops: O
       </p>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-orange-100">
         <div className="h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg bg-muted/40 p-3">
+        <p className="min-w-48 flex-1 text-xs text-pretty text-muted-foreground">
+          {ops.person.split(" ")[0]} answers from the email with one click. No sign-in needed.
+        </p>
+        <Button variant="outline" size="sm" title={`The email ${ops.person} receives`} onClick={() => openAskHodEmail(tender.id)}>
+          Open {ops.person.split(" ")[0]}&apos;s email <Mail />
+        </Button>
       </div>
       {canDecide ? (
         <details className="group mt-4 text-sm">
