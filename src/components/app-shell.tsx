@@ -28,7 +28,10 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 /** Screens only the Bid Analyst uses; VP Commercial signed in is sent to Approvals instead. */
 const ANALYST_ONLY = ["/sources", "/onboarding", "/pipeline", "/portals", "/inbox", "/lead", "/settings"];
 
-const HOD_NAV = [{ href: "/approvals", label: "Approvals", match: ["/approvals", "/opportunity"] }];
+const HOD_NAV = [
+  { href: "/approvals", label: "Approvals", match: ["/approvals", "/opportunity"] },
+  { href: "/design", label: "Design system", match: ["/design"] },
+];
 
 // Portal scanning (Scan Portal, Portal Registry) is out of scope for phase one; those screens stay in the code but
 // are not linked.
@@ -36,6 +39,7 @@ const NAV = [
   { href: "/inbox", label: "Inbox", match: ["/inbox", "/lead"] },
   { href: "/pipeline", label: "Lead Pipeline", match: ["/pipeline", "/opportunity"] },
   { href: "/approvals", label: "Approvals", match: ["/approvals"] },
+  { href: "/design", label: "Design system", match: ["/design"] },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -57,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   // Scan Portal and the prospect page fit the window; long sections scroll inside their own cards.
-  const fill = ["/sources", "/opportunity", "/pipeline", "/approvals", "/inbox", "/lead"].includes(pathname);
+  const fill = ["/sources", "/opportunity", "/pipeline", "/approvals", "/inbox", "/lead", "/design"].includes(pathname);
 
   return (
     // On large screens the work screens fit the window and scroll inside; on smaller screens the page scrolls normally.
