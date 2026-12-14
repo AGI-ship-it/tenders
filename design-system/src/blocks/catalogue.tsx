@@ -65,7 +65,6 @@ export function Catalogue() {
                   <div className="ds-cat-meta">
                     <div className="ds-cat-row">
                       <a className="ds-cat-link" href={`./?path=/docs/components-${slug(group)}-${slug(name)}--docs`} target="_top">{name}</a>
-                      <span className="ds-status ds-status--stable">Stable</span>
                     </div>
                     <p>{summary}</p>
                   </div>
