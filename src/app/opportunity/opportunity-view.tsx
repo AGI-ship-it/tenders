@@ -107,8 +107,8 @@ export function TenderDetail() {
         </div>
       </div>
 
-      {/* Key facts, as listed on the portal */}
-      <dl className="grid shrink-0 grid-cols-2 gap-px border-y bg-border md:grid-cols-4">
+      {/* Key facts, as listed on the portal. From lg the last column is the rail's width (less the 1px gap), so its divider lines up with the rail's border below. */}
+      <dl className="grid shrink-0 grid-cols-2 gap-px border-y bg-border md:grid-cols-4 lg:grid-cols-[1fr_1fr_1fr_319px] xl:grid-cols-[1fr_1fr_1fr_339px]">
         <Fact label="Tender ID" value={<span className="tabular-nums">{tender.sourceRef}</span>} sub={`AGFS ref ${tender.id}`} />
         <Fact label="Bidding opens" value={formatDate(tender.publishedAt)} sub={source?.name} />
         <Fact
