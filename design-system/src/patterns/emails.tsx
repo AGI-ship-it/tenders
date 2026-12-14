@@ -76,12 +76,9 @@ export function EmailShell({
       <MessageHeader subject={subject} to={to.name} time={time} />
       <div className="bg-[#f5f5f5] px-4 py-6 sm:px-8">
         <div className="mx-auto max-w-xl overflow-hidden rounded-md bg-white text-zinc-800 shadow-sm ring-1 ring-black/5">
-          <div className="bg-[#410266] px-6 py-4 text-white">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-white/75">
-              <Sparkles aria-hidden className="size-3.5" />
-              AGFS Tender Intelligence
-            </div>
-            <h1 className="mt-1 text-lg font-bold leading-snug tracking-tight">{subject}</h1>
+          <div className="flex items-center gap-2.5 bg-[#410266] px-6 py-4 text-white">
+            <Sparkles aria-hidden className="size-5 shrink-0" />
+            <h1 className="text-lg font-bold leading-snug tracking-tight">{subject}</h1>
           </div>
           {icon && (
             <div
