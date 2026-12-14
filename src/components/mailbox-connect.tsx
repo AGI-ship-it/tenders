@@ -119,7 +119,7 @@ export function MailboxConnect({
       {step === "start" && (
         <div className="flex flex-col items-center text-center">
           <MailTile kind="Shared" />
-          <h2 className="mt-5 text-xl font-bold tracking-tight text-primary">Connect the sales email</h2>
+          <h2 className="mt-5 text-xl font-bold tracking-tight text-primary">Connect email</h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
             Connect the Outlook (Microsoft 365) address tenders arrive in. The AI reads it and prepares a lead draft for
             each tender.
