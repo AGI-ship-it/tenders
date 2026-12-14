@@ -20,7 +20,7 @@
 .ds-cat-card:hover { border-color: color-mix(in oklab, var(--primary) 55%, transparent); }
 
 /* Section headings in docs pages: room above, so they never sit on the content before them. */
-.sbdocs.sbdocs-content > h2 { margin-top: 3rem; }
+.sbdocs.sbdocs-content > h2 { margin-top: 3rem; border-bottom: 0; padding-bottom: 0; }
 .sbdocs.sbdocs-content > h3 { margin-top: 2rem; }
 
 /* Design principles: the live orbit. Sizes follow the card width (container units). */
