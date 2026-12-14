@@ -1,4 +1,4 @@
-import { AiStar } from "@/components/fit-pill";
+import { AgiMark } from "@/components/agi-mark";
 import type { ReactNode } from "react";
 import { AlarmClock, CircleCheck, CircleX, Inbox, MailWarning, MessageCircleQuestion, ThumbsDown, ThumbsUp } from "lucide-react";
 import { PrequalBadge } from "@/components/shared";
@@ -41,8 +41,8 @@ function MessageHeader({ subject, to, time }: { subject: string; to: string; tim
     <div className="border-b border-[#e1dfdd] bg-white px-6 pt-5 pb-4">
       <h3 className="text-lg font-semibold text-zinc-900">{subject}</h3>
       <div className="mt-3 flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#410266] text-white">
-          <AiStar className="size-4" />
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f3ecf8] ring-1 ring-[#e6d9f0]">
+          <AgiMark tone="dark" className="size-5" />
         </span>
         <div className="min-w-0 flex-1 self-center text-[13px] leading-snug text-[#605e5c]">To: {to}</div>
         <span className="shrink-0 self-center text-xs text-zinc-500">{time}</span>
@@ -77,7 +77,7 @@ export function EmailShell({
       <div className="bg-[#f5f5f5] px-4 py-6 sm:px-8">
         <div className="mx-auto max-w-xl overflow-hidden rounded-md bg-white text-zinc-800 shadow-sm ring-1 ring-black/5">
           <div className="flex items-center gap-2.5 bg-[#410266] px-6 py-4 text-white">
-            <AiStar className="size-5 shrink-0" />
+            <AgiMark className="size-6 shrink-0" />
             <h1 className="text-lg font-bold leading-snug tracking-tight">{subject}</h1>
           </div>
           {icon && (
