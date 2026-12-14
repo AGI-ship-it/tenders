@@ -8,7 +8,7 @@ import { ensureReturningMailboxes, requestScan, resetDemo, setRole, useDemo } fr
 import { PEOPLE, SERVICE_LINES } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { openAskHodEmail } from "@/components/hod-email";
+import { openAskHodEmail, openHodEmail } from "@/components/hod-email";
 
 /**
  * One sign-in per persona. The Bid Analyst lands on the inbox; the BD Head (VP Commercial) on the leads to decide; an
@@ -36,6 +36,9 @@ export function WelcomeView() {
     requestScan("discover");
     router.push("/inbox");
   }
+
+  // The newest lead waiting for the BD Head's decision: the email they start from.
+  const vpRequest = demo.tenders.find((t) => t.status === "BD Head review");
 
   function signInVp() {
     setRole("vp");
@@ -86,7 +89,7 @@ export function WelcomeView() {
             tone="bg-purple-100 text-purple-900"
             title="Bid Analyst"
             description="Review the lead drafts the AI prepared from the mailboxes and create each lead in D365."
-            footer={<p className="text-xs text-muted-foreground">Signs in as {analyst.name}</p>}
+            footer={<PersonChip name={analyst.name} role="Bid Analyst" />}
             actions={
               <div className="mt-4 grid min-w-0 gap-2">
                 <Button size="xl" onClick={() => signInAnalyst(false)} className="w-full">
@@ -109,8 +112,23 @@ export function WelcomeView() {
             tone="bg-pink-100 text-pink-800"
             title="BD Head"
             description="Approve or reject each lead. Approving creates the D365 opportunity. Ask the service line's HoD first if needed."
-            footer={<p className="text-xs text-muted-foreground">Signs in as {vp.name} · VP Commercial</p>}
-            onSignIn={signInVp}
+            footer={<PersonChip name={vp.name} role="BD Head · VP Commercial" />}
+            actions={
+              <div className="mt-4 grid min-w-0 gap-2">
+                <Button
+                  size="xl"
+                  onClick={() => vpRequest && openHodEmail(vpRequest.id)}
+                  disabled={!vpRequest}
+                  className="w-full"
+                  title={vpRequest ? `The email ${vp.name} receives` : `No lead waiting for ${vp.name.split(" ")[0]}`}
+                >
+                  <Mail /> {vpRequest ? `Open ${vp.name.split(" ")[0]}'s email` : "No lead waiting"}
+                </Button>
+                <Button size="lg" variant="outline" onClick={signInVp} className="w-full">
+                  Or sign in to the app <ArrowRight />
+                </Button>
+              </div>
+            }
           />
           <LoginCard
             icon={<Users className="size-5" />}
@@ -172,6 +190,20 @@ export function WelcomeView() {
   );
 }
 
+/** The persona a card signs in as, in the same chip style as the HoD picker. */
+function PersonChip({ name, role }: { name: string; role: string }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      <span
+        title={`${name} · ${role}`}
+        className="flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground ring-1 ring-primary"
+      >
+        {name.split(" ")[0]}
+      </span>
+    </div>
+  );
+}
+
 function LoginCard({
   icon,
   tone,
@@ -198,11 +230,14 @@ function LoginCard({
       </div>
       <p className="mt-3 text-sm text-muted-foreground">{description}</p>
       <div className="mt-4">{footer}</div>
-      {actions ?? (
-        <Button size="xl" onClick={onSignIn} className="mt-4 w-full">
-          Sign in <ArrowRight />
-        </Button>
-      )}
+      {/* Pinned to the bottom, so the buttons line up across the cards. */}
+      <div className="mt-auto">
+        {actions ?? (
+          <Button size="xl" onClick={onSignIn} className="mt-4 w-full">
+            Sign in <ArrowRight />
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

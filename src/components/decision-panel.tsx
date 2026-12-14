@@ -256,12 +256,10 @@ function HodWait({ tender, ops, canDecide, showEmail }: { tender: Tender; ops: O
         </Button>
       </div>
       {canDecide ? (
-        <details className="group mt-4 text-sm">
-          <summary className="cursor-pointer font-medium text-muted-foreground hover:text-foreground">
-            Decide now without waiting for {ops.person.split(" ")[0]}
-          </summary>
+        <div className="mt-4 text-sm">
+          <p className="mb-2 font-medium text-muted-foreground">Decide now without waiting for {ops.person.split(" ")[0]}</p>
           <YourDecision tender={tender} canAsk={false} embedded />
-        </details>
+        </div>
       ) : (
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <p className="min-w-56 flex-1 text-xs text-pretty text-muted-foreground">
