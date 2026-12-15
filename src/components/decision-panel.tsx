@@ -172,14 +172,14 @@ function YourDecision({ tender, canAsk, embedded }: { tender: Tender; canAsk: bo
           <Button size="lg" onClick={approve}>
             Approve <CheckCircle2 />
           </Button>
-          <Button variant="outline" size="lg" onClick={() => setMode("reject")}>
-            Reject <XCircle />
-          </Button>
           {canAsk && (
-            <Button variant="ghost" size="lg" className="bg-muted hover:bg-muted/70" onClick={() => setMode("ask")}>
+            <Button variant="secondary" size="lg" onClick={() => setMode("ask")}>
               Ask {line.opsHead} first <MessageCircleQuestion />
             </Button>
           )}
+          <Button variant="destructive" size="lg" onClick={() => setMode("reject")}>
+            Reject <XCircle />
+          </Button>
         </div>
       )}
 

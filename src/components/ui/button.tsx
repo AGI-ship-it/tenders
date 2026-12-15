@@ -9,10 +9,10 @@ import { cn } from "cn"
  * Variants (emphasis, high to low):
  *   default      Primary action on a surface. One per area (Export, Prequalify, Open on portal).
  *   success      Positive decision that completes a workflow step (VP Commercial approves for bidding).
- *   secondary    White with a purple border and purple label: supporting actions such as Filter.
+ *   secondary    White with a light purple border and purple label: supporting actions such as Filter.
  *   outline      Neutral bordered: Cancel, Sources.
  *   ghost        No chrome: icon buttons, Back, low-priority actions.
- *   destructive  Soft red: reject or remove.
+ *   destructive  Light red with a red border: reject or remove.
  *   link         Inline text action.
  *
  * Sizes (one scale, fully rounded): xs 28 · sm 32 · default 36 · lg 40 · xl 48 px tall;
@@ -29,13 +29,13 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground shadow-sm shadow-primary/15 hover:bg-primary/85",
         success: "bg-emerald-700 text-white shadow-sm hover:bg-emerald-700/90",
         secondary:
-          "border-primary/40 bg-card text-primary hover:border-primary/60 hover:bg-secondary aria-expanded:border-primary/60 aria-expanded:bg-secondary",
+          "border-primary/25 bg-card text-primary hover:border-primary/45 hover:bg-secondary aria-expanded:border-primary/45 aria-expanded:bg-secondary",
         outline:
           "border-input bg-card text-foreground hover:bg-muted aria-expanded:bg-muted dark:bg-input/20 dark:hover:bg-input/40",
         ghost:
           "text-foreground/80 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+          "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "h-auto px-0 text-primary underline-offset-4 hover:underline",
       },
       size: {
