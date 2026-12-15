@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, ClipboardList, Clock, Download, Hourglass, Inbox, Mail, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList, Clock, Download, Hourglass, Inbox } from "lucide-react";
 import { currentUser, useDemo } from "@/lib/store";
 import { APPROVAL_STATUSES, IN_APPROVAL, aiPrequalified, aiPriority, prospectStatus } from "@/lib/scoring";
 import { downloadCsv } from "@/lib/csv";
@@ -89,9 +89,7 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
   const routed = demo.tenders.filter((t) => t.approval && (!asHod || t.opsInput?.person === vp.name));
   const myStatuses: Tender["status"][] = asHod ? ["Awaiting HoD"] : ["BD Head review"];
   const mine = routed;
-  const myAwaiting = mine.filter((t) => myStatuses.includes(t.status)).length;
   const selected = demo.tenders.find((t) => t.id === selectedId);
-  const focused = demo.tenders.find((t) => t.id === focusId);
   // This approver's queue, soonest due first, for "Review next".
   const myQueue = mine.filter((t) => myStatuses.includes(t.status)).sort((a, b) => a.deadline.localeCompare(b.deadline));
   const [view, setView] = useState<"register" | "tracker">("register");
@@ -132,53 +130,6 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
       {isHod ? (
         // VP Commercial's view: every prospect sent for approval.
         <>
-          <div className="flex shrink-0 items-center gap-3 border-b pb-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-pink-100 text-xs font-semibold text-pink-800">
-              {vp.initials}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-sm font-semibold">Your approvals · {vp.name}</div>
-              <div className="text-xs text-muted-foreground">{vp.title}</div>
-            </div>
-            {myAwaiting > 0 && (
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                {myAwaiting} for you
-              </span>
-            )}
-          </div>
-          {fromEmail && (
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex shrink-0 flex-wrap items-center gap-3 rounded-xl border bg-card px-4 py-3 text-sm text-muted-foreground shadow-soft"
-            >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/8 text-primary">
-                <Mail className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="font-semibold text-foreground">Welcome, {vp.name.split(" ")[0]}.</span>{" "}
-                {focused ? (
-                  <>
-                    You opened <span className="font-semibold text-foreground">{focused.title}</span> from your email.
-                  </>
-                ) : (
-                  "Signed in from your email."
-                )}
-              </span>
-              {focused && PENDING.includes(focused.status) && (
-                <Button size="lg" onClick={() => open(focused.id)}>
-                  Review now <ArrowRight />
-                </Button>
-              )}
-              <button
-                onClick={() => setFromEmail(false)}
-                aria-label="Dismiss"
-                className="rounded-md p-1 hover:bg-muted hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
-            </motion.div>
-          )}
         </>
       ) : null}
 
@@ -192,6 +143,7 @@ export function ApprovalsView({ embedded = false }: { embedded?: boolean }) {
           highlightId={fromEmail ? focusId : null}
           showHod
           mine={isHod ? myStatuses : undefined}
+          title={demo.role === "vp" ? "Your approvals" : "Approvals"}
           tabs={tabs}
         />
       ) : (
@@ -366,7 +318,9 @@ function Register({
   highlightId,
   mine,
   tabs,
+  title = "Approvals",
 }: {
+  title?: string;
   tenders: Tender[];
   onOpen: (id: string) => void;
   selectedId: string | null;
@@ -410,7 +364,7 @@ function Register({
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {/* The table fills the rest of the window and scrolls inside, with its headings pinned. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
-        <Toolbar title="Approvals">
+        <Toolbar title={title}>
           <FilterMenu facets={facets} filters={filters} iconOnly />
           <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or buyer" />
           <Button size="lg" className="ml-auto" onClick={() => exportCsv(sorted)} disabled={!sorted.length}>

@@ -12,6 +12,7 @@ import { actingPerson } from "@/lib/mock-data";
 import { AiStar } from "@/components/fit-pill";
 import { STEP_ROUTES, StepTabs } from "@/components/step-tabs";
 import { HodEmailHost } from "@/components/hod-email";
+import { NotificationsMenu } from "@/components/notifications-menu";
 import type { Role } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import {
@@ -98,14 +99,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-dashed border-amber-300 bg-amber-50/70 px-2.5 py-1 text-[11px] font-medium text-amber-800 sm:inline-flex">
-              <FlaskConical className="size-3.5" /> Demo data
-            </span>
             {nav.length > 1 && (
               <span data-main-nav className="contents">
                 <MobileNav nav={nav} pathname={pathname} />
               </span>
             )}
+            {demo && <NotificationsMenu demo={demo} />}
             {demo && <ProfileMenu role={demo.role} opsLine={demo.opsLine} />}
           </div>
         </div>
@@ -254,6 +253,9 @@ function ProfileMenu({ role, opsLine }: { role: Role; opsLine?: string }) {
             <DropdownMenuLabel className="px-2.5 py-2">
               <div className="text-sm font-semibold text-foreground">{person.name}</div>
               <div className="mt-0.5 text-xs font-normal text-muted-foreground">{person.title}</div>
+              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-dashed border-amber-300 bg-amber-50/70 px-2.5 py-1 text-[11px] font-medium text-amber-800">
+                <FlaskConical className="size-3.5" /> Demo data
+              </span>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator className="-mx-1.5 my-1.5" />
