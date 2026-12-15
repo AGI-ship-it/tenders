@@ -104,7 +104,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <MobileNav nav={nav} pathname={pathname} />
               </span>
             )}
-            {demo && <NotificationsMenu demo={demo} />}
+            {demo && <NotificationsMenu demo={demo} onOpen={(href) => router.push(href)} />}
             {demo && <ProfileMenu role={demo.role} opsLine={demo.opsLine} />}
           </div>
         </div>

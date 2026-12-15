@@ -16,6 +16,7 @@ import * as Toasts from "../components/toast-notifications.stories";
 import * as Empty from "../components/empty-states.stories";
 import * as Dialogs from "../components/dialogs-and-modals.stories";
 import * as Tooltips from "../components/tooltips.stories";
+import * as Notifications from "../components/notifications.stories";
 import * as Ai from "../components/ai-marks.stories";
 
 /* Catalogue in the portal layout: one card per component with a live preview of the app's real component. */
@@ -38,6 +39,7 @@ const ITEMS: Item[] = [
   ["Empty states", "Feedback", "When a list has nothing: what happened and one way back.", Empty.VNoResults, 0.6],
   ["Dialogs and modals", "Overlays", "Stop for one decision, such as a rejection reason.", Dialogs.VConfirm],
   ["Tooltips", "Overlays", "A short hint on hover or focus.", Tooltips.VHover],
+  ["Notifications", "Overlays", "The bell with a pink unread count, and what needs you.", Notifications.VClosed],
   ["AI marks", "AI", "The AI spark, the fit pill and the star on AI-filled fields.", Ai.VFit],
 ];
 const GROUPS = ["Actions", "Forms", "Navigation", "Data display", "Feedback", "Overlays", "AI"];

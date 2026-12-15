@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentDoc } from "../blocks/component-doc";
+import * as S from "./notifications.stories";
+
+<Meta title="Components/Overlays/Notifications" parameters={{ docs: { toc: { disable: true } } }} />
+
+<ComponentDoc
+  title="Notifications"
+  group="Overlays"
+  summary="A bell before the profile. A pink count shows unread items; the menu lists what needs this role."
+  stories={S}
+  variants={[["BD Head", S.VBdHead], ["Head of Department", S.VHod], ["Bid Analyst", S.VAnalyst], ["Bell with count", S.VClosed]]}
+  guide="notifications"
+  related={[["Toast notifications", "components-feedback-toast-notifications"], ["Avatars", "components-data-display-avatars"]]}
+  parts={["Bell", "Count badge", "Menu header", "Mark all as read", "Notification item", "Unread dot"]}
+  style={[["Count badge", "background", "--magenta"], ["Count badge", "text", "white, Geist 600, 10 px"], ["Unread dot", "background", "--magenta"], ["Item hover", "background", "--muted"], ["Title", "font", "Geist 600 unread, 500 read, 14 px"], ["Detail", "color", "--muted-foreground"], ["Menu", "radius", "rounded-xl"]]}
+  source="src/components/notifications-menu.tsx"
+  importCode={'import { NotificationsMenu } from "@/components/notifications-menu";'}
+  tokens={["--magenta", "--muted", "--foreground", "--muted-foreground"]}
+/>

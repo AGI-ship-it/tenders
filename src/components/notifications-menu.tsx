@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useMemo, useSyncExternalStore } from "react";
 import { Bell, CheckCheck, CircleCheck, CircleX, Hourglass, Inbox, MessageSquareReply } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -66,8 +65,14 @@ function notesFor(demo: DemoState): Note[] {
 }
 
 /** The bell before the profile: what needs you, with a count of unread items. */
-export function NotificationsMenu({ demo }: { demo: DemoState }) {
-  const router = useRouter();
+export function NotificationsMenu({
+  demo,
+  onOpen,
+}: {
+  demo: DemoState;
+  /** Opens a notification's page; the app passes router.push. */
+  onOpen?: (href: string) => void;
+}) {
   const storeKey = `p2l-read-${demo.role}-${demo.opsLine ?? ""}`;
   const notes = useMemo(() => notesFor(demo), [demo]);
   const raw = useSyncExternalStore(
@@ -126,22 +131,16 @@ export function NotificationsMenu({ demo }: { demo: DemoState }) {
           <div className="max-h-96 space-y-0.5 overflow-y-auto">
             {notes.map((n) => {
               const isNew = !read.includes(n.key);
-              const Icon = n.icon;
               return (
                 <DropdownMenuItem
                   key={n.key}
                   onClick={() => {
                     if (isNew) save([...read, n.key]);
-                    router.push(n.href);
+                    onOpen?.(n.href);
                   }}
                   className="items-start gap-3 rounded-lg px-2.5 py-2"
                 >
-                  <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                  <span className="min-w-0 flex-1">
-                    <span className={cn("block truncate text-sm", isNew ? "font-semibold" : "font-medium")}>{n.title}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{n.detail}</span>
-                  </span>
-                  {isNew && <span aria-label="Unread" className="mt-2 size-2 shrink-0 rounded-full bg-magenta" />}
+                  <NoteRow note={n} isNew={isNew} />
                 </DropdownMenuItem>
               );
             })}
@@ -149,5 +148,46 @@ export function NotificationsMenu({ demo }: { demo: DemoState }) {
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/** One notification's content: icon, one-line title and detail, and a pink dot while unread. */
+function NoteRow({ note, isNew }: { note: Note; isNew: boolean }) {
+  const Icon = note.icon;
+  return (
+    <>
+      <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+      <span className="min-w-0 flex-1">
+        <span className={cn("block truncate text-sm", isNew ? "font-semibold" : "font-medium")}>{note.title}</span>
+        <span className="block truncate text-xs text-muted-foreground">{note.detail}</span>
+      </span>
+      {isNew && <span aria-label="Unread" className="mt-2 size-2 shrink-0 rounded-full bg-magenta" />}
+    </>
+  );
+}
+
+/** The open menu drawn in place, for the design system's previews. The first `read` items show as read. */
+export function NotificationsPreview({ demo, read = 0, limit = 4 }: { demo: DemoState; read?: number; limit?: number }) {
+  const notes = notesFor(demo).slice(0, limit);
+  return (
+    <div className="w-80 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-md ring-1 ring-foreground/10">
+      <div className="flex items-center justify-between gap-2 px-2.5 py-2">
+        <span className="text-sm font-semibold">Notifications</span>
+        <span className="inline-flex items-center gap-1 px-1.5 py-1 text-xs font-medium">
+          <CheckCheck className="size-3.5" /> Mark all as read
+        </span>
+      </div>
+      {notes.length === 0 ? (
+        <p className="px-2.5 pt-1 pb-3 text-sm text-muted-foreground">Nothing new. You&apos;re all caught up.</p>
+      ) : (
+        <div className="space-y-0.5">
+          {notes.map((n, i) => (
+            <div key={n.key} className="flex items-start gap-3 rounded-lg px-2.5 py-2 hover:bg-muted">
+              <NoteRow note={n} isNew={i >= read} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

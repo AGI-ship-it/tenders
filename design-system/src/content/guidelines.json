@@ -1098,6 +1098,43 @@
         "Animation stops with prefers-reduced-motion."
       ],
       "keys": []
+    },
+    "notifications": {
+      "title": "Notifications",
+      "when": [
+        "Bell: things that need this person, kept until read.",
+        "Toast: confirm an action just done.",
+        "Email: reach people who are not signed in."
+      ],
+      "do": [
+        "Show only what needs this person's role.",
+        "Open the lead in one click and mark it read.",
+        "Keep the title and detail on one line each."
+      ],
+      "dont": [
+        "Don't show a count of zero. Hide the badge instead.",
+        "Don't use colour alone for unread. Use a bold title too.",
+        "Don't colour the row background. Hover stays neutral grey."
+      ],
+      "a11y": [
+        "The bell's label says the count: \"Notifications, 6 unread\".",
+        "The pink dot has the label \"Unread\".",
+        "Menu items use the menu role and arrow keys."
+      ],
+      "keys": [
+        [
+          "Enter or Space",
+          "Opens the menu"
+        ],
+        [
+          "Arrow keys",
+          "Move between notifications"
+        ],
+        [
+          "Esc",
+          "Closes the menu"
+        ]
+      ]
     }
   },
   "patterns": {
