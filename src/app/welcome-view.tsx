@@ -74,7 +74,7 @@ export function WelcomeView() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-6 sm:px-6 sm:py-16">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -131,6 +131,7 @@ export function WelcomeView() {
             }
           />
           <LoginCard
+            className="sm:col-span-2 lg:col-span-1"
             icon={<Users className="size-5" />}
             tone="bg-amber-100 text-amber-800"
             title="Head of Department"
@@ -212,7 +213,9 @@ function LoginCard({
   footer,
   actions,
   onSignIn,
+  className,
 }: {
+  className?: string;
   icon: React.ReactNode;
   tone: string;
   title: string;
@@ -223,7 +226,7 @@ function LoginCard({
   onSignIn?: () => void;
 }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-card p-5 shadow-soft">
+    <div className={cn("flex flex-col rounded-2xl bg-card p-5 shadow-soft", className)}>
       <div className="flex items-center gap-3">
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone}`}>{icon}</span>
         <h2 className="text-base font-bold text-primary">{title}</h2>
@@ -262,7 +265,7 @@ function EmailSignIn({
     window.setTimeout(onSignedIn, 1100);
   }
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-6 sm:px-6 sm:py-16">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

@@ -71,9 +71,9 @@ export function TenderDetail() {
       {/* One section: header, key facts, then the assessment beside the prequalification rail. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-card shadow-soft sm:rounded-3xl">
       {/* Header */}
-      <div className="flex shrink-0 items-stretch justify-between gap-4 px-4 pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-5">
+      <div className="relative flex shrink-0 flex-col gap-4 px-4 sm:flex-row sm:items-stretch sm:justify-between pt-4 pb-4 sm:px-6 sm:pt-5 sm:pb-5">
         <div className="min-w-0 space-y-1">
-          <nav aria-label="Breadcrumb" className="mb-2 min-w-0">
+          <nav aria-label="Breadcrumb" className="mb-2 min-w-0 pr-10 sm:pr-0">
             <ol className="flex min-w-0 items-center gap-1.5 text-sm">
               <li className="shrink-0">
                 <button onClick={goBack} className="font-medium text-muted-foreground transition-colors hover:text-primary hover:underline">
@@ -88,18 +88,18 @@ export function TenderDetail() {
               </li>
             </ol>
           </nav>
-          <h1 className="max-w-3xl text-2xl font-bold tracking-tight text-primary">{tender.title}</h1>
+          <h1 className="max-w-3xl text-xl font-bold sm:text-2xl tracking-tight text-primary">{tender.title}</h1>
           <div className="text-sm text-muted-foreground">
             {tender.category} · {tender.buyer} · {tender.emirate}
           </div>
         </div>
         {/* Close at the top, Open on portal sitting down by the facts line. */}
-        <div className="flex shrink-0 flex-col items-end justify-between gap-3">
+        <div className="flex shrink-0 flex-col items-start justify-between gap-3 sm:items-end">
           <button
             onClick={goBack}
             aria-label={`Close and return to ${back.label}`}
             title="Close"
-            className="-mt-2 -mr-2 grid size-10 place-items-center rounded-lg text-foreground/70 transition-colors hover:bg-muted hover:text-primary"
+            className="absolute top-2 right-2 grid size-10 sm:static sm:-mt-2 sm:-mr-2 place-items-center rounded-lg text-foreground/70 transition-colors hover:bg-muted hover:text-primary"
           >
             <X className="size-6" />
           </button>

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   ListFilter,
   BadgeCheck,
@@ -244,7 +245,7 @@ export function InboxView() {
   }
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
+    <section className="flex min-h-0 flex-1 flex-col overflow-clip rounded-3xl lg:overflow-hidden bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
       <Results mail={mail} addresses={addresses} tenderOf={tenderOf} onOpen={setOpenId} onRun={() => start()} />
 
       {/* The run fills the screen over a frosted view of the inbox; Skip goes straight to the drafts. */}
@@ -338,7 +339,7 @@ function ScanScreen({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.45 } }}
-      className="fixed inset-0 z-40 flex items-center justify-center overflow-y-auto bg-white/60 px-6 py-10 backdrop-blur-xl dark:bg-zinc-950/60"
+      className="fixed inset-0 z-40 flex items-center justify-center overflow-x-hidden overflow-y-auto bg-white/60 px-6 py-10 backdrop-blur-xl dark:bg-zinc-950/60"
     >
       {/* A soft wash of colour behind everything */}
       <div
@@ -683,7 +684,13 @@ function Results({
     (wanted ? demo.tenders.find((t) => t.id === wanted) : undefined) ??
     leads.find((x) => x.t.status === "Draft")?.t ??
     leads[0]?.t;
-  const select = (id: string) => router.replace(`/inbox?id=${encodeURIComponent(id)}`, { scroll: false });
+  const select = (id: string) => {
+    router.replace(`/inbox?id=${encodeURIComponent(id)}`, { scroll: false });
+    // The page itself scrolls below lg, so a newly opened draft starts from its top.
+    if (window.innerWidth < 1024) window.scrollTo(0, 0);
+  };
+  // Below lg there is room for one side at a time: the list, or (once a draft is picked) that draft with a way back.
+  const detail = !!wanted && !!selected;
   const waiting = demo.tenders.filter((t) => t.status === "Draft" && t.id !== selected?.id).length;
   // Every draft from the run is now in D365 (or dismissed): both sides show the all-done state.
   const allDone = !demo.tenders.some((t) => t.status === "Draft");
@@ -737,6 +744,18 @@ function Results({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-card">
+      {detail && (
+        <div className="flex h-12 shrink-0 items-center border-b border-black/[0.05] px-2 lg:hidden dark:border-white/[0.06]">
+          <button
+            onClick={() => router.replace("/inbox", { scroll: false })}
+            className="flex h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary sm:px-4"
+          >
+            <ArrowLeft className="size-4" /> All drafts
+          </button>
+        </div>
+      )}
+
+      <div className={cn("contents", detail && "max-lg:hidden")}>
       {/* Top bar: title, filter and search on the left; review progress on the right. */}
       <Toolbar title="Inbox">
         <SortMenu sort={sort} onSort={setSort} />
@@ -755,13 +774,19 @@ function Results({
           </TooltipContent>
         </Tooltip>
         <ReviewProgress done={createdCount + dismissedCount} total={leads.length} />
-        <Button variant="secondary" size="lg" className="ml-2" nativeButton={false} render={<Link href="/settings" />}>
+        <Button
+          variant="secondary"
+          size="lg"
+          className="ml-2 hidden sm:inline-flex"
+          nativeButton={false}
+          render={<Link href="/settings" />}
+        >
           <Mail />
-          <span className="hidden sm:inline">
+          <span className="sr-only lg:not-sr-only">
             {addresses.length} inbox{addresses.length === 1 ? "" : "es"} connected
           </span>
         </Button>
-        <Button size="lg" className="ml-1" onClick={onRun}>
+        <Button size="lg" className="ml-1" onClick={onRun} aria-label="Scan again">
           <RotateCw /> <span className="hidden sm:inline">Scan again</span>
         </Button>
       </Toolbar>
@@ -774,11 +799,17 @@ function Results({
       />
 
       <FilterChips facets={facets} filters={filters} />
+      </div>
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* Left: the drafts the AI prepared, one selected. */}
-        <aside className="flex shrink-0 flex-col border-b border-black/[0.06] lg:min-h-0 lg:w-[380px] lg:border-r lg:border-b-0 xl:w-[420px] dark:border-white/[0.06]">
-          <div className="max-h-[50vh] min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pt-3 pb-5 lg:max-h-none">
+        <aside
+          className={cn(
+            "flex shrink-0 flex-col border-black/[0.06] lg:min-h-0 lg:w-[380px] lg:border-r xl:w-[420px] dark:border-white/[0.06]",
+            detail && "max-lg:hidden",
+          )}
+        >
+          <div className="min-h-0 flex-1 space-y-1 px-3 pt-3 pb-5 lg:overflow-y-auto">
             {visible.length === 0 &&
               (narrowed && leads.length > 0 ? (
                 <EmptySearch
@@ -824,7 +855,7 @@ function Results({
         </aside>
 
         {/* Right: the selected draft, to check and create in D365. */}
-        <div className="flex min-h-[640px] min-w-0 flex-1 flex-col overflow-hidden bg-card lg:min-h-0">
+        <div className={cn("flex min-w-0 flex-1 flex-col bg-card lg:min-h-0 lg:overflow-hidden", !detail && "max-lg:hidden")}>
           {selected ? (
             <LeadForm
               key={selected.id}
@@ -877,7 +908,7 @@ function AllDone({
       transition={{ duration: 0.4 }}
       className="flex min-h-0 flex-1 flex-col lg:flex-row"
     >
-      <aside className="flex shrink-0 flex-col border-b lg:min-h-0 lg:w-[380px] lg:border-r lg:border-b-0 xl:w-[420px]">
+      <aside className="hidden shrink-0 flex-col lg:flex lg:min-h-0 lg:w-[380px] lg:border-r xl:w-[420px]">
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
           <span className="grid size-12 place-items-center rounded-2xl bg-muted text-muted-foreground">
             <Inbox className="size-6" />
@@ -981,7 +1012,7 @@ function SortMenu({ sort, onSort }: { sort: InboxSort; onSort: (s: InboxSort) =>
             aria-label={`Sort: ${SORTS[sort].label}`}
             title={`Sort: ${SORTS[sort].label}`}
             className={cn(
-              "grid size-9 place-items-center rounded-full transition-colors",
+              "grid size-9 shrink-0 place-items-center rounded-full transition-colors",
               sort !== "fit" ? "bg-primary/[0.08] text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           />
@@ -1060,7 +1091,7 @@ const DRAFT_EMPTY: Record<DraftFilter | "none", { icon: typeof AlertTriangle; ti
 function ReviewProgress({ done, total }: { done: number; total: number }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   return (
-    <div className="ml-auto flex items-center gap-2.5 rounded-full bg-muted/60 py-1.5 pr-1.5 pl-2">
+    <div className="ml-auto flex items-center gap-2 rounded-full bg-muted/60 py-1.5 pr-3 pl-2 sm:gap-2.5 sm:pr-1.5">
       <svg viewBox="0 0 24 24" className="size-6 -rotate-90" aria-hidden>
         <circle cx="12" cy="12" r="9.5" fill="none" strokeWidth="3" className="stroke-black/[0.08] dark:stroke-white/15" />
         <motion.circle
@@ -1080,9 +1111,9 @@ function ReviewProgress({ done, total }: { done: number; total: number }) {
         <b className="tabular font-bold">
           {done} of {total}
         </b>{" "}
-        <span className="text-muted-foreground">reviewed</span>
+        <span className="hidden text-muted-foreground sm:inline">reviewed</span>
       </span>
-      <span className="tabular rounded-full bg-card px-2 py-0.5 text-xs font-semibold ring-1 ring-black/[0.05] dark:ring-white/10">
+      <span className="tabular hidden rounded-full bg-card px-2 py-0.5 text-xs font-semibold ring-1 sm:inline ring-black/[0.05] dark:ring-white/10">
         {pct}%
       </span>
     </div>
@@ -1108,7 +1139,7 @@ function DraftItem({ m, t, on, onSelect }: { m: MailItem; t: Tender; on: boolean
         render={<button onClick={onSelect} aria-current={on || undefined} />}
         className={cn(
           "flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors",
-          on ? "bg-zinc-100 dark:bg-white/[0.06]" : "hover:bg-zinc-50 dark:hover:bg-white/[0.03]",
+          on ? "lg:bg-zinc-100 lg:dark:bg-white/[0.06]" : "hover:bg-zinc-50 dark:hover:bg-white/[0.03]",
         )}
       >
         <span

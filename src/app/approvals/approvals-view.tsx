@@ -14,6 +14,7 @@ import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/componen
 import { EmptySearch, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { SortTh, compareBy, nextSort, type SortState } from "@/components/sort-header";
 import { TablePagination, usePagination } from "@/components/table-pagination";
+import { LeadCard } from "@/components/lead-card";
 import { DecisionPanel } from "@/components/decision-panel";
 import { motion } from "motion/react";
 import { D365, PageHeader, PrequalBadge, StatusBadge, boldD365 } from "@/components/shared";
@@ -196,7 +197,7 @@ function ReviewPanel({
   const done = isHod ? DONE_LABEL[tender.status] : undefined;
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex-1 space-y-7 p-7">
+      <div className="flex-1 space-y-7 p-5 sm:p-7">
         {/* After VP Commercial decides: keep going through the queue without returning to the inbox. */}
         {done && (
           <motion.div
@@ -225,7 +226,7 @@ function ReviewPanel({
               </div>
             </div>
             {next && (
-              <Button variant="success" size="lg" onClick={() => onOpen(next.id)}>
+              <Button variant="success" size="lg" className="max-sm:w-full" onClick={() => onOpen(next.id)}>
                 Review next <ArrowRight />
               </Button>
             )}
@@ -265,7 +266,7 @@ function exportCsv(tenders: Tender[]) {
   const header = [
     "Tender ID",
     "Title",
-    "Buyer",
+    "Client",
     "Due date",
     "AI pre-qualification",
     "HoD",
@@ -359,6 +360,16 @@ function Register({
       return compareBy<Tender>(sort.dir, (t) => registerValue(t, key))(a, b) || registerOrder(a, b);
     });
   const pager = usePagination(sorted, `${q}|${filters.key}|${sort.key}|${sort.dir}`);
+  const empty = (
+    <EmptySearch
+      query={q}
+      noun="leads"
+      actions={[
+        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
+        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
+      ]}
+    />
+  );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -366,7 +377,7 @@ function Register({
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
         <Toolbar title={title}>
           <FilterMenu facets={facets} filters={filters} iconOnly />
-          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or buyer" />
+          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or client" />
           <Button size="lg" className="ml-auto" onClick={() => exportCsv(sorted)} disabled={!sorted.length}>
             Export <Download />
           </Button>
@@ -374,13 +385,45 @@ function Register({
         {tabs}
         <FilterChips facets={facets} filters={filters} />
         <div className="min-h-0 flex-1 overflow-auto">
-          <table className="w-full min-w-[1040px] text-sm">
+          {/* Phones: one card per lead. From md the table, with its lighter columns left out until xl. */}
+          <ul className="divide-y md:hidden">
+            {pager.pageItems.map((t) => {
+              const days = daysUntil(t.deadline);
+              return (
+                <LeadCard
+                  key={t.id}
+                  id={t.opportunity?.oppId ?? t.lead.leadId}
+                  status={<StatusBadge status={t.status} />}
+                  title={t.title}
+                  subtitle={t.buyer}
+                  start={
+                    <>
+                      Due {formatDate(t.deadline)}{" "}
+                      <span className={days <= 14 && days > 0 ? "text-orange-700" : "text-muted-foreground"}>
+                        · {days > 0 ? `${days} days left` : "Closed"}
+                      </span>
+                    </>
+                  }
+                  end={
+                    <>
+                      AI pre-qual <PrequalBadge yes={aiPrequalified(t)} />
+                    </>
+                  }
+                  pending={PENDING.includes(t.status)}
+                  highlight={highlightId === t.id || selectedId === t.id}
+                  onOpen={() => onOpen(t.id)}
+                />
+              );
+            })}
+          </ul>
+          {sorted.length === 0 && <div className="md:hidden">{empty}</div>}
+          <table className="hidden w-full text-sm md:table xl:min-w-[1040px]">
             <thead className="sticky top-0 z-10 border-b bg-zinc-50 text-left text-xs text-muted-foreground">
               <tr>
-                <SortTh sortKey="id" sort={sort} onSort={onSort} className="pl-5">
+                <SortTh sortKey="id" sort={sort} onSort={onSort} className="hidden pl-5 xl:table-cell">
                   Tender no.
                 </SortTh>
-                <SortTh sortKey="order" sort={sort} onSort={onSort}>
+                <SortTh sortKey="order" sort={sort} onSort={onSort} className="pl-5 xl:pl-3">
                   Prospect
                 </SortTh>
                 <SortTh sortKey="deadline" sort={sort} onSort={onSort}>
@@ -395,7 +438,7 @@ function Register({
                 <SortTh sortKey="status" sort={sort} onSort={onSort}>
                   Status
                 </SortTh>
-                <SortTh sortKey="lead" sort={sort} onSort={onSort} className="pr-5">
+                <SortTh sortKey="lead" sort={sort} onSort={onSort} className="hidden pr-5 xl:table-cell">
                   D365
                 </SortTh>
               </tr>
@@ -419,10 +462,10 @@ function Register({
                         "bg-primary/[0.035] shadow-[inset_2px_0_0_color-mix(in_oklab,var(--primary)_55%,transparent)]",
                     )}
                   >
-                    <td className="py-3 pr-3 pl-5 whitespace-nowrap">
+                    <td className="hidden py-3 pr-3 pl-5 whitespace-nowrap xl:table-cell">
                       <span className="tabular-nums text-xs text-muted-foreground">{t.id}</span>
                     </td>
-                    <td className="max-w-[320px] px-3 py-3">
+                    <td className="max-w-[195px] py-3 pr-3 pl-5 lg:max-w-[320px] xl:pl-3">
                       <div className="truncate font-medium">{t.title}</div>
                       <div className="mt-1 truncate text-xs text-muted-foreground">{t.buyer}</div>
                     </td>
@@ -438,7 +481,8 @@ function Register({
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span className={cn("text-sm", ops.tone)}>{ops.text}</span>
                       <div className="text-xs text-muted-foreground">
-                        {line.opsHead} · {line.name}
+                        {line.opsHead}
+                        <span className="hidden lg:inline"> · {line.name}</span>
                       </div>
                     </td>
                     <td
@@ -456,7 +500,7 @@ function Register({
                       <StatusBadge status={t.status} />
                     </td>
                     <td
-                      className="px-3 py-3 pr-5 whitespace-nowrap"
+                      className="hidden px-3 py-3 pr-5 whitespace-nowrap xl:table-cell"
                       title={t.opportunity ? `Opportunity · from ${t.lead.leadId}` : `Lead · ${t.lead.state}`}
                     >
                       {t.opportunity ? (
@@ -471,14 +515,7 @@ function Register({
               {sorted.length === 0 && (
                 <tr>
                   <td colSpan={7}>
-                    <EmptySearch
-                      query={q}
-                      noun="leads"
-                      actions={[
-                        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
-                        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
-                      ]}
-                    />
+                    {empty}
                   </td>
                 </tr>
               )}
@@ -511,15 +548,35 @@ function HodTracker({ tenders, onOpen, tabs }: { tenders: Tender[]; onOpen: (id:
       </Toolbar>
       {tabs}
       <div className="min-h-0 flex-1 overflow-auto">
-        <table className="w-full min-w-[960px] text-sm">
+        <ul className="divide-y md:hidden">
+          {rows.map((t) => {
+            const o = t.opsInput!;
+            const ops = opsSummary(t);
+            return (
+              <LeadCard
+                key={t.id}
+                id={t.lead.leadId}
+                status={<StatusBadge status={t.status} />}
+                title={t.title}
+                subtitle={t.buyer}
+                start={<span className={ops.tone}>{ops.text}</span>}
+                end={`${o.person} · ${o.line}`}
+                pending={t.status === "Awaiting HoD"}
+                onOpen={() => onOpen(t.id)}
+              />
+            );
+          })}
+          {rows.length === 0 && <li className="px-5 py-12 text-center text-sm text-muted-foreground">No HoD requests yet.</li>}
+        </ul>
+        <table className="hidden w-full text-sm md:table xl:min-w-[960px]">
           <thead className="sticky top-0 z-10 border-b bg-zinc-50 text-left text-xs text-muted-foreground">
             <tr>
               <th className="py-3 pr-3 pl-5 font-medium">HoD</th>
               <th className="px-3 py-3 font-medium">Lead</th>
-              <th className="px-3 py-3 font-medium">Asked</th>
-              <th className="px-3 py-3 font-medium">24 h SLA</th>
+              <th className="hidden px-3 py-3 font-medium xl:table-cell">Asked</th>
+              <th className="hidden px-3 py-3 font-medium lg:table-cell">24 h SLA</th>
               <th className="px-3 py-3 font-medium">Response</th>
-              <th className="px-3 py-3 font-medium">Reminders</th>
+              <th className="hidden px-3 py-3 font-medium xl:table-cell">Reminders</th>
               <th className="px-3 py-3 pr-5 font-medium">Now with</th>
             </tr>
           </thead>
@@ -539,14 +596,14 @@ function HodTracker({ tenders, onOpen, tabs }: { tenders: Tender[]; onOpen: (id:
                     <div className="font-medium">{o.person}</div>
                     <div className="text-xs text-muted-foreground">{o.line}</div>
                   </td>
-                  <td className="max-w-[300px] px-3 py-3">
+                  <td className="max-w-[250px] px-3 py-3 lg:max-w-[300px]">
                     <div className="truncate font-medium">{t.title}</div>
-                    <div className="mt-1 text-xs text-muted-foreground">
+                    <div className="mt-1 truncate text-xs text-muted-foreground">
                       <span className="tabular-nums">{t.lead.leadId}</span> · {t.buyer}
                     </div>
                   </td>
-                  <td className="px-3 py-3 text-xs whitespace-nowrap text-muted-foreground">{formatDateTime(o.askedAt)}</td>
-                  <td className="px-3 py-3 whitespace-nowrap">
+                  <td className="hidden px-3 py-3 text-xs whitespace-nowrap text-muted-foreground xl:table-cell">{formatDateTime(o.askedAt)}</td>
+                  <td className="hidden px-3 py-3 whitespace-nowrap lg:table-cell">
                     {open ? (
                       left > 0 ? (
                         <span className="flex items-center gap-1 text-xs font-medium text-amber-700">
@@ -572,7 +629,7 @@ function HodTracker({ tenders, onOpen, tabs }: { tenders: Tender[]; onOpen: (id:
                     <span className={cn("text-sm", ops.tone)}>{ops.text}</span>
                     <div className="text-xs text-muted-foreground">{o.reply ? "Logged in D365" : ""}</div>
                   </td>
-                  <td className="tabular px-3 py-3 text-xs">{o.remindersSent}</td>
+                  <td className="tabular hidden px-3 py-3 text-xs xl:table-cell">{o.remindersSent}</td>
                   <td className="px-3 py-3 pr-5 whitespace-nowrap">
                     <StatusBadge status={t.status} />
                   </td>

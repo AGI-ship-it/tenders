@@ -138,7 +138,7 @@ export function LeadForm({
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 lg:overflow-y-auto">
         {/* Record header */}
         <div className="px-4 pt-6 pb-2 @2xl:px-6">
           {!draft && (
@@ -296,7 +296,7 @@ export function LeadForm({
       {/* Push bar: create the lead in D365, or dismiss the draft */}
       {draft &&
         (dismissing ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-black/[0.04] dark:border-white/[0.06] bg-card px-4 py-3 sm:px-6">
+          <div className="sticky bottom-0 flex shrink-0 flex-wrap items-center gap-2 border-t lg:static border-black/[0.04] dark:border-white/[0.06] bg-card px-4 py-3 sm:px-6">
             <span className="mr-1 text-sm font-semibold">Why is it not a tender?</span>
             {["Newsletter or marketing", "Supplier offer", "Existing contract mail", "Already a lead", "Other"].map((r) => (
               <button
@@ -312,11 +312,11 @@ export function LeadForm({
             </Button>
           </div>
         ) : (
-          <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-black/[0.04] dark:border-white/[0.06] bg-card px-4 py-3 sm:px-6">
-            <Button variant="outline" size="lg" className="ml-auto" onClick={() => setDismissing(true)}>
+          <div className="sticky bottom-0 flex shrink-0 items-center gap-2 border-t sm:gap-3 lg:static border-black/[0.04] dark:border-white/[0.06] bg-card px-4 py-3 sm:px-6">
+            <Button variant="outline" size="lg" className="max-sm:flex-1 max-sm:px-3 sm:ml-auto" onClick={() => setDismissing(true)}>
               <Ban /> Not a tender
             </Button>
-            <Button size="lg" onClick={create} disabled={!valid}>
+            <Button size="lg" className="max-sm:flex-1 max-sm:px-3" onClick={create} disabled={!valid}>
               <Upload /> Create lead in D365
             </Button>
           </div>

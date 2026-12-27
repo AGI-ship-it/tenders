@@ -21,7 +21,7 @@ const DECISION_SLA_DAYS = 3;
  */
 function FlowLine({ filled }: { filled: boolean }) {
   return (
-    <div aria-hidden className="relative h-[3px] w-8 shrink-0 lg:w-16 overflow-hidden rounded-full bg-zinc-300/60">
+    <div aria-hidden className="relative h-[3px] w-4 shrink-0 sm:w-8 lg:w-16 overflow-hidden rounded-full bg-zinc-300/60">
       <motion.span
         className="absolute inset-0 origin-left rounded-full bg-linear-to-r from-primary/80 to-magenta/70"
         initial={false}
@@ -153,7 +153,7 @@ export function StepTabs() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={slide}
-            className="overflow-hidden px-12"
+            className="overflow-hidden px-10 sm:px-12"
           >
             <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1.5 py-4 lg:gap-2 lg:py-6">
               {steps.map((s, i) => {
@@ -166,7 +166,7 @@ export function StepTabs() {
                       aria-current={on ? "page" : undefined}
                       title={s.gauge}
                       className={cn(
-                        "group relative flex min-w-0 shrink-0 items-center gap-2.5 rounded-full py-1 pr-4 pl-1 lg:gap-3 lg:py-1.5 lg:pr-5 lg:pl-1.5 transition-colors",
+                        "group relative flex min-w-0 shrink-0 flex-col items-center gap-1.5 rounded-2xl p-1.5 sm:flex-row sm:gap-2.5 sm:rounded-full sm:py-1 sm:pr-4 sm:pl-1 lg:gap-3 lg:py-1.5 lg:pr-5 lg:pl-1.5 transition-colors",
                         !on && "hover:bg-card/70",
                       )}
                     >
@@ -175,7 +175,7 @@ export function StepTabs() {
                         <motion.span
                           layoutId="step-pill"
                           aria-hidden
-                          className="absolute inset-0 -z-[1] rounded-full bg-white/55 ring-1 ring-primary/10 backdrop-blur-sm dark:bg-white/5"
+                          className="absolute inset-0 -z-[1] rounded-2xl bg-white/55 sm:rounded-full ring-1 ring-primary/10 backdrop-blur-sm dark:bg-white/5"
                           transition={{
                             type: "spring",
                             stiffness: 380,
@@ -198,7 +198,7 @@ export function StepTabs() {
                       <span className="min-w-0 leading-tight">
                         <span
                           className={cn(
-                            "flex items-center gap-1.5 text-sm font-bold whitespace-nowrap lg:text-lg",
+                            "flex items-center gap-1.5 text-[11px] font-bold whitespace-nowrap sm:text-sm lg:text-lg",
                             on ? "text-primary" : "text-foreground",
                           )}
                         >
@@ -223,7 +223,7 @@ export function StepTabs() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={slide}
-            className="overflow-hidden px-12"
+            className="overflow-hidden px-10 sm:px-12"
           >
             <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1 py-2">
               {steps.map((s, i) => {
@@ -236,7 +236,8 @@ export function StepTabs() {
                       aria-current={on ? "page" : undefined}
                       title={s.gauge}
                       className={cn(
-                        "relative flex shrink-0 items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm whitespace-nowrap transition-colors",
+                        "relative flex shrink-0 items-center gap-2 rounded-full py-1 pl-1 text-sm whitespace-nowrap transition-colors sm:pr-3",
+                        on ? "pr-3" : "pr-1",
                         on ? "font-semibold text-primary" : "text-foreground/80 hover:bg-card/70",
                       )}
                     >
@@ -260,7 +261,8 @@ export function StepTabs() {
                       >
                         <CountUp value={s.value} />
                       </span>
-                      {s.title}
+                      {/* On a phone only the current step is named; the others keep their count. */}
+                      <span className={cn(!on && "sr-only sm:not-sr-only")}>{s.title}</span>
                       {s.badge && <StepBadge {...s.badge} />}
                     </Link>
                     {i < steps.length - 1 && <FlowLine filled={i < current} />}

@@ -77,9 +77,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="grid size-9 place-items-center rounded-[10px] bg-primary text-primary-foreground">
               <AiStar className="size-4" />
             </div>
-            <div className="text-sm font-bold leading-tight tracking-tight">Prospects to Lead</div>
+            <div className="text-sm font-bold leading-tight tracking-tight whitespace-nowrap">Prospects to Lead</div>
           </Link>
-          <nav data-main-nav className="ml-6 hidden items-center gap-1 md:flex">
+          <nav data-main-nav className="ml-2 hidden items-center gap-1 md:flex lg:ml-6">
             {nav.map((n) => {
               const on = n.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
               return (
@@ -88,7 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={n.href}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "relative rounded-lg px-3 py-1.5 text-sm transition-colors",
+                    "relative rounded-lg px-3 py-1.5 text-sm whitespace-nowrap transition-colors",
                     on ? "font-medium text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
@@ -124,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <div
                   data-step-section
                   className={cn(
-                    "overflow-hidden rounded-2xl bg-card shadow-soft sm:rounded-3xl",
+                    "overflow-clip rounded-2xl bg-card shadow-soft sm:rounded-3xl lg:overflow-hidden",
                     // While the first screen is connecting mailboxes, only the connection shows: no step KPIs.
                     "[&:has([data-onboarding])>:first-child]:hidden",
                     fill && "flex flex-col lg:min-h-0 lg:flex-1",
@@ -242,7 +242,7 @@ function ProfileMenu({ role, opsLine }: { role: Role; opsLine?: string }) {
           >
             {person.initials}
           </span>
-          <span className="hidden leading-tight sm:block">
+          <span className="hidden leading-tight whitespace-nowrap lg:block">
             <span className="block text-sm font-medium">{person.name}</span>
             <span className="block text-[11px] text-muted-foreground">{person.title}</span>
           </span>

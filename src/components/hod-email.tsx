@@ -140,7 +140,7 @@ export function HodEmailHost() {
         showCloseButton={false}
         // Mail always renders in its own light theme, whatever the app's appearance.
         style={{ "--border": "#e1dfdd", colorScheme: "light" } as React.CSSProperties}
-        className="flex bg-white text-zinc-900 h-[85vh] max-h-[760px] flex-col gap-0 overflow-hidden rounded-xl p-0 sm:max-w-6xl"
+        className="flex bg-white text-zinc-900 h-[85vh] max-h-[760px] flex-col gap-0 overflow-hidden rounded-xl p-0 max-sm:h-dvh max-sm:max-h-none max-sm:max-w-none max-sm:rounded-none sm:max-w-[min(72rem,calc(100%-3rem))]"
       >
         <DialogTitle className="sr-only">Email to {vp.name}</DialogTitle>
 
@@ -151,7 +151,7 @@ export function HodEmailHost() {
           <div className="mx-auto hidden h-8 w-full max-w-md items-center gap-2 rounded-md bg-white/95 px-3 text-sm text-zinc-500 md:flex">
             <Search className="size-4" /> Search
           </div>
-          <span className="rounded bg-white/20 px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase">Simulated</span>
+          <span className="ml-auto rounded bg-white/20 px-2 md:ml-0 py-0.5 text-[10px] font-semibold tracking-wide uppercase">Simulated</span>
           <span className="grid size-8 place-items-center rounded-full bg-white/20 text-xs font-semibold">{vp.initials}</span>
           <button
             aria-label="Close email"
@@ -163,7 +163,7 @@ export function HodEmailHost() {
         </div>
 
         {/* Command bar */}
-        <div className="flex h-11 shrink-0 items-center gap-1 border-b bg-[#faf9f8] px-3 text-[13px] text-zinc-700">
+        <div className="hidden h-11 shrink-0 items-center gap-1 border-b bg-[#faf9f8] sm:flex px-3 text-[13px] text-zinc-700">
           <span className="flex items-center gap-1.5 rounded bg-[#0f6cbd] px-3 py-1.5 font-semibold text-white">
             <SquarePen className="size-4" /> New mail
           </span>
@@ -239,16 +239,16 @@ export function HodEmailHost() {
 
             {/* Reading pane */}
             <div className="flex min-w-0 flex-1 flex-col bg-white">
-              <div className="shrink-0 border-b px-6 pt-5 pb-4">
+              <div className="shrink-0 border-b px-4 pt-5 pb-4 sm:px-6">
                 <h2 className="text-xl font-semibold text-zinc-900">{title}</h2>
                 <div className="mt-4 flex items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f3ecf8] ring-1 ring-[#e6d9f0]">
                     <AgiMark tone="dark" className="size-5" />
                   </span>
-                  <div className="min-w-0 flex-1 self-center text-[13px] leading-snug text-[#605e5c]">To: {vp.name}</div>
+                  <div className="min-w-0 flex-1 self-center truncate text-[13px] leading-snug text-[#605e5c]">To: {vp.name}</div>
                   <div className="flex shrink-0 items-center gap-1 text-zinc-500">
                     {[Reply, ReplyAll, Forward].map((I, i) => (
-                      <span key={i} className="grid size-8 place-items-center rounded hover:bg-[#f3f2f1]">
+                      <span key={i} className="hidden size-8 place-items-center rounded hover:bg-[#f3f2f1] sm:grid">
                         <I className="size-4 text-[#0f6cbd]" />
                       </span>
                     ))}

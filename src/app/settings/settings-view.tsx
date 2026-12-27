@@ -18,7 +18,7 @@ export function SettingsView() {
             <span className="ml-auto text-xs font-medium text-muted-foreground">{demo.mailboxes.length}</span>
           </span>
         </nav>
-        <div className="min-w-0 rounded-2xl bg-card p-5 shadow-soft sm:p-6">
+        <div className="min-w-0 rounded-2xl bg-card p-4 shadow-soft sm:p-6">
           <MailboxSettings />
         </div>
       </div>

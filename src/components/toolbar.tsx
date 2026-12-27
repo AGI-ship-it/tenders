@@ -73,7 +73,7 @@ export function ToolbarSearch({
           onClick={() => setOpen(true)}
           aria-label={placeholder}
           title="Search"
-          className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Search className="size-[18px]" />
         </button>
@@ -105,7 +105,7 @@ export function StatusChips<K extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="flex shrink-0 flex-wrap gap-2 border-b border-black/[0.05] bg-card px-4 py-3 sm:px-6 dark:border-white/[0.06]"
+      className="flex shrink-0 gap-2 overflow-x-auto border-b [scrollbar-width:none] md:flex-wrap border-black/[0.05] bg-card px-4 py-3 sm:px-6 dark:border-white/[0.06]"
     >
       {items.map((f) => {
         const active = value === f.key;
@@ -117,7 +117,7 @@ export function StatusChips<K extends string>({
             aria-selected={active}
             onClick={() => onChange(f.key)}
             className={cn(
-              "flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm transition-all",
+              "flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm whitespace-nowrap transition-all",
               active
                 ? "border-transparent bg-card font-semibold text-foreground shadow-[0_1px_2px_rgb(16_24_40/0.06),0_2px_8px_-2px_rgb(16_24_40/0.08)] ring-1 ring-black/[0.08] dark:ring-white/15"
                 : "border-dashed border-black/[0.12] text-muted-foreground hover:border-black/20 hover:text-foreground dark:border-white/15",

@@ -117,7 +117,7 @@ export function TableHeader({
   count,
   search,
   onSearch,
-  searchPlaceholder = "Search ID, title or buyer",
+  searchPlaceholder = "Search ID, title or client",
   tabs,
   children,
 }: {
@@ -192,7 +192,7 @@ export function FilterMenu({
               aria-label="Filter"
               title="Filter"
               className={cn(
-                "relative grid size-9 place-items-center rounded-full transition-colors",
+                "relative grid size-9 shrink-0 place-items-center rounded-full transition-colors",
                 filters.count
                   ? "bg-purple-100 text-primary dark:bg-primary/[0.08]"
                   : "text-muted-foreground hover:bg-purple-50 hover:text-foreground dark:hover:bg-muted",

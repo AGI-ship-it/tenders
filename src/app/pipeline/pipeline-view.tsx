@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { FilterChips, FilterMenu, useTableFilters, type Facet } from "@/components/table-filters";
 import { EmptySearch, StatusChips, Toolbar, ToolbarSearch } from "@/components/toolbar";
 import { SortTh, nextSort, type SortState } from "@/components/sort-header";
+import { LeadCard } from "@/components/lead-card";
 import { TablePagination, usePagination } from "@/components/table-pagination";
 import { PageHeader, PrequalBadge, StatusBadge, boldD365 } from "@/components/shared";
 
@@ -111,6 +112,22 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
     setSort((s) => nextSort(s, key, ["deadline", "lead", "status"]));
   }
 
+  const openRow = (t: Tender) =>
+    router.push(
+      t.status === "Draft" ? `/inbox?id=${encodeURIComponent(t.id)}` : `/opportunity?id=${encodeURIComponent(t.id)}&from=pipeline`,
+    );
+  const empty = (
+    <EmptySearch
+      query={q}
+      noun="leads"
+      actions={[
+        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
+        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
+        ...(tab !== "All" ? [{ label: "Show all statuses", onClick: () => setTab("All") }] : []),
+      ]}
+    />
+  );
+
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       {!embedded && (
@@ -124,7 +141,7 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-card shadow-soft in-data-step-section:rounded-none in-data-step-section:shadow-none">
         <Toolbar title="Lead pipeline">
           <FilterMenu facets={facets} filters={filters} iconOnly />
-          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or buyer" />
+          <ToolbarSearch value={q} onChange={setQ} placeholder="Search ID, title or client" />
           <Button size="lg" className="ml-auto" onClick={() => exportCsv(rows)} disabled={!rows.length}>
             Export <Download />
           </Button>
@@ -143,7 +160,43 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
         />
         <FilterChips facets={facets} filters={filters} />
         <div className="min-h-0 flex-1 overflow-auto">
-          <table className="w-full min-w-[1040px] text-sm">
+          {/* Phones: one card per lead. From md the table, with its lighter columns left out until xl. */}
+          <ul className="divide-y md:hidden">
+            {pager.pageItems.map((t) => {
+              const days = daysUntil(t.deadline);
+              return (
+                <LeadCard
+                  key={t.id}
+                  id={inD365(t) ? t.lead.leadId : "No lead yet"}
+                  status={<StatusBadge status={t.status} />}
+                  title={t.title}
+                  subtitle={t.buyer}
+                  start={
+                    <>
+                      Closes {formatDate(t.deadline)}
+                      {days <= 14 && (
+                        <span className={days > 0 ? "font-medium text-orange-700" : "text-muted-foreground"}>
+                          {" "}
+                          · {days > 0 ? `${days}d left` : "Closed"}
+                        </span>
+                      )}
+                    </>
+                  }
+                  end={
+                    t.status === "Not a tender" ? undefined : (
+                      <>
+                        AI pre-qual <PrequalBadge yes={aiPrequalified(t)} />
+                      </>
+                    )
+                  }
+                  highlight={highlight === t.id}
+                  onOpen={() => openRow(t)}
+                />
+              );
+            })}
+          </ul>
+          {rows.length === 0 && <div className="md:hidden">{empty}</div>}
+          <table className="hidden w-full text-sm md:table xl:min-w-[1040px]">
             <thead className="sticky top-0 z-10 border-b bg-zinc-50 text-left text-xs text-muted-foreground">
               <tr>
                 <SortTh sortKey="lead" sort={sort} onSort={toggleSort} className="pl-5">
@@ -152,8 +205,8 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                 <SortTh sortKey="priority" sort={sort} onSort={toggleSort}>
                   Tender
                 </SortTh>
-                <th className="px-3 py-3 font-bold">Buyer</th>
-                <th className="px-3 py-3 font-bold">Service</th>
+                <th className="hidden px-3 py-3 font-bold xl:table-cell">Client</th>
+                <th className="hidden px-3 py-3 font-bold xl:table-cell">Service</th>
                 <SortTh sortKey="deadline" sort={sort} onSort={toggleSort}>
                   Closing date
                 </SortTh>
@@ -163,7 +216,7 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                 <SortTh sortKey="status" sort={sort} onSort={toggleSort}>
                   Status
                 </SortTh>
-                <th className="w-12 py-3 pr-4">
+                <th className="hidden w-12 py-3 pr-4 xl:table-cell">
                   <span className="sr-only">Details</span>
                 </th>
               </tr>
@@ -175,13 +228,7 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                 return (
                   <tr
                     key={t.id}
-                    onClick={() =>
-                      router.push(
-                        t.status === "Draft"
-                          ? `/inbox?id=${encodeURIComponent(t.id)}`
-                          : `/opportunity?id=${encodeURIComponent(t.id)}&from=pipeline`,
-                      )
-                    }
+                    onClick={() => openRow(t)}
                     className={cn(
                       "group cursor-pointer align-middle transition-colors hover:bg-secondary/50",
                       highlight === t.id && "bg-sky-50/60",
@@ -199,20 +246,21 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                         </span>
                       )}
                     </td>
-                    <td className="max-w-[280px] px-3 py-2.5" title={`${t.title}\n\n${t.summary}`}>
+                    <td className="max-w-[215px] px-3 py-2.5 lg:max-w-[360px] xl:max-w-[280px]" title={`${t.title}\n\n${t.summary}`}>
                       <div className="truncate font-medium group-hover:text-primary">{t.title}</div>
+                      <div className="mt-0.5 truncate text-xs text-muted-foreground xl:hidden">{t.buyer}</div>
                     </td>
-                    <td className="max-w-[200px] px-3 py-2.5" title={t.buyer}>
+                    <td className="hidden max-w-[200px] px-3 py-2.5 xl:table-cell" title={t.buyer}>
                       <div className="truncate text-muted-foreground">{t.buyer}</div>
                     </td>
-                    <td className="px-3 py-2.5 text-xs whitespace-nowrap">
+                    <td className="hidden px-3 py-2.5 text-xs whitespace-nowrap xl:table-cell">
                       {t.category} <span className="text-muted-foreground">· {t.emirate}</span>
                     </td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       {formatDate(t.deadline)}
                       {days <= 14 && (
                         <span
-                          className={cn("ml-1.5 text-xs", days > 0 ? "font-medium text-orange-700" : "text-muted-foreground")}
+                          className={cn("text-xs max-xl:block xl:ml-1.5", days > 0 ? "font-medium text-orange-700" : "text-muted-foreground")}
                         >
                           {days > 0 ? `${days}d left` : "Closed"}
                         </span>
@@ -229,7 +277,7 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
                       <StatusBadge status={t.status} />
                       {next.text && <div className={cn("mt-0.5 text-xs", next.tone)}>{boldD365(next.text)}</div>}
                     </td>
-                    <td className="py-2.5 pr-4 text-right">
+                    <td className="hidden py-2.5 pr-4 text-right xl:table-cell">
                       <Link
                         href={`/opportunity?id=${encodeURIComponent(t.id)}&from=pipeline`}
                         aria-label={`Show details for ${t.title}`}
@@ -246,15 +294,7 @@ export function PipelineView({ embedded = false }: { embedded?: boolean }) {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={8}>
-                    <EmptySearch
-                      query={q}
-                      noun="leads"
-                      actions={[
-                        ...(q ? [{ label: "Clear search", onClick: () => setQ("") }] : []),
-                        ...(filters.count ? [{ label: "Clear filters", onClick: filters.clear }] : []),
-                        ...(tab !== "All" ? [{ label: "Show all statuses", onClick: () => setTab("All") }] : []),
-                      ]}
-                    />
+                    {empty}
                   </td>
                 </tr>
               )}

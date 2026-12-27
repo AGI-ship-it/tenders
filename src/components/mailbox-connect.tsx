@@ -272,9 +272,11 @@ function ConnectedMailbox({ m }: { m: MailboxConnection }) {
   const [editing, setEditing] = useState(false);
   const changed = folders.slice().sort().join("|") !== m.folders.slice().sort().join("|");
   return (
-    <div className="space-y-4 rounded-2xl bg-card p-5 ring-1 ring-border">
+    <div className="space-y-4 rounded-2xl bg-card p-4 ring-1 ring-border sm:p-5">
       <div className="flex items-center gap-3">
-        <MailTile kind={m.kind} />
+        <span className="hidden sm:block">
+          <MailTile kind={m.kind} />
+        </span>
         <div className="min-w-0 flex-1">
           <div className="truncate font-semibold">{m.address}</div>
           <div className="text-xs text-muted-foreground">
